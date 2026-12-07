@@ -27,6 +27,7 @@
 		"@tailwindcss/vite": "^4.0.0",
 		"@types/hast": "^3.0.5",
 		"@types/mdast": "^4.0.4",
+		"@types/node": "^20.19.43",
 		"bits-ui": "^2.9.2",
 		"clsx": "^2.1.1",
 		"eslint": "^9.18.0",
