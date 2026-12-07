@@ -9,7 +9,7 @@
 
 <nav
 	aria-label="{nav.title} guides"
-	class="scroll-thin flex h-full w-(--sidebar-width) flex-col gap-1.5 px-1 py-2"
+	class="scroll-thin flex h-full max-w-(--sidebar-width) min-w-0 flex-1 flex-col gap-1.5 px-1 py-2"
 >
 	{#if nav.banner}
 		<img

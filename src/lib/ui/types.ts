@@ -37,14 +37,6 @@ export type AsideLayoutProps = {
 	children: Snippet;
 };
 
-export type PopoverProps = {
-	id: string;
-	label: string;
-	closeKey?: unknown;
-	class?: string;
-	children: Snippet;
-};
-
 export type IconName = 'folder' | 'folder-open' | 'chevron' | 'file' | 'menu';
 
 export type IconProps = {

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Shell } from '$lib/ui';
 	import Sidebar from '$lib/components/layout/Sidebar.svelte';
 
 	const { children, data } = $props();
@@ -10,7 +11,9 @@
 	{/if}
 </svelte:head>
 
-<Sidebar nav={data.nav} cookbooks={data.cookbooks} />
-<div class="min-h-screen p-4 md:ml-(--nav-width) md:pt-16 md:pr-8 md:pb-8 md:pl-14">
+<Shell navLabel="Navigation">
+	{#snippet nav()}
+		<Sidebar nav={data.nav} cookbooks={data.cookbooks} />
+	{/snippet}
 	{@render children()}
-</div>
+</Shell>
