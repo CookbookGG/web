@@ -4,6 +4,9 @@ export { default as Link } from './Link.svelte';
 export { default as Disclosure } from './Disclosure.svelte';
 export { default as AsideLayout } from './AsideLayout.svelte';
 export { default as Icon } from './Icon.svelte';
+export { default as SearchField } from './SearchField.svelte';
+export { default as Avatar } from './Avatar.svelte';
+export { default as Pagination } from './Pagination.svelte';
 export { default as Shell } from './shell/Shell.svelte';
 export { default as ShellHeader } from './shell/ShellHeader.svelte';
 export type {
@@ -15,5 +18,9 @@ export type {
 	ShellHeaderProps,
 	DrawerController,
 	IconProps,
-	IconName
+	IconName,
+	SearchFieldProps,
+	AvatarProps,
+	PaginationProps,
+	PaginationPage
 } from './types';

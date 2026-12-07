@@ -14,9 +14,10 @@ export type ButtonProps = {
 
 export type LinkProps = {
 	href: string;
-	variant?: 'item' | 'text';
+	variant?: 'item' | 'text' | 'chip';
 	current?: boolean;
 	label?: string;
+	rel?: 'prev' | 'next';
 	class?: string;
 	children: Snippet;
 };
@@ -37,7 +38,7 @@ export type AsideLayoutProps = {
 	children: Snippet;
 };
 
-export type IconName = 'folder' | 'folder-open' | 'chevron' | 'file' | 'menu';
+export type IconName = 'folder' | 'folder-open' | 'chevron' | 'file' | 'menu' | 'clips' | 'search';
 
 export type IconProps = {
 	name: IconName;
@@ -60,4 +61,28 @@ export type DrawerController = {
 	hide: () => void;
 	toggle: () => void;
 	register: (el: HTMLElement) => () => void;
+};
+
+export type SearchFieldProps = {
+	value?: string;
+	label: string;
+	placeholder?: string;
+	onkeydown?: (event: KeyboardEvent) => void;
+	class?: string;
+};
+
+export type AvatarProps = {
+	src?: string;
+	fallback: string;
+	size?: 'sm' | 'md';
+	class?: string;
+};
+
+export type PaginationPage = { href: string; label: string; current: boolean };
+
+export type PaginationProps = {
+	label: string;
+	prev?: string;
+	next?: string;
+	pages: PaginationPage[];
 };
