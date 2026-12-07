@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { tocSpy } from '$lib/actions/tocSpy';
-	import Breadcrumbs from '$lib/components/content/Breadcrumbs.svelte';
+	import PageHeader from '$lib/components/content/PageHeader.svelte';
 	import Prose from '$lib/components/content/Prose.svelte';
 	import SectionPager from '$lib/components/content/SectionPager.svelte';
 	import Toc from '$lib/components/content/Toc.svelte';
@@ -25,6 +25,8 @@
 	{/if}
 </svelte:head>
 
+<PageHeader {crumbs} />
+
 <main
 	class={[
 		'flex flex-col gap-6',
@@ -34,7 +36,6 @@
 	{@attach tocSpy(section.headings.map(({ id }) => id))}
 >
 	<header class="flex max-w-measure flex-col gap-1 min-[1600px]:col-start-1">
-		<Breadcrumbs {crumbs} />
 		<h1 class="text-3xl font-bold">{section.title}</h1>
 		{#if section.authors.length > 0}
 			<p class="text-sm text-fg-muted">By {section.authors.join(', ')}</p>
