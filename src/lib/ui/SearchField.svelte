@@ -32,7 +32,7 @@
 		{placeholder}
 		{onkeydown}
 		autocomplete="off"
-		class="h-10 w-full min-w-0 appearance-none rounded-full border border-input bg-surface-raised py-1 pr-10 pl-10 text-base text-fg shadow-xs transition-[color,box-shadow] outline-none placeholder:text-fg-muted focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:appearance-none"
+		class="h-10 w-full min-w-0 appearance-none rounded-full border border-input bg-surface-raised py-1 pr-10 pl-10 text-base text-fg outline-none placeholder:text-fg-muted focus-visible:border-ring [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:appearance-none"
 	/>
 	{#if value !== ''}
 		<button
