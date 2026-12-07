@@ -28,6 +28,6 @@
 	--measure: 100ch;
 	--media-measure: 88ch;
 	--rail-width: 3.5rem;
-	--sidebar-width: 18rem;
+	--sidebar-width: 19rem;
 	--nav-width: calc(var(--rail-width) + var(--sidebar-width));
 }
