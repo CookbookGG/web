@@ -1,6 +1,6 @@
 .scroll-thin {
 	overflow-y: auto;
-	scrollbar-gutter: stable;
+	scrollbar-gutter: stable both-edges;
 	scrollbar-width: thin;
 	scrollbar-color: var(--color-border) transparent;
 }
@@ -27,8 +27,4 @@
 
 .scroll-thin::-webkit-scrollbar-thumb:hover {
 	background-color: var(--color-text-muted);
-}
-
-.scroll-thin-centered {
-	scrollbar-gutter: stable both-edges;
 }
