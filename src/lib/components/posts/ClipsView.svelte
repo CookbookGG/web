@@ -6,6 +6,7 @@
 	import ClipsPager from './ClipsPager.svelte';
 	import PostList from './PostList.svelte';
 	import TopTags from './TopTags.svelte';
+	import { pageJsonHref } from '$lib/utils/paths/clipsHrefs';
 	import { listingHref } from './utils/feed/listingHref';
 	import { pageHrefs } from './utils/feed/pageHrefs';
 
@@ -18,10 +19,22 @@
 		crumbs: Crumb[];
 		tag?: string;
 		thin?: boolean;
+		appended?: number;
 	};
 
-	const { cookbook, title, heading, page, tags, crumbs, tag, thin = false }: Props = $props();
+	let {
+		cookbook,
+		title,
+		heading,
+		page,
+		tags,
+		crumbs,
+		tag,
+		thin = false,
+		appended = $bindable(0)
+	}: Props = $props();
 	const hrefOf = $derived(listingHref(cookbook, tag));
+	const jsonHrefOf = $derived((n: number) => pageJsonHref(cookbook, n, tag));
 	const hrefs = $derived(pageHrefs(page.page, page.pageCount, hrefOf));
 	const noindex = $derived(tag !== undefined && (thin || page.page >= 2));
 	const description = $derived(`${heading}, page ${page.page} of ${page.pageCount}`);
@@ -39,5 +52,14 @@
 	<h1 class="text-3xl font-bold">{heading}</h1>
 	<TopTags {cookbook} {tags} current={tag} />
 	<PostList posts={page.items} {cookbook} />
-	<ClipsPager page={page.page} pageCount={page.pageCount} {hrefOf} />
+	{#key hrefOf(page.page)}
+		<ClipsPager
+			{cookbook}
+			page={page.page}
+			pageCount={page.pageCount}
+			{hrefOf}
+			{jsonHrefOf}
+			bind:appended
+		/>
+	{/key}
 </main>

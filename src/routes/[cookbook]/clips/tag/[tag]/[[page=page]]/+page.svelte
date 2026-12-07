@@ -1,7 +1,15 @@
 <script lang="ts">
+	import { AppendedPages } from '$lib/components/posts/utils/feed/appendedPages.svelte';
 	import ClipsView from '$lib/components/posts/ClipsView.svelte';
 
 	const { data } = $props();
+	const appended = new AppendedPages();
+	export const snapshot = appended.snapshot;
+
+	$effect.pre(() => {
+		void [data.clips?.cookbook, data.clips?.tag, data.clips?.page.page];
+		appended.count = 0;
+	});
 </script>
 
-<ClipsView {...data.clips} />
+<ClipsView {...data.clips} bind:appended={appended.count} />
