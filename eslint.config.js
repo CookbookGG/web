@@ -47,6 +47,8 @@ export default ts.config(
 					patterns: [
 						'bits-ui',
 						'bits-ui/*',
+						'@lucide/svelte',
+						'@lucide/svelte/*',
 						'$lib/ui/_vendor',
 						'$lib/ui/_vendor/*',
 						'**/ui/_vendor/**'

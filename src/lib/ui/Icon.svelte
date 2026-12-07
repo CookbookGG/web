@@ -1,21 +1,21 @@
 <script lang="ts">
-	import { iconPaths } from './icons';
-	import type { IconProps } from './types';
+	import Chevron from '@lucide/svelte/icons/chevron-right';
+	import File from '@lucide/svelte/icons/file';
+	import FolderOpen from '@lucide/svelte/icons/folder-open';
+	import Folder from '@lucide/svelte/icons/folder';
+	import Menu from '@lucide/svelte/icons/menu';
+	import type { IconName, IconProps } from './types';
+
+	const icons = {
+		folder: Folder,
+		'folder-open': FolderOpen,
+		chevron: Chevron,
+		file: File,
+		menu: Menu
+	} satisfies Record<IconName, typeof Folder>;
 
 	const { name, class: className }: IconProps = $props();
+	const Component = $derived(icons[name]);
 </script>
 
-<svg
-	viewBox="0 0 24 24"
-	fill="none"
-	stroke="currentColor"
-	stroke-width="2"
-	stroke-linecap="round"
-	stroke-linejoin="round"
-	aria-hidden="true"
-	class={['size-4 shrink-0', className]}
->
-	{#each iconPaths[name] as d (d)}
-		<path {d} />
-	{/each}
-</svg>
+<Component aria-hidden="true" class={['size-4 shrink-0', className]} />
