@@ -108,5 +108,5 @@ article[data-prose] [data-media] {
 	height: auto;
 	max-width: 100%;
 	object-fit: contain;
-	width: 100%;
+	width: min(100%, var(--media-measure));
 }

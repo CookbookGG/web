@@ -25,7 +25,8 @@
 	--font-sans: Montserrat, ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'Fira Code', ui-monospace, monospace;
 
-	--measure: 88ch;
+	--measure: 100ch;
+	--media-measure: 88ch;
 	--rail-width: 3.5rem;
 	--sidebar-width: 18rem;
 	--nav-width: calc(var(--rail-width) + var(--sidebar-width));
