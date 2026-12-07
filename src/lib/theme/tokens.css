@@ -26,5 +26,7 @@
 	--font-mono: 'Fira Code', ui-monospace, monospace;
 
 	--measure: 72ch;
+	--rail-width: 4.5rem;
 	--sidebar-width: 18rem;
+	--nav-width: calc(var(--rail-width) + var(--sidebar-width));
 }

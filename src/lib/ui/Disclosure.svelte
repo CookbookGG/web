@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from './Icon.svelte';
 	import type { DisclosureProps } from './types';
 
 	const { open = false, summary, children }: DisclosureProps = $props();
@@ -6,9 +7,12 @@
 
 <details {open} class="group">
 	<summary
-		class="cursor-pointer list-none rounded-md px-3 py-1.5 font-medium hover:bg-surface-raised"
+		class="flex cursor-pointer list-none items-center gap-2 rounded-md px-3 py-1.5 font-medium outline-offset-2 select-none hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden"
 	>
-		{@render summary()}
+		<span class="flex min-w-0 flex-1 items-center gap-2">
+			{@render summary()}
+		</span>
+		<Icon name="chevron" class="transition-transform group-open:rotate-90" />
 	</summary>
 	{@render children()}
 </details>

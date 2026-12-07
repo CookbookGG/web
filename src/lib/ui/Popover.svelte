@@ -17,7 +17,7 @@
 	popover="auto"
 	aria-label={label}
 	bind:this={element}
-	class={cn('m-0 h-full overflow-y-auto bg-surface-raised p-0 text-fg', className)}
+	class={cn('m-0 h-full bg-surface-raised p-0 text-fg', className)}
 >
 	{@render children()}
 </div>

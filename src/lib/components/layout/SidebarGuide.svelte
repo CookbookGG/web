@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { Disclosure, Link } from '$lib/ui';
+	import { Disclosure, Icon, Link } from '$lib/ui';
 	import type { NavGuide } from '$lib/types/content';
 	import { isCurrentHref } from './utils/nav/isCurrentHref';
 	import { isWithinGuide } from './utils/nav/isWithinGuide';
@@ -11,12 +11,19 @@
 
 <Disclosure {open}>
 	{#snippet summary()}
-		{guide.title}
+		<Icon name="folder" class="group-open:hidden" />
+		<Icon name="folder-open" class="hidden group-open:block" />
+		<span class="truncate">{guide.title}</span>
 	{/snippet}
-	<div class="ml-3 flex flex-col">
+	<div class="my-1 ml-5 flex flex-col gap-0.5 border-l border-border pl-2">
 		{#each guide.sections as section (section.slug)}
-			<Link href={section.href} current={isCurrentHref(page.url.pathname, section.href)}>
-				{section.title}
+			<Link
+				href={section.href}
+				current={isCurrentHref(page.url.pathname, section.href)}
+				class="flex items-center gap-2 text-sm"
+			>
+				<Icon name="file" class="size-3.5" />
+				<span class="truncate">{section.title}</span>
 			</Link>
 		{/each}
 	</div>

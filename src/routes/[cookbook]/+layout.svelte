@@ -5,6 +5,6 @@
 </script>
 
 <Sidebar nav={data.nav} cookbooks={data.cookbooks} />
-<div class="min-h-screen p-4 md:ml-(--sidebar-width) md:p-8">
+<div class="min-h-screen p-4 md:ml-(--nav-width) md:p-8">
 	{@render children()}
 </div>

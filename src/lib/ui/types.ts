@@ -13,6 +13,7 @@ export type ButtonProps = {
 export type LinkProps = {
 	href: string;
 	current?: boolean;
+	label?: string;
 	class?: string;
 	children: Snippet;
 };
@@ -29,4 +30,11 @@ export type PopoverProps = {
 	closeKey?: unknown;
 	class?: string;
 	children: Snippet;
+};
+
+export type IconName = 'folder' | 'folder-open' | 'chevron' | 'file' | 'menu';
+
+export type IconProps = {
+	name: IconName;
+	class?: string;
 };

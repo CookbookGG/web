@@ -1,1 +1,1 @@
-export const siteOrigin = 'https://dev-cookbook.com';
+export const siteOrigin = 'https://cookbook.gg';

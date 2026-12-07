@@ -3,3 +3,4 @@
 @import './lib/theme/tailwind.css';
 @import './lib/ui/theme.css';
 @import './lib/theme/prose.css';
+@import './lib/theme/scrollbar.css';

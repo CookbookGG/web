@@ -2,4 +2,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://dev-cookbook.com/sitemap.xml
+Sitemap: https://cookbook.gg/sitemap.xml

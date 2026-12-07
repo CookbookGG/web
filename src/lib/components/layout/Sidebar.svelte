@@ -1,36 +1,28 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { Button, Popover } from '$lib/ui';
+	import { Button, Icon, Popover } from '$lib/ui';
 	import type { CookbookSummary, NavCookbook } from '$lib/types/content';
-	import CookbookSwitcher from './CookbookSwitcher.svelte';
-	import SidebarGuide from './SidebarGuide.svelte';
+	import CookbookRail from './CookbookRail.svelte';
+	import GuideNav from './GuideNav.svelte';
 
 	const { nav, cookbooks }: { nav: NavCookbook; cookbooks: CookbookSummary[] } = $props();
 </script>
 
 <div class="p-4 md:hidden">
-	<Button popovertarget="sidebar" label="Open navigation">Menu</Button>
+	<Button popovertarget="sidebar" label="Open navigation">
+		<Icon name="menu" />
+		Menu
+	</Button>
 </div>
 
 <Popover
 	id="sidebar"
 	label="Navigation"
 	closeKey={page.url.pathname}
-	class="w-72 border-r border-border md:fixed md:inset-y-0 md:left-0 md:block! md:w-(--sidebar-width)"
+	class="w-(--nav-width) max-w-full border-r border-border md:fixed md:inset-y-0 md:left-0 md:block!"
 >
-	<nav class="flex flex-col gap-2 p-4">
-		{#if nav.banner}
-			<img
-				src={nav.banner}
-				alt=""
-				width="640"
-				height="360"
-				class="aspect-video w-full rounded-md object-cover"
-			/>
-		{/if}
-		<CookbookSwitcher current={nav} {cookbooks} />
-		{#each nav.guides as guide (guide.slug)}
-			<SidebarGuide {guide} />
-		{/each}
-	</nav>
+	<div class="flex h-full">
+		<CookbookRail {cookbooks} />
+		<GuideNav {nav} />
+	</div>
 </Popover>
