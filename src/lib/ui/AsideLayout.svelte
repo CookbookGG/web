@@ -17,12 +17,15 @@
 	{/if}
 	{#if aside}
 		<div
-			class="max-w-measure wide:sticky wide:top-(--header-height) wide:col-start-2 wide:row-start-2 wide:self-start"
+			class={[
+				'max-w-measure wide:sticky wide:top-(--header-height) wide:col-start-2 wide:self-start',
+				header ? 'wide:row-start-2' : 'wide:row-start-1'
+			]}
 		>
 			{@render aside()}
 		</div>
 	{/if}
-	<div class="min-w-0 wide:col-start-1">
+	<div class={['min-w-0 wide:col-start-1', header ? 'wide:row-start-2' : 'wide:row-start-1']}>
 		{@render children()}
 	</div>
 </div>
