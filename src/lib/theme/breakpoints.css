@@ -1,4 +1,5 @@
 @theme {
+	--breakpoint-*: initial;
 	--breakpoint-desktop: 48rem;
 	--breakpoint-wide: 100rem;
 }
