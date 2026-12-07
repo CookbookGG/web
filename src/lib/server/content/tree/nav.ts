@@ -8,6 +8,7 @@ import type {
 	Section,
 	SectionSummary
 } from '$lib/types/content';
+import { isListed, listedCookbooks } from './queries';
 
 const toSectionSummary = ({ slug, title, href }: Section): SectionSummary => ({
 	slug,
@@ -25,5 +26,15 @@ export const toNavCookbook = (cookbook: Cookbook): NavCookbook => ({
 	guides: cookbook.guides.map(toNavGuide)
 });
 
-export const toCookbookSummaries = (index: ContentIndex): CookbookSummary[] =>
-	index.cookbooks.map(({ slug, title, href, avatar }) => ({ slug, title, href, avatar }));
+const toCookbookSummary = ({ slug, title, href, avatar }: Cookbook): CookbookSummary => ({
+	slug,
+	title,
+	href,
+	avatar
+});
+
+const withCurrentUnlisted = (listed: Cookbook[], current: Cookbook): Cookbook[] =>
+	isListed(current) ? listed : [...listed, current];
+
+export const toCookbookSummaries = (index: ContentIndex, current: Cookbook): CookbookSummary[] =>
+	withCurrentUnlisted(listedCookbooks(index), current).map(toCookbookSummary);

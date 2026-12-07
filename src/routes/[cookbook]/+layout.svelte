@@ -4,6 +4,12 @@
 	const { children, data } = $props();
 </script>
 
+<svelte:head>
+	{#if data.nav.hidden}
+		<meta name="robots" content="noindex" />
+	{/if}
+</svelte:head>
+
 <Sidebar nav={data.nav} cookbooks={data.cookbooks} />
 <div class="min-h-screen p-4 md:ml-(--nav-width) md:p-8">
 	{@render children()}

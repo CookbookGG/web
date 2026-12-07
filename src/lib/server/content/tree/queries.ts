@@ -46,7 +46,13 @@ export const findSection = (index: ContentIndex, ref: SectionRef): Section | und
 export const findRedirect = (index: ContentIndex, path: string): Redirect | undefined =>
 	index.redirects.find(({ from }) => from === path);
 
-export const firstCookbookHref = (index: ContentIndex): string => index.cookbooks[0].href;
+export const isListed = (cookbook: Cookbook): boolean => !cookbook.hidden;
+
+export const listedCookbooks = (index: ContentIndex): Cookbook[] =>
+	index.cookbooks.filter(isListed);
+
+export const firstCookbookHref = (index: ContentIndex): string =>
+	(listedCookbooks(index)[0] ?? index.cookbooks[0]).href;
 
 export const firstSectionHref = (guide: Guide): string | undefined => guide.sections[0]?.href;
 

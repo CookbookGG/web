@@ -24,6 +24,7 @@ export type Cookbook = {
 	description?: string;
 	banner?: string;
 	avatar?: string;
+	hidden: boolean;
 	guides: Guide[];
 };
 

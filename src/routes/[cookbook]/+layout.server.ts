@@ -7,5 +7,5 @@ export const load = async ({ params }) => {
 	const index = await loadContent();
 	const cookbook = findCookbook(index, params.cookbook);
 	if (!cookbook) error(404, 'Cookbook not found');
-	return { nav: toNavCookbook(cookbook), cookbooks: toCookbookSummaries(index) };
+	return { nav: toNavCookbook(cookbook), cookbooks: toCookbookSummaries(index, cookbook) };
 };

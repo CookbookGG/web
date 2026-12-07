@@ -9,5 +9,6 @@ export const buildCookbook = (slug: string, meta: CookbookMeta, guides: Guide[])
 	description: meta.description,
 	banner: meta.banner,
 	avatar: meta.avatar,
+	hidden: meta.hidden ?? false,
 	guides
 });
