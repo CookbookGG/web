@@ -18,21 +18,27 @@
 			href={cookbook.href}
 			label={cookbook.title}
 			{current}
-			class="flex size-9 items-center justify-center text-xs font-semibold"
+			class="flex size-9 items-center justify-center"
 		>
-			{#if cookbook.avatar}
-				<img
-					src={cookbook.avatar}
-					alt=""
-					width="28"
-					height="28"
-					loading="lazy"
-					decoding="async"
-					class={['size-7 rounded-sm object-cover', !current && 'grayscale']}
-				/>
-			{:else}
+			<span
+				class={[
+					'relative flex size-7 items-center justify-center text-xs font-semibold',
+					!current && 'text-fg-muted'
+				]}
+			>
 				{initialsFromTitle(cookbook.title)}
-			{/if}
+				{#if cookbook.avatar}
+					<img
+						src={cookbook.avatar}
+						alt=""
+						width="28"
+						height="28"
+						loading="lazy"
+						decoding="async"
+						class={['absolute inset-0 size-7 rounded-sm object-cover', !current && 'grayscale']}
+					/>
+				{/if}
+			</span>
 		</Link>
 	{/each}
 </nav>
