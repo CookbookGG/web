@@ -5,6 +5,7 @@ export type ButtonProps = {
 	variant?: 'primary' | 'ghost';
 	type?: 'button' | 'submit';
 	popovertarget?: string;
+	controls?: string;
 	label?: string;
 	onclick?: () => void;
 	class?: string;
@@ -49,4 +50,22 @@ export type IconName = 'folder' | 'folder-open' | 'chevron' | 'file' | 'menu';
 export type IconProps = {
 	name: IconName;
 	class?: string;
+};
+
+export type ShellProps = {
+	navLabel: string;
+	nav: Snippet;
+	children: Snippet;
+};
+
+export type ShellHeaderProps = {
+	children: Snippet;
+};
+
+export type DrawerController = {
+	readonly open: boolean;
+	show: () => void;
+	hide: () => void;
+	toggle: () => void;
+	register: (el: HTMLElement) => () => void;
 };

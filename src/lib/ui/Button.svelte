@@ -11,6 +11,7 @@
 		variant = 'primary',
 		type = 'button',
 		popovertarget,
+		controls,
 		label,
 		onclick,
 		class: className,
@@ -22,6 +23,7 @@
 	variant={variants[variant]}
 	{type}
 	{popovertarget}
+	aria-controls={controls}
 	{onclick}
 	aria-label={label}
 	class={className}
