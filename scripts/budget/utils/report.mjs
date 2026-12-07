@@ -1,7 +1,9 @@
 const LIMITS = {
 	jsGzipKb: 'total JS (gzip)',
+	largestPageJsGzipKb: 'largest page JS (gzip)',
 	cssGzipKb: 'total CSS (gzip)',
-	largestHtmlGzipKb: 'largest HTML (gzip)'
+	largestHtmlGzipKb: 'largest HTML (gzip)',
+	largestJsonGzipKb: 'largest JSON (gzip)'
 };
 
 export const evaluateBudget = (measurements, budget) =>

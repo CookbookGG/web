@@ -1,5 +1,7 @@
+import { basename } from 'node:path';
 import { gzipSize, maxBy, sumBy, toKb } from './utils/sizes.mjs';
 import { filesWithExtension, listFiles, readBuffer, readJson } from './utils/files.mjs';
+import { readPageScripts } from './utils/pageScripts.mjs';
 import { evaluateBudget, formatReport } from './utils/report.mjs';
 
 const STATIC_DIR = '.vercel/output/static';
@@ -10,20 +12,29 @@ const collectAssets = async () => {
 	return {
 		js: filesWithExtension(paths, '.js'),
 		css: filesWithExtension(paths, '.css'),
-		html: filesWithExtension(paths, '.html')
+		html: filesWithExtension(paths, '.html'),
+		json: filesWithExtension(paths, '.json').filter((path) => basename(path) !== '__data.json')
 	};
 };
 
 const gzipKbOf = async (path) => toKb(gzipSize(await readBuffer(path)));
 
-const measureAll = async ({ js, css, html }) => {
-	const [jsSizes, cssSizes, htmlSizes] = await Promise.all(
-		[js, css, html].map((paths) => Promise.all(paths.map(gzipKbOf)))
+const pageScriptKb = async (htmlPath, gzipKbBySize) => {
+	const scripts = await readPageScripts(STATIC_DIR, htmlPath);
+	return sumBy(await Promise.all(scripts.map(gzipKbBySize)), (size) => size);
+};
+
+const measureAll = async ({ js, css, html, json }) => {
+	const [jsSizes, cssSizes, htmlSizes, jsonSizes] = await Promise.all(
+		[js, css, html, json].map((paths) => Promise.all(paths.map(gzipKbOf)))
 	);
+	const pageScriptSizes = await Promise.all(html.map((path) => pageScriptKb(path, gzipKbOf)));
 	return {
+		largestPageJsGzipKb: maxBy(pageScriptSizes, (size) => size),
 		jsGzipKb: sumBy(jsSizes, (size) => size),
 		cssGzipKb: sumBy(cssSizes, (size) => size),
-		largestHtmlGzipKb: maxBy(htmlSizes, (size) => size)
+		largestHtmlGzipKb: maxBy(htmlSizes, (size) => size),
+		largestJsonGzipKb: maxBy(jsonSizes, (size) => size)
 	};
 };
 
