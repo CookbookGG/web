@@ -5,6 +5,6 @@
 	const { crumbs }: { crumbs: Crumb[] } = $props();
 </script>
 
-<div class="mb-6 md:-mt-4 md:-ml-10">
+<div class="sticky top-0 z-10 mb-4 bg-surface py-2 md:-mt-6 md:-ml-10">
 	<Breadcrumbs {crumbs} />
 </div>

@@ -38,7 +38,7 @@
 	{#if showToc}
 		<Toc
 			headings={section.headings}
-			class="max-w-measure min-[1600px]:sticky min-[1600px]:top-8 min-[1600px]:col-start-2 min-[1600px]:row-start-2 min-[1600px]:self-start"
+			class="max-w-measure min-[1600px]:sticky min-[1600px]:top-16 min-[1600px]:col-start-2 min-[1600px]:row-start-2 min-[1600px]:self-start"
 		/>
 	{/if}
 	<div class="min-w-0 min-[1600px]:col-start-1">
