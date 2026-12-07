@@ -33,4 +33,15 @@
 	--rail-width: 3.5rem;
 	--sidebar-width: 19rem;
 	--nav-width: calc(var(--rail-width) + var(--sidebar-width));
+	--header-height: 4rem;
+	--drawer-width: min(var(--nav-width), calc(100vw - 3.5rem));
+
+	--motion-drawer-duration: 150ms;
+	--motion-drawer-easing: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--motion-drawer-duration: 0ms;
+	}
 }
