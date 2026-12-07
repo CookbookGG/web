@@ -5,8 +5,11 @@
 	const { headings, class: className }: { headings: Heading[]; class?: string } = $props();
 </script>
 
-<details data-toc-box class={['rounded-md border border-border', className]}>
-	<summary class="cursor-pointer px-3 py-2 text-sm font-medium select-none">On this page</summary>
+<details data-toc-box class={className}>
+	<summary
+		class="cursor-pointer list-none px-3 py-2 text-sm font-medium select-none [&::-webkit-details-marker]:hidden"
+		>On this page</summary
+	>
 	<nav
 		aria-label="On this page"
 		data-toc

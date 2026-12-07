@@ -7,8 +7,4 @@
 	details[data-toc-box] > summary {
 		pointer-events: none;
 	}
-
-	details[data-toc-box] > summary::after {
-		content: none;
-	}
 }
