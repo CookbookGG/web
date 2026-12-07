@@ -4,6 +4,7 @@
 	import type { CookbookSummary } from '$lib/types/content';
 	import { isWithinGuide } from './utils/nav/isWithinGuide';
 	import { initialsFromTitle } from './utils/strings/initialsFromTitle';
+	import RailLogo from './RailLogo.svelte';
 
 	const { cookbooks }: { cookbooks: CookbookSummary[] } = $props();
 </script>
@@ -12,6 +13,7 @@
 	aria-label="Cookbooks"
 	class="scroll-thin flex h-full w-(--rail-width) shrink-0 flex-col items-center gap-2 border-r border-border bg-surface py-3"
 >
+	<RailLogo />
 	{#each cookbooks as cookbook (cookbook.slug)}
 		{@const current = isWithinGuide(page.url.pathname, cookbook.href)}
 		<Link
