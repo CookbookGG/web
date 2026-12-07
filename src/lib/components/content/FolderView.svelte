@@ -1,8 +1,9 @@
 <script lang="ts">
-	import type { NavFolder } from '$lib/types/content';
+	import type { Crumb, NavFolder } from '$lib/types/content';
+	import Breadcrumbs from './Breadcrumbs.svelte';
 	import NodeOutline from './NodeOutline.svelte';
 
-	const { folder }: { folder: NavFolder } = $props();
+	const { folder, crumbs }: { folder: NavFolder; crumbs: Crumb[] } = $props();
 </script>
 
 <svelte:head>
@@ -13,6 +14,7 @@
 </svelte:head>
 
 <main class="flex max-w-measure flex-col gap-4">
+	<Breadcrumbs {crumbs} />
 	<h1 class="text-3xl font-bold">{folder.title}</h1>
 	{#if folder.description}
 		<p class="text-fg-muted">{folder.description}</p>

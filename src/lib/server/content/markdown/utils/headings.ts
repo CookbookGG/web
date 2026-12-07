@@ -5,7 +5,7 @@ import type { Heading } from '$lib/types/content';
 import { slugify } from '../../utils/strings/slugify';
 
 const HEADING_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
-const LISTED_DEPTHS = new Set([2, 3]);
+const LISTED_DEPTHS = new Set([2, 3, 4]);
 const FALLBACK_SLUG = 'section';
 
 const depthOf = (element: Element): number => Number(element.tagName.slice(1));

@@ -62,7 +62,10 @@ export default ts.config(
 		rules: { 'svelte/no-navigation-without-resolve': 'off' }
 	},
 	{
-		files: ['src/lib/components/content/Prose.svelte'],
+		files: [
+			'src/lib/components/content/Prose.svelte',
+			'src/lib/components/content/Breadcrumbs.svelte'
+		],
 		rules: { 'svelte/no-at-html-tags': 'off' }
 	}
 );

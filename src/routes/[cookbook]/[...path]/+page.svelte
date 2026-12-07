@@ -6,7 +6,7 @@
 </script>
 
 {#if data.kind === 'page'}
-	<SectionView section={data.section} neighbours={data.neighbours} />
+	<SectionView section={data.section} crumbs={data.crumbs} neighbours={data.neighbours} />
 {:else}
-	<FolderView folder={data.folder} />
+	<FolderView folder={data.folder} crumbs={data.crumbs} />
 {/if}

@@ -4,7 +4,9 @@ export type { CookbookMeta, FolderMeta, NodeRef, SectionMeta };
 
 export type SectionSummary = { slug: string; title: string; href: string };
 
-export type Heading = { id: string; text: string; depth: 2 | 3 };
+export type Heading = { id: string; text: string; depth: 2 | 3 | 4 };
+
+export type Crumb = { title: string; href: string; current: boolean };
 
 export type Section = SectionSummary &
 	NodeRef & {
