@@ -11,9 +11,11 @@
 	title={label}
 	aria-current={current ? 'page' : undefined}
 	class={cn(
-		'block rounded-md outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent px-3 py-1.5 text-fg-muted hover:bg-surface-raised hover:text-fg',
-		current && 'bg-accent text-accent-contrast hover:bg-accent hover:text-accent-contrast',
-		className
+		'rounded-md outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent',
+		className ?? 'block px-3 py-1.5',
+		current
+			? 'bg-accent text-accent-contrast hover:bg-accent hover:text-accent-contrast'
+			: 'text-fg-muted hover:bg-surface-raised hover:text-fg'
 	)}
 >
 	{@render children()}

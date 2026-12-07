@@ -17,7 +17,7 @@
 			href={cookbook.href}
 			label={cookbook.title}
 			current={isWithinGuide(page.url.pathname, cookbook.href)}
-			class="flex size-11 items-center justify-center p-0 text-xs font-semibold"
+			class="flex size-11 items-center justify-center text-xs font-semibold"
 		>
 			{initialsFromTitle(cookbook.title)}
 		</Link>
