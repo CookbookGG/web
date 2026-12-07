@@ -1,0 +1,8 @@
+@theme inline {
+	--color-background: var(--color-surface);
+	--color-foreground: var(--color-text);
+	--color-primary: var(--color-accent);
+	--color-primary-foreground: var(--color-accent-contrast);
+	--color-accent-foreground: var(--color-accent-contrast);
+	--color-ring: var(--color-accent);
+}
