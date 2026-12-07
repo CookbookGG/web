@@ -12,6 +12,7 @@ export type ButtonProps = {
 
 export type LinkProps = {
 	href: string;
+	variant?: 'item' | 'text';
 	current?: boolean;
 	label?: string;
 	class?: string;

@@ -16,14 +16,12 @@
 		{#each crumbs as crumb (crumb.href)}
 			<li class="flex min-w-0 items-center">
 				{#if crumb.current}
-					<span aria-current="page" class="max-w-[16rem] truncate px-0.5 text-fg"
-						>{crumb.title}</span
-					>
+					<span aria-current="page" class="max-w-[16rem] truncate text-fg">{crumb.title}</span>
 				{:else}
-					<Link href={crumb.href} class="block max-w-[12rem] truncate px-0.5 py-0.5">
+					<Link href={crumb.href} variant="text" class="block max-w-[12rem] truncate">
 						{crumb.title}
 					</Link>
-					<span aria-hidden="true" class="px-0.5 text-fg-muted">/</span>
+					<span aria-hidden="true" class="px-2 text-fg-muted">/</span>
 				{/if}
 			</li>
 		{/each}
