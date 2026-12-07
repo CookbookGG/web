@@ -10,9 +10,9 @@
 </svelte:head>
 
 <main class="flex max-w-measure flex-col gap-4">
-	<h1 class="text-3xl font-bold">{nav.title}</h1>
+	<h1 class="text-3xl font-bold md:-ml-10">{nav.title}</h1>
 	{#if nav.description}
-		<p class="text-fg-muted">{nav.description}</p>
+		<p class="text-fg-muted md:-ml-10">{nav.description}</p>
 	{/if}
 	<NodeOutline nodes={nav.items} />
 </main>
