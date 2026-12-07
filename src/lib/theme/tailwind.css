@@ -7,6 +7,9 @@
 	--color-accent: var(--color-accent);
 	--color-accent-contrast: var(--color-accent-contrast);
 	--color-border: var(--color-border);
+	--color-danger: var(--color-danger);
+	--color-danger-contrast: var(--color-danger-contrast);
+	--color-shadow: var(--color-shadow);
 	--color-transparent: transparent;
 	--color-current: currentColor;
 

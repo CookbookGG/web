@@ -5,4 +5,10 @@
 	--color-primary-foreground: var(--color-accent-contrast);
 	--color-accent-foreground: var(--color-accent-contrast);
 	--color-ring: var(--color-accent);
+	--color-destructive: var(--color-danger);
+	--color-destructive-foreground: var(--color-danger-contrast);
+	--color-secondary: var(--color-surface-raised);
+	--color-secondary-foreground: var(--color-text);
+	--color-input: var(--color-border);
+	--shadow-xs: 0 1px 2px 0 color-mix(in srgb, var(--color-shadow) 25%, transparent);
 }

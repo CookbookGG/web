@@ -69,6 +69,15 @@ CONTENT_REF=<branch> pnpm content:fetch
 
 Edit the `#vX.Y.Z` pin of `@cookbookgg/content-tools` in `package.json` and run `pnpm install`.
 
+## Theming
+
+Every color comes from a semantic token. Nothing in `src/` hardcodes a color.
+
+- Token values live in `src/lib/theme/tokens.css` (`--color-surface`, `--color-surface-raised`, `--color-text`, `--color-text-muted`, `--color-accent`, `--color-accent-contrast`, `--color-border`, `--color-danger`, `--color-danger-contrast`, `--color-shadow`). Changing a theme means changing these values, or overriding them under a selector such as `[data-theme='light']`.
+- `src/lib/theme/tailwind.css` maps the tokens to Tailwind utilities (`bg-surface`, `text-fg`, `text-fg-muted`, `bg-accent`, `border-border`, `text-danger`). The default Tailwind palette is removed, so a raw palette class such as `bg-red-500` or `text-white` produces nothing.
+- `src/lib/ui/theme.css` maps the same tokens onto the vendored component names (`primary`, `destructive`, `secondary`, `input`, `ring`) so the design-system layer follows the theme too.
+- Spacing, radius, fonts and widths are tokens in the same file.
+
 ## Build
 
 ```sh
