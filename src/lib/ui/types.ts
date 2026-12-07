@@ -1,0 +1,32 @@
+import type { Snippet } from 'svelte';
+
+export type ButtonProps = {
+	variant?: 'primary' | 'ghost';
+	type?: 'button' | 'submit';
+	popovertarget?: string;
+	label?: string;
+	onclick?: () => void;
+	class?: string;
+	children: Snippet;
+};
+
+export type LinkProps = {
+	href: string;
+	current?: boolean;
+	class?: string;
+	children: Snippet;
+};
+
+export type DisclosureProps = {
+	open?: boolean;
+	summary: Snippet;
+	children: Snippet;
+};
+
+export type PopoverProps = {
+	id: string;
+	label: string;
+	closeKey?: unknown;
+	class?: string;
+	children: Snippet;
+};
