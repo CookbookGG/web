@@ -6,9 +6,9 @@
 	},
 	"aliases": {
 		"components": "$lib/components",
-		"utils": "$lib/utils",
-		"ui": "$lib/components/ui",
-		"hooks": "$lib/hooks",
+		"utils": "$lib/ui/_vendor/utils",
+		"ui": "$lib/ui/_vendor",
+		"hooks": "$lib/ui/_vendor/hooks",
 		"lib": "$lib"
 	},
 	"typescript": true,
