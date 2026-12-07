@@ -1,5 +1,5 @@
-import { redirect } from "@sveltejs/kit";
+import { redirect } from '@sveltejs/kit';
+import { loadContent } from '$lib/server/content';
+import { firstCookbookHref } from '$lib/server/content/tree/queries';
 
-export async function load() {
-  redirect(300, "/captain-falcon")
-}
+export const load = async () => redirect(307, firstCookbookHref(await loadContent()));
