@@ -1,15 +1,21 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { Disclosure, Icon, Link } from '$lib/ui';
 	import type { NavGuide } from '$lib/types/content';
 	import { isCurrentHref } from './utils/nav/isCurrentHref';
 	import { isWithinGuide } from './utils/nav/isWithinGuide';
 
-	const { guide }: { guide: NavGuide } = $props();
-	const open = $derived(isWithinGuide(page.url.pathname, guide.href));
+	const { guide, first = false }: { guide: NavGuide; first?: boolean } = $props();
+	const within = $derived(isWithinGuide(page.url.pathname, guide.href));
+	let open = $state(untrack(() => first || within));
+
+	$effect(() => {
+		if (within) open = true;
+	});
 </script>
 
-<Disclosure {open}>
+<Disclosure bind:open>
 	{#snippet summary()}
 		<Icon name="folder" class="group-open:hidden" />
 		<Icon name="folder-open" class="hidden group-open:block" />

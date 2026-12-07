@@ -2,10 +2,10 @@
 	import Icon from './Icon.svelte';
 	import type { DisclosureProps } from './types';
 
-	const { open = false, summary, children }: DisclosureProps = $props();
+	let { open = $bindable(false), summary, children }: DisclosureProps = $props();
 </script>
 
-<details {open} class="group">
+<details bind:open class="group">
 	<summary
 		class="flex cursor-pointer list-none items-center gap-2 rounded-md px-3 py-1.5 font-medium outline-offset-2 select-none hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden"
 	>

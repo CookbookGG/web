@@ -19,7 +19,7 @@
 		/>
 	{/if}
 	<p class="px-3 text-lg font-semibold">{nav.title}</p>
-	{#each nav.guides as guide (guide.slug)}
-		<SidebarGuide {guide} />
+	{#each nav.guides as guide, index (guide.href)}
+		<SidebarGuide {guide} first={index === 0} />
 	{/each}
 </nav>
