@@ -26,7 +26,7 @@
 	});
 </script>
 
-<div {@attach swipeDrawer}>
+<div class="mobile:overflow-x-clip" {@attach swipeDrawer}>
 	<ShellNav label={navLabel} {nav} />
 	<div
 		data-shell-content
