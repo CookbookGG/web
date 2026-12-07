@@ -1,13 +1,14 @@
-import type { CookbookMeta, SectionMeta, SectionRef } from '@cookbookgg/content-tools';
+import type { CookbookMeta, FolderMeta, NodeRef, SectionMeta } from '@cookbookgg/content-tools';
 
-export type { CookbookMeta, SectionMeta, SectionRef };
+export type { CookbookMeta, FolderMeta, NodeRef, SectionMeta };
 
 export type SectionSummary = { slug: string; title: string; href: string };
 
 export type Heading = { id: string; text: string; depth: 2 | 3 };
 
 export type Section = SectionSummary &
-	SectionRef & {
+	NodeRef & {
+		kind: 'page';
 		description?: string;
 		authors: string[];
 		updated?: string;
@@ -15,7 +16,13 @@ export type Section = SectionSummary &
 		headings: Heading[];
 	};
 
-export type Guide = { slug: string; title: string; href: string; sections: Section[] };
+export type Folder = SectionSummary & {
+	kind: 'folder';
+	description?: string;
+	children: Node[];
+};
+
+export type Node = Folder | Section;
 
 export type Cookbook = {
 	slug: string;
@@ -25,12 +32,20 @@ export type Cookbook = {
 	banner?: string;
 	avatar?: string;
 	hidden: boolean;
-	guides: Guide[];
+	items: Node[];
 };
 
-export type NavGuide = Omit<Guide, 'sections'> & { sections: SectionSummary[] };
+export type NavPage = SectionSummary & { kind: 'page' };
 
-export type NavCookbook = Omit<Cookbook, 'guides'> & { guides: NavGuide[] };
+export type NavFolder = SectionSummary & {
+	kind: 'folder';
+	description?: string;
+	children: NavNode[];
+};
+
+export type NavNode = NavFolder | NavPage;
+
+export type NavCookbook = Omit<Cookbook, 'items'> & { items: NavNode[] };
 
 export type CookbookSummary = Pick<Cookbook, 'slug' | 'title' | 'href' | 'avatar'>;
 

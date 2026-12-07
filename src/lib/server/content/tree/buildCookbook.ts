@@ -1,14 +1,13 @@
-import type { CookbookMeta } from '@cookbookgg/content-tools';
-import type { Cookbook, Guide } from '$lib/types/content';
-import { cookbookHref } from '../utils/paths/hrefs';
+import { cookbookHref, type CookbookMeta } from '@cookbookgg/content-tools';
+import type { Cookbook, Node } from '$lib/types/content';
 
-export const buildCookbook = (slug: string, meta: CookbookMeta, guides: Guide[]): Cookbook => ({
+export const buildCookbook = (slug: string, meta: CookbookMeta, items: Node[]): Cookbook => ({
 	slug,
 	title: meta.title,
-	href: cookbookHref({ slug }),
+	href: cookbookHref(slug),
 	description: meta.description,
 	banner: meta.banner,
 	avatar: meta.avatar,
 	hidden: meta.hidden ?? false,
-	guides
+	items
 });

@@ -1,9 +1,12 @@
 <script lang="ts">
 	import Prose from '$lib/components/content/Prose.svelte';
 	import SectionPager from '$lib/components/content/SectionPager.svelte';
+	import type { Section, SectionSummary } from '$lib/types/content';
 
-	const { data } = $props();
-	const { section, neighbours } = $derived(data);
+	const {
+		section,
+		neighbours
+	}: { section: Section; neighbours: { prev?: SectionSummary; next?: SectionSummary } } = $props();
 </script>
 
 <svelte:head>

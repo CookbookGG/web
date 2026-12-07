@@ -9,9 +9,8 @@ import type { ContentIndex, Cookbook } from '$lib/types/content';
 import { once } from '$lib/utils/functions/once';
 import { renderMarkdown, type RenderedMarkdown } from './markdown';
 import { buildCookbook } from './tree/buildCookbook';
-import { buildGuides } from './tree/buildGuides';
 import { buildIndex } from './tree/buildIndex';
-import { buildSections, isVisible } from './tree/buildSections';
+import { buildTree } from './tree/build/buildTree';
 import { assertValid } from './validate/assertValid';
 
 type LoadOptions = { includeDrafts: boolean };
@@ -20,21 +19,19 @@ const renderAllMarkdown = async (
 	repo: ValidRepo,
 	options: LoadOptions
 ): Promise<Record<string, RenderedMarkdown>> => {
-	const visible = repo.sections.filter((section) => isVisible(section, options.includeDrafts));
-	const rendered = await Promise.all(visible.map((section) => renderMarkdown(section.body)));
-	return Object.fromEntries(visible.map((section, i) => [section.path, rendered[i]]));
+	const visible = repo.pages.filter((page) => options.includeDrafts || !page.meta.draft);
+	const rendered = await Promise.all(visible.map((page) => renderMarkdown(page.body)));
+	return Object.fromEntries(visible.map((page, i) => [page.path, rendered[i]]));
 };
 
 const buildCookbooks = (
 	repo: ValidRepo,
 	rendered: Record<string, RenderedMarkdown>,
 	options: LoadOptions
-): Cookbook[] => {
-	const sections = buildSections(repo, rendered, options.includeDrafts);
-	return repo.cookbooks.map(({ slug, meta }) =>
-		buildCookbook(slug, meta, buildGuides(slug, meta, sections))
+): Cookbook[] =>
+	repo.cookbooks.map(({ slug, meta }) =>
+		buildCookbook(slug, meta, buildTree(slug, meta, repo, rendered, options.includeDrafts))
 	);
-};
 
 export const loadContentFrom = async (
 	root: string,

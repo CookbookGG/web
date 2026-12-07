@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Link } from '$lib/ui';
+	import NodeOutline from '$lib/components/content/NodeOutline.svelte';
 
 	const { data } = $props();
 	const { nav } = $derived(data);
@@ -14,12 +14,5 @@
 	{#if nav.description}
 		<p class="text-fg-muted">{nav.description}</p>
 	{/if}
-	{#each nav.guides as guide (guide.slug)}
-		<section class="flex flex-col gap-1">
-			<h2 class="text-xl font-semibold">{guide.title}</h2>
-			{#each guide.sections as section (section.slug)}
-				<Link href={section.href}>{section.title}</Link>
-			{/each}
-		</section>
-	{/each}
+	<NodeOutline nodes={nav.items} />
 </main>

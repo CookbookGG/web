@@ -1,8 +1,10 @@
 <script lang="ts">
 	import type { NavCookbook } from '$lib/types/content';
-	import SidebarGuide from './SidebarGuide.svelte';
+	import SidebarNode from './SidebarNode.svelte';
+	import { firstFolderHref } from './utils/nav/firstFolderHref';
 
 	const { nav }: { nav: NavCookbook } = $props();
+	const openByDefault = $derived(firstFolderHref(nav.items));
 </script>
 
 <nav
@@ -19,7 +21,7 @@
 		/>
 	{/if}
 	<p class="px-2 text-lg font-semibold">{nav.title}</p>
-	{#each nav.guides as guide, index (guide.href)}
-		<SidebarGuide {guide} first={index === 0} />
+	{#each nav.items as node (node.href)}
+		<SidebarNode {node} defaultOpen={node.href === openByDefault} />
 	{/each}
 </nav>
