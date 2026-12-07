@@ -1,3 +1,4 @@
+import type { Post } from './posts';
 import type { CookbookMeta, FolderMeta, NodeRef, SectionMeta } from '@cookbookgg/content-tools';
 
 export type { CookbookMeta, FolderMeta, NodeRef, SectionMeta };
@@ -35,6 +36,7 @@ export type Cookbook = {
 	avatar?: string;
 	hidden: boolean;
 	items: Node[];
+	postCount: number;
 };
 
 export type NavPage = SectionSummary & { kind: 'page' };
@@ -53,4 +55,8 @@ export type CookbookSummary = Pick<Cookbook, 'slug' | 'title' | 'href' | 'avatar
 
 export type Redirect = { from: string; to: string };
 
-export type ContentIndex = { cookbooks: Cookbook[]; redirects: Redirect[] };
+export type ContentIndex = {
+	cookbooks: Cookbook[];
+	redirects: Redirect[];
+	feeds: Record<string, Post[]>;
+};

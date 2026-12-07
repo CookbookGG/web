@@ -1,7 +1,12 @@
 import { cookbookHref, type CookbookMeta } from '@cookbookgg/content-tools';
 import type { Cookbook, Node } from '$lib/types/content';
 
-export const buildCookbook = (slug: string, meta: CookbookMeta, items: Node[]): Cookbook => ({
+export const buildCookbook = (
+	slug: string,
+	meta: CookbookMeta,
+	items: Node[],
+	postCount: number
+): Cookbook => ({
 	slug,
 	title: meta.title,
 	href: cookbookHref(slug),
@@ -9,5 +14,6 @@ export const buildCookbook = (slug: string, meta: CookbookMeta, items: Node[]): 
 	banner: meta.banner,
 	avatar: meta.avatar,
 	hidden: meta.hidden ?? false,
-	items
+	items,
+	postCount
 });
