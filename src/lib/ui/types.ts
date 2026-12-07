@@ -1,4 +1,5 @@
 import type { Snippet } from 'svelte';
+import type { Breakpoint } from './responsive/breakpoints';
 
 export type ButtonProps = {
 	variant?: 'primary' | 'ghost';
@@ -21,6 +22,10 @@ export type LinkProps = {
 
 export type DisclosureProps = {
 	open?: boolean;
+	expandAt?: Breakpoint;
+	chevron?: boolean;
+	summaryClass?: string;
+	class?: string;
 	summary: Snippet;
 	children: Snippet;
 };
