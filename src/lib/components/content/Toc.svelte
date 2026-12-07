@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Heading } from '$lib/types/content';
-	import { tocIndent } from './utils/toc/tocIndent';
+	import TocList from './TocList.svelte';
+	import { nestHeadings } from './utils/toc/nestHeadings';
 
 	const { headings, class: className }: { headings: Heading[]; class?: string } = $props();
 </script>
@@ -15,17 +16,6 @@
 		data-toc
 		class="scroll-thin max-h-[60vh] px-1 pb-2 min-[1600px]:max-h-[calc(100vh-10rem)]"
 	>
-		<ul class="flex flex-col gap-1 text-sm">
-			{#each headings as heading (heading.id)}
-				<li class={tocIndent(heading.depth)}>
-					<a
-						href="#{heading.id}"
-						class="block truncate rounded-md px-2 py-1 text-fg-muted hover:text-fg aria-[current=location]:bg-surface-raised aria-[current=location]:text-fg"
-					>
-						{heading.text}
-					</a>
-				</li>
-			{/each}
-		</ul>
+		<TocList nodes={nestHeadings(headings)} />
 	</nav>
 </details>

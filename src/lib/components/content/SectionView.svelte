@@ -29,7 +29,7 @@
 	class={[
 		'flex flex-col gap-6',
 		showToc &&
-			'min-[1600px]:grid min-[1600px]:grid-cols-[minmax(0,var(--measure))_minmax(0,1fr)] min-[1600px]:gap-x-8'
+			'min-[1600px]:grid min-[1600px]:grid-cols-[minmax(0,var(--measure))_14rem] min-[1600px]:gap-x-16'
 	]}
 	{@attach tocSpy(section.headings.map(({ id }) => id))}
 >
@@ -46,7 +46,7 @@
 	{#if showToc}
 		<Toc
 			headings={section.headings}
-			class="max-w-measure min-[1600px]:sticky min-[1600px]:w-56 min-[1600px]:justify-self-end min-[1600px]:top-8 min-[1600px]:col-start-2 min-[1600px]:row-span-3 min-[1600px]:row-start-1 min-[1600px]:self-start"
+			class="max-w-measure min-[1600px]:sticky min-[1600px]:top-8 min-[1600px]:col-start-2 min-[1600px]:row-span-2 min-[1600px]:row-start-2 min-[1600px]:self-start"
 		/>
 	{/if}
 	<div class="min-w-0 min-[1600px]:col-start-1">
