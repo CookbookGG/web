@@ -31,7 +31,7 @@
 	class={[
 		'flex flex-col gap-6',
 		showToc &&
-			'min-[1600px]:grid min-[1600px]:grid-cols-[minmax(0,var(--measure))_14rem] min-[1600px]:gap-x-16'
+			'min-[1600px]:grid min-[1600px]:grid-cols-[minmax(0,var(--measure))_14rem] min-[1600px]:gap-x-24'
 	]}
 	{@attach tocSpy(section.headings.map(({ id }) => id))}
 >
