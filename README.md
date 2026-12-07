@@ -93,6 +93,17 @@ Breakpoints are named and defined once in `src/lib/theme/breakpoints.css`: `desk
 
 `scripts/responsive/check-responsive.mjs` runs as part of `pnpm lint` and enforces these rules.
 
+## Clips
+
+Posts live in the content repo as one markdown file per post under `posts/<cookbook>/<yyyy-mm-dd>-<id>.md`, with YAML frontmatter (`date`, `author`, `tags`, `draft`) and a root `authors.yaml`. Guides keep sibling YAML, posts use frontmatter.
+
+- `/{cookbook}` is clips page 1, `/{cookbook}/clips/{n}` is page n (20 posts each) and `/{cookbook}/clips/tag/{tag}` (plus `/{n}`) lists one tag. `/{cookbook}/clips`, `/clips/1` redirect to the canonical URL.
+- Every listing is prerendered and works without JavaScript. With JavaScript, scrolling appends the next pages from `/{cookbook}/clips/pages/{n}.json` (4 pages, then a Load more button).
+- Search loads `/{cookbook}/clips/search.json` once, on first focus or when a tag chip is toggled. `#tag` terms are exact tag filters (AND), other terms must all appear in the post text, author name or tags. The query is shared through `?q=`.
+- Tag pages with fewer than 3 posts, and tag pages beyond page 1, are `noindex, follow`. The sitemap lists listing pages and tag pages with 3 or more posts for listed cookbooks.
+- A cookbook with no posts keeps the redirect to its first guide page and has no Clips entry.
+- Budget (`budget.json`): total JS 65 KB, largest single page JS 60 KB, CSS 15 KB, largest HTML 50 KB and largest prerendered JSON 120 KB, all gzip.
+
 ## Build
 
 ```sh
