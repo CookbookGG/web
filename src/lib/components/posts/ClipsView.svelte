@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ListingMeta from '$lib/components/meta/ListingMeta.svelte';
 	import PageHeader from '$lib/components/content/PageHeader.svelte';
 	import type { Crumb } from '$lib/types/content';
 	import type { Page, Post, TagCount } from '$lib/types/posts';
@@ -6,6 +7,7 @@
 	import PostList from './PostList.svelte';
 	import TopTags from './TopTags.svelte';
 	import { listingHref } from './utils/feed/listingHref';
+	import { pageHrefs } from './utils/feed/pageHrefs';
 
 	type Props = {
 		cookbook: string;
@@ -15,15 +17,21 @@
 		tags: TagCount[];
 		crumbs: Crumb[];
 		tag?: string;
+		thin?: boolean;
 	};
 
-	const { cookbook, title, heading, page, tags, crumbs, tag }: Props = $props();
+	const { cookbook, title, heading, page, tags, crumbs, tag, thin = false }: Props = $props();
 	const hrefOf = $derived(listingHref(cookbook, tag));
+	const hrefs = $derived(pageHrefs(page.page, page.pageCount, hrefOf));
+	const noindex = $derived(tag !== undefined && (thin || page.page >= 2));
+	const description = $derived(`${heading}, page ${page.page} of ${page.pageCount}`);
 </script>
 
 <svelte:head>
 	<title>{title}</title>
 </svelte:head>
+
+<ListingMeta href={hrefOf(page.page)} {description} prev={hrefs.prev} next={hrefs.next} {noindex} />
 
 <PageHeader {crumbs} />
 
