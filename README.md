@@ -1,38 +1,86 @@
-# sv
+# Cookbook web
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A fully prerendered SvelteKit site built from the content in [CookbookGG/content](https://github.com/CookbookGG/content) and hosted on Vercel. There is no runtime API and no client-side markdown.
 
-## Creating a project
+## Local development
 
-If you're seeing this, you've probably already done this step. Congrats!
+Prerequisites: Node 22 and pnpm.
 
-```sh
-# create a new project in the current directory
-npx sv create
-
-# create a new project in my-app
-npx sv create my-app
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+### Quick start
 
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+pnpm install
+pnpm dev
 ```
 
-## Building
+The first run shallow-clones the content into `.content/` as read-only files and prints a hint about editing content.
 
-To create a production version of your app:
+### Editing content
+
+Clone the content repo outside this repo, then point the site at it:
 
 ```sh
-npm run build
+git clone git@github.com:CookbookGG/content.git ~/content
+CONTENT_DIR=~/content pnpm dev
 ```
 
-You can preview the production build with `npm run preview`.
+Or keep the setting in the gitignored `.env.local`:
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+```sh
+cp .env.example .env.local
+pnpm dev
+```
+
+The shell value of `CONTENT_DIR` wins over `.env.local`. Set `CONTENT_DRAFTS=1` to show draft sections in dev.
+
+### Live reload
+
+Editing any `.md`, section `.yaml`, `cookbook.yaml` or `redirects.yaml` under `CONTENT_DIR` reloads the browser with fresh content. Validation errors appear in the Vite error overlay and clear once the file is fixed. Other files, such as `README.md`, do not trigger a reload.
+
+On WSL keep `~/content` on the Linux filesystem, because file watching does not work for `/mnt/c` paths.
+
+### Validating before a content PR
+
+```sh
+CONTENT_DIR=~/content pnpm content:validate
+```
+
+or, without this repo:
+
+```sh
+npx --yes github:CookbookGG/content-tools#v1 validate ~/content
+```
+
+This is the same check that content CI and the web build run.
+
+### Refreshing the read-only copy
+
+```sh
+pnpm content:fetch
+```
+
+### Testing against a content branch
+
+```sh
+CONTENT_REF=<branch> pnpm content:fetch
+```
+
+### Bumping content-tools
+
+Edit the `#vX.Y.Z` pin of `@cookbookgg/content-tools` in `package.json` and run `pnpm install`.
+
+## Build
+
+```sh
+pnpm build
+```
+
+The build fetches content, validates it, prerenders every page and then checks the bundle size budget in `budget.json`.
+
+## Vercel setup checklist
+
+- Framework preset: SvelteKit.
+- Node.js version: 22.
+- Build command: `pnpm build`.
+- Environment variable `CONTENT_TOKEN`, only if the content repo is private.
+- A Deploy Hook created in the Vercel project settings and stored as the content repo secret `VERCEL_DEPLOY_HOOK_URL`, so a push to content `main` redeploys the site.
