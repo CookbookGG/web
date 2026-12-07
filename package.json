@@ -4,17 +4,19 @@
 	"version": "0.0.1",
 	"type": "module",
 	"scripts": {
-		"dev": "vite dev",
-		"build": "vite build",
+		"dev": "sh scripts/fetch-content.sh --if-missing && vite dev",
+		"build": "sh scripts/fetch-content.sh && vite build && node scripts/budget/check-budget.mjs",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"format": "prettier --write .",
-		"lint": "prettier --check . && eslint ."
+		"lint": "prettier --check . && eslint .",
+		"content:fetch": "sh scripts/fetch-content.sh",
+		"content:validate": "sh scripts/validate-content.sh"
 	},
 	"devDependencies": {
-		"@cookbookgg/content-tools": "link:../content-tools",
+		"@cookbookgg/content-tools": "file:../content-tools",
 		"@eslint/compat": "^1.2.5",
 		"@eslint/js": "^9.18.0",
 		"@lucide/svelte": "^0.515.0",
