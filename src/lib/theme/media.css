@@ -1,10 +1,10 @@
-article[data-prose] a[data-media='youtube'] {
+[data-prose] a[data-media='youtube'] {
 	overflow: hidden;
 	position: relative;
 	text-decoration: none;
 }
 
-article[data-prose] [data-media='poster'] {
+[data-prose] [data-media='poster'] {
 	aspect-ratio: auto;
 	border-radius: 0;
 	height: 100%;
@@ -14,7 +14,7 @@ article[data-prose] [data-media='poster'] {
 	width: 100%;
 }
 
-article[data-prose] a[data-media='youtube']::before {
+[data-prose] a[data-media='youtube']::before {
 	background-color: var(--color-accent);
 	border-radius: 50%;
 	content: '';
@@ -27,7 +27,7 @@ article[data-prose] a[data-media='youtube']::before {
 	z-index: 1;
 }
 
-article[data-prose] a[data-media='youtube']::after {
+[data-prose] a[data-media='youtube']::after {
 	border-color: transparent transparent transparent var(--color-accent-contrast);
 	border-style: solid;
 	border-width: 0.75rem 0 0.75rem 1.25rem;
@@ -39,16 +39,16 @@ article[data-prose] a[data-media='youtube']::after {
 	z-index: 2;
 }
 
-article[data-prose] a[data-media='youtube']:focus-visible {
+[data-prose] a[data-media='youtube']:focus-visible {
 	outline: 2px solid var(--color-accent);
 	outline-offset: 2px;
 }
 
-article[data-prose] iframe[data-media] {
+[data-prose] iframe[data-media] {
 	border: 0;
 }
 
-article[data-prose] [data-media-error] {
+[data-prose] [data-media-error] {
 	align-items: center;
 	aspect-ratio: 16 / 9;
 	background-color: var(--color-surface-raised);
@@ -61,11 +61,11 @@ article[data-prose] [data-media-error] {
 	width: min(100%, var(--media-measure));
 }
 
-article[data-prose] [data-media-error] > * {
+[data-prose] [data-media-error] > * {
 	display: none;
 }
 
-article[data-prose] :is(a, div)[data-media-error]::before {
+[data-prose] :is(a, div)[data-media-error]::before {
 	content: 'Media unavailable';
 	position: static;
 	translate: none;
@@ -75,6 +75,6 @@ article[data-prose] :is(a, div)[data-media-error]::before {
 	border-radius: 0;
 }
 
-article[data-prose] :is(a, div)[data-media-error]::after {
+[data-prose] :is(a, div)[data-media-error]::after {
 	content: none;
 }

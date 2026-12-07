@@ -3,9 +3,15 @@
 	import { mediaFallback } from '$lib/actions/mediaFallback';
 	import { youtubeFacade } from '$lib/actions/youtubeFacade';
 
-	const { html }: { html: string } = $props();
+	const { html, as = 'article' }: { html: string; as?: 'article' | 'div' } = $props();
 </script>
 
-<article data-prose {@attach lazyVideo(html)} {@attach mediaFallback(html)} {@attach youtubeFacade}>
+<svelte:element
+	this={as}
+	data-prose
+	{@attach lazyVideo(html)}
+	{@attach mediaFallback(html)}
+	{@attach youtubeFacade}
+>
 	{@html html}
-</article>
+</svelte:element>
