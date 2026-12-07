@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './lib/theme/breakpoints.css';
 @import './lib/theme/tokens.css';
 @import './lib/theme/tailwind.css';
 @import './lib/ui/theme.css';
