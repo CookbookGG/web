@@ -78,6 +78,21 @@ Every color comes from a semantic token. Nothing in `src/` hardcodes a color.
 - `src/lib/ui/theme.css` maps the same tokens onto the vendored component names (`primary`, `destructive`, `secondary`, `input`, `ring`) so the design-system layer follows the theme too.
 - Spacing, radius, fonts and widths are tokens in the same file.
 
+## Responsive conventions
+
+Breakpoints are named and defined once in `src/lib/theme/breakpoints.css`: `desktop` (48rem) and `wide` (100rem), plus the `mobile` variant (below desktop). `src/lib/ui/responsive/breakpoints.ts` mirrors the values, and `pnpm lint` fails when they drift. The Tailwind defaults (`sm`, `md`, `lg`, `xl`, `2xl`) are removed.
+
+1. Mobile first: base classes are mobile, and `desktop:` and `wide:` add to them. Use `mobile:` only for styles that must not leak upward.
+2. Show and hide with `mobile-only`, `desktop-only` or `wide-only`.
+3. Structural responsive changes (display, position, docking, grid columns, sticky) live only in `src/lib/ui` primitives: `Shell`, `ShellHeader`, `AsideLayout` and `Disclosure expandAt`. Other components may use `desktop:` and `wide:` for cosmetic tweaks such as padding, font size and max height.
+4. Layouts that depend on a component's own width use container queries (`@container`, `@md:`), never viewport breakpoints.
+5. Breakpoint values live only in `breakpoints.css`. CSS files use `@variant desktop`, `@variant wide` or `theme(--breakpoint-*)`, never raw pixel media queries.
+6. CSS first: state that CSS can express (the mobile drawer, the TOC at wide widths) must work before hydration and with JavaScript off. The native popover is the single source of truth for the drawer.
+7. JavaScript media logic is only `viewport` from `$lib/ui`, and only for behavior that CSS cannot express, such as closing the drawer on a breakpoint change or gating swipe. Read it only in effects, event handlers or attachments, never in markup.
+8. Motion uses the `--motion-*` tokens and respects reduced motion. Anchor scrolling stays instant.
+
+`scripts/responsive/check-responsive.mjs` runs as part of `pnpm lint` and enforces these rules.
+
 ## Build
 
 ```sh
