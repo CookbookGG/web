@@ -20,7 +20,7 @@
 			href={cookbook.href}
 			label={cookbook.title}
 			{current}
-			class="flex size-9 items-center justify-center"
+			class="flex size-9 shrink-0 items-center justify-center"
 		>
 			<span
 				class={[
