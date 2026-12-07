@@ -32,7 +32,7 @@
 		{placeholder}
 		{onkeydown}
 		autocomplete="off"
-		class="w-full rounded-full border border-border bg-surface-raised py-2 pr-10 pl-9 text-fg outline-offset-0 placeholder:text-fg-muted focus-visible:border-accent focus-visible:outline-1 focus-visible:outline-accent [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:appearance-none"
+		class="w-full appearance-none rounded-full border border-border bg-surface-raised py-2 pr-10 pl-9 text-fg outline-none placeholder:text-fg-muted focus-visible:border-accent focus-visible:shadow-[inset_0_0_0_1px_var(--color-accent)] [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:appearance-none"
 	/>
 	{#if value !== ''}
 		<button
