@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { AsideLayout } from '$lib/ui';
 	import { tocSpy } from '$lib/actions/tocSpy';
 	import { pageTitle } from '$lib/utils/strings/pageTitle';
 	import PageHeader from '$lib/components/content/PageHeader.svelte';
@@ -17,32 +18,25 @@
 	{/if}
 </svelte:head>
 
+{#snippet toc()}
+	<Toc headings={section.headings} />
+{/snippet}
+
 <PageHeader {crumbs} />
 
-<main
-	class={[
-		'flex flex-col gap-6',
-		showToc &&
-			'min-[1600px]:grid min-[1600px]:grid-cols-[minmax(0,var(--measure))_14rem] min-[1600px]:gap-x-24'
-	]}
-	{@attach tocSpy(section.headings.map(({ id }) => id))}
->
-	<header class="flex max-w-measure flex-col gap-1 min-[1600px]:col-start-1">
-		<h1 class="text-3xl font-bold">{section.title}</h1>
-		{#if section.authors.length > 0}
-			<p class="text-sm text-fg-muted">By {section.authors.join(', ')}</p>
-		{/if}
-		{#if section.updated}
-			<p class="text-sm text-fg-muted">Updated {section.updated}</p>
-		{/if}
-	</header>
-	{#if showToc}
-		<Toc
-			headings={section.headings}
-			class="max-w-measure min-[1600px]:sticky min-[1600px]:top-16 min-[1600px]:col-start-2 min-[1600px]:row-start-2 min-[1600px]:self-start"
-		/>
-	{/if}
-	<div class="min-w-0 min-[1600px]:col-start-1">
+<main {@attach tocSpy(section.headings.map(({ id }) => id))}>
+	<AsideLayout aside={showToc ? toc : undefined}>
+		{#snippet header()}
+			<header class="flex max-w-measure flex-col gap-1">
+				<h1 class="text-3xl font-bold">{section.title}</h1>
+				{#if section.authors.length > 0}
+					<p class="text-sm text-fg-muted">By {section.authors.join(', ')}</p>
+				{/if}
+				{#if section.updated}
+					<p class="text-sm text-fg-muted">Updated {section.updated}</p>
+				{/if}
+			</header>
+		{/snippet}
 		<Prose html={section.html} />
-	</div>
+	</AsideLayout>
 </main>

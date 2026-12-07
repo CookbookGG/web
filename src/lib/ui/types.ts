@@ -30,6 +30,12 @@ export type DisclosureProps = {
 	children: Snippet;
 };
 
+export type AsideLayoutProps = {
+	header: Snippet;
+	aside?: Snippet;
+	children: Snippet;
+};
+
 export type PopoverProps = {
 	id: string;
 	label: string;
