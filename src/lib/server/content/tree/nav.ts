@@ -26,4 +26,4 @@ export const toNavCookbook = (cookbook: Cookbook): NavCookbook => ({
 });
 
 export const toCookbookSummaries = (index: ContentIndex): CookbookSummary[] =>
-	index.cookbooks.map(({ slug, title, href }) => ({ slug, title, href }));
+	index.cookbooks.map(({ slug, title, href, avatar }) => ({ slug, title, href, avatar }));

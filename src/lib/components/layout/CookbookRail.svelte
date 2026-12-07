@@ -17,9 +17,21 @@
 			href={cookbook.href}
 			label={cookbook.title}
 			current={isWithinGuide(page.url.pathname, cookbook.href)}
-			class="flex size-11 items-center justify-center text-xs font-semibold"
+			class="flex size-12 items-center justify-center text-xs font-semibold"
 		>
-			{initialsFromTitle(cookbook.title)}
+			{#if cookbook.avatar}
+				<img
+					src={cookbook.avatar}
+					alt=""
+					width="40"
+					height="40"
+					loading="lazy"
+					decoding="async"
+					class="size-10 rounded-md object-cover"
+				/>
+			{:else}
+				{initialsFromTitle(cookbook.title)}
+			{/if}
 		</Link>
 	{/each}
 </nav>

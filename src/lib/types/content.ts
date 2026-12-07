@@ -23,6 +23,7 @@ export type Cookbook = {
 	href: string;
 	description?: string;
 	banner?: string;
+	avatar?: string;
 	guides: Guide[];
 };
 
@@ -30,7 +31,7 @@ export type NavGuide = Omit<Guide, 'sections'> & { sections: SectionSummary[] };
 
 export type NavCookbook = Omit<Cookbook, 'guides'> & { guides: NavGuide[] };
 
-export type CookbookSummary = Pick<Cookbook, 'slug' | 'title' | 'href'>;
+export type CookbookSummary = Pick<Cookbook, 'slug' | 'title' | 'href' | 'avatar'>;
 
 export type Redirect = { from: string; to: string };
 
