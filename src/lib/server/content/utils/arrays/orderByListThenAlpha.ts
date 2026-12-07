@@ -20,8 +20,4 @@ export const orderByListThenAlpha = <T>(
 	ordered: readonly string[],
 	labelOf: (item: T) => string
 ): T[] =>
-	sortBy(
-		items,
-		byRank(rankIn(keyOf, ordered)),
-		(a, b) => labelOf(a).localeCompare(labelOf(b))
-	);
+	sortBy(items, byRank(rankIn(keyOf, ordered)), (a, b) => labelOf(a).localeCompare(labelOf(b)));

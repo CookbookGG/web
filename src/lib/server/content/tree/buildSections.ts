@@ -20,17 +20,19 @@ const bySlug = (a: ValidSection, b: ValidSection): number =>
 export const isVisible = (section: ValidSection, includeDrafts: boolean): boolean =>
 	includeDrafts || !section.meta.draft;
 
-const toSection = (rendered: Record<string, RenderedMarkdown>) => (section: ValidSection): Section => ({
-	...section.ref,
-	slug: section.ref.section,
-	title: section.meta.title ?? titleFromSlug(section.ref.section),
-	href: sectionHref(section.ref),
-	description: section.meta.description,
-	authors: section.meta.authors ?? [],
-	updated: section.meta.updated,
-	html: rendered[section.path].html,
-	headings: rendered[section.path].headings
-});
+const toSection =
+	(rendered: Record<string, RenderedMarkdown>) =>
+	(section: ValidSection): Section => ({
+		...section.ref,
+		slug: section.ref.section,
+		title: section.meta.title ?? titleFromSlug(section.ref.section),
+		href: sectionHref(section.ref),
+		description: section.meta.description,
+		authors: section.meta.authors ?? [],
+		updated: section.meta.updated,
+		html: rendered[section.path].html,
+		headings: rendered[section.path].headings
+	});
 
 export const buildSections = (
 	repo: ValidRepo,

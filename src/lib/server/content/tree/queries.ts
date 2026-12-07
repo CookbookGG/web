@@ -17,10 +17,13 @@ type SectionParams = GuideParams & { section: string };
 const segmentsOf = (path: string): string[] => path.split('/').filter(Boolean);
 
 const redirectSegments = (index: ContentIndex, depth: number): string[][] =>
-	index.redirects.map(({ from }) => segmentsOf(from)).filter((segments) => segments.length === depth);
+	index.redirects
+		.map(({ from }) => segmentsOf(from))
+		.filter((segments) => segments.length === depth);
 
-const distinctParams = <T extends Record<string, string>>(params: T[]): T[] =>
-	[...new Map(params.map((param) => [JSON.stringify(param), param])).values()];
+const distinctParams = <T extends Record<string, string>>(params: T[]): T[] => [
+	...new Map(params.map((param) => [JSON.stringify(param), param])).values()
+];
 
 const sectionsOf = (cookbook: Cookbook): Section[] =>
 	cookbook.guides.flatMap((guide) => guide.sections);
@@ -28,7 +31,11 @@ const sectionsOf = (cookbook: Cookbook): Section[] =>
 export const findCookbook = (index: ContentIndex, slug: string): Cookbook | undefined =>
 	index.cookbooks.find((cookbook) => cookbook.slug === slug);
 
-export const findGuide = (index: ContentIndex, cookbook: string, guide: string): Guide | undefined =>
+export const findGuide = (
+	index: ContentIndex,
+	cookbook: string,
+	guide: string
+): Guide | undefined =>
 	findCookbook(index, cookbook)?.guides.find((candidate) => candidate.slug === guide);
 
 export const findSection = (index: ContentIndex, ref: SectionRef): Section | undefined =>
@@ -61,7 +68,11 @@ export const listSectionParams = (index: ContentIndex): SectionParams[] =>
 			guide,
 			section
 		})),
-		...redirectSegments(index, 3).map(([cookbook, guide, section]) => ({ cookbook, guide, section }))
+		...redirectSegments(index, 3).map(([cookbook, guide, section]) => ({
+			cookbook,
+			guide,
+			section
+		}))
 	]);
 
 const toSummary = (section: Section | undefined): SectionSummary | undefined =>

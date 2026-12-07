@@ -4,7 +4,7 @@ export const collectImporters = <T extends { importers: Set<T> }>(
 ): T[] =>
 	seen.includes(mod)
 		? [...seen]
-		: [...mod.importers].reduce((collected, importer) => collectImporters(importer, collected), [
-				...seen,
-				mod
-			]);
+		: [...mod.importers].reduce(
+				(collected, importer) => collectImporters(importer, collected),
+				[...seen, mod]
+			);

@@ -54,5 +54,13 @@ export default ts.config(
 				}
 			]
 		}
+	},
+	{
+		files: ['src/lib/ui/**/*.svelte'],
+		rules: { 'svelte/no-navigation-without-resolve': 'off' }
+	},
+	{
+		files: ['src/lib/components/content/Prose.svelte'],
+		rules: { 'svelte/no-at-html-tags': 'off' }
 	}
 );

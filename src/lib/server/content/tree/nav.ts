@@ -9,7 +9,11 @@ import type {
 	SectionSummary
 } from '$lib/types/content';
 
-const toSectionSummary = ({ slug, title, href }: Section): SectionSummary => ({ slug, title, href });
+const toSectionSummary = ({ slug, title, href }: Section): SectionSummary => ({
+	slug,
+	title,
+	href
+});
 
 const toNavGuide = (guide: Guide): NavGuide => ({
 	...guide,

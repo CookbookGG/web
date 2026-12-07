@@ -3,15 +3,15 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
-  preprocess: vitePreprocess(),
-  kit: {
-    adapter: adapter(),
-    prerender: {
-      handleHttpError: 'fail',
-      handleMissingId: 'fail',
-      handleEntryGeneratorMismatch: 'fail'
-    }
-  }
+	preprocess: vitePreprocess(),
+	kit: {
+		adapter: adapter({ runtime: 'nodejs22.x' }),
+		prerender: {
+			handleHttpError: 'fail',
+			handleMissingId: 'fail',
+			handleEntryGeneratorMismatch: 'fail'
+		}
+	}
 };
 
 export default config;

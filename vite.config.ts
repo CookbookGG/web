@@ -11,22 +11,22 @@ import { resolveIncludeDrafts } from './src/lib/server/content/utils/env/resolve
 const INDEX_MODULE = resolve('src/lib/server/content/index.ts');
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), 'CONTENT_');
-  const contentDir = resolveContentDir(env, process.cwd(), homedir());
-  const includeDrafts = resolveIncludeDrafts(env);
+	const env = loadEnv(mode, process.cwd(), 'CONTENT_');
+	const contentDir = resolveContentDir(env, process.cwd(), homedir());
+	const includeDrafts = resolveIncludeDrafts(env);
 
-  return {
-    plugins: [
-      contentConfig({ contentDir, includeDrafts }),
-      watchContent({ contentDir, indexModule: INDEX_MODULE }),
-      tailwindcss(),
-      sveltekit()
-    ],
-    server: {
-      port: 3000
-    },
-    preview: {
-      port: 3000
-    }
-  };
+	return {
+		plugins: [
+			contentConfig({ contentDir, includeDrafts }),
+			watchContent({ contentDir, indexModule: INDEX_MODULE }),
+			tailwindcss(),
+			sveltekit()
+		],
+		server: {
+			port: 3000
+		},
+		preview: {
+			port: 3000
+		}
+	};
 });

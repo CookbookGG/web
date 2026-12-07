@@ -13,7 +13,8 @@ const VIDEO_TYPES: Record<string, string> = {
 const extensionOf = (url: string): string =>
 	url.split('?')[0].split('.').pop()?.toLowerCase() ?? '';
 
-export const mediaKindOf = (url: string): MediaKind => (IMAGE_EXTENSION.test(url) ? 'image' : 'video');
+export const mediaKindOf = (url: string): MediaKind =>
+	IMAGE_EXTENSION.test(url) ? 'image' : 'video';
 
 const toSourceNode = (url: string): Text => ({
 	type: 'text',
