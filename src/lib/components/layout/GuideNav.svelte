@@ -7,7 +7,7 @@
 
 <nav
 	aria-label="{nav.title} guides"
-	class="scroll-thin flex h-full w-(--sidebar-width) flex-col gap-2 p-4"
+	class="scroll-thin flex h-full w-(--sidebar-width) flex-col gap-1.5 px-1 py-2"
 >
 	{#if nav.banner}
 		<img
@@ -18,7 +18,7 @@
 			class="aspect-video w-full rounded-md object-cover"
 		/>
 	{/if}
-	<p class="px-3 text-lg font-semibold">{nav.title}</p>
+	<p class="px-2 text-lg font-semibold">{nav.title}</p>
 	{#each nav.guides as guide, index (guide.href)}
 		<SidebarGuide {guide} first={index === 0} />
 	{/each}
