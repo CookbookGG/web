@@ -11,7 +11,7 @@
 
 <nav
 	aria-label="Cookbooks"
-	class="scroll-thin flex h-full w-(--rail-width) shrink-0 flex-col items-center gap-2 border-r border-border bg-surface py-3"
+	class="scroll-hidden flex h-full w-(--rail-width) shrink-0 flex-col items-center gap-2 border-r border-border bg-surface py-3"
 >
 	<RailLogo />
 	{#each cookbooks as cookbook (cookbook.slug)}
