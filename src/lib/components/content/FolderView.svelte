@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Crumb, NavFolder } from '$lib/types/content';
+	import { pageTitle } from '$lib/utils/strings/pageTitle';
 	import PageHeader from './PageHeader.svelte';
 	import NodeOutline from './NodeOutline.svelte';
 
@@ -7,7 +8,7 @@
 </script>
 
 <svelte:head>
-	<title>{folder.title}</title>
+	<title>{pageTitle(folder.title)}</title>
 	{#if folder.description}
 		<meta name="description" content={folder.description} />
 	{/if}

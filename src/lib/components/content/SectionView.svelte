@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { tocSpy } from '$lib/actions/tocSpy';
+	import { pageTitle } from '$lib/utils/strings/pageTitle';
 	import PageHeader from '$lib/components/content/PageHeader.svelte';
 	import Prose from '$lib/components/content/Prose.svelte';
 	import Toc from '$lib/components/content/Toc.svelte';
@@ -10,7 +11,7 @@
 </script>
 
 <svelte:head>
-	<title>{section.title}</title>
+	<title>{pageTitle(section.title)}</title>
 	{#if section.description}
 		<meta name="description" content={section.description} />
 	{/if}

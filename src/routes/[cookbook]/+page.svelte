@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { pageTitle } from '$lib/utils/strings/pageTitle';
 	import NodeOutline from '$lib/components/content/NodeOutline.svelte';
 
 	const { data } = $props();
@@ -6,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>{nav.title}</title>
+	<title>{pageTitle(nav.title)}</title>
 </svelte:head>
 
 <main class="flex max-w-measure flex-col gap-4">
