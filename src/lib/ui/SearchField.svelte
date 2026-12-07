@@ -23,7 +23,7 @@
 
 <label class={['relative flex items-center', className]}>
 	<span class="sr-only">{label}</span>
-	<Icon name="search" class="pointer-events-none absolute left-3 text-fg-muted" />
+	<Icon name="search" class="pointer-events-none absolute left-3.5 text-fg-muted" />
 	<input
 		bind:this={input}
 		type="search"
@@ -32,7 +32,7 @@
 		{placeholder}
 		{onkeydown}
 		autocomplete="off"
-		class="w-full appearance-none rounded-full border border-border bg-surface-raised py-2 pr-10 pl-9 text-fg outline-none placeholder:text-fg-muted focus-visible:border-accent focus-visible:shadow-[inset_0_0_0_1px_var(--color-accent)] [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:appearance-none"
+		class="h-10 w-full min-w-0 appearance-none rounded-full border border-input bg-surface-raised py-1 pr-10 pl-10 text-base text-fg shadow-xs transition-[color,box-shadow] outline-none placeholder:text-fg-muted focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:appearance-none"
 	/>
 	{#if value !== ''}
 		<button
