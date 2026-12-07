@@ -26,7 +26,7 @@
 	]}
 	{@attach tocSpy(section.headings.map(({ id }) => id))}
 >
-	<header class="flex max-w-measure flex-col gap-1 md:-ml-10 min-[1600px]:col-start-1">
+	<header class="flex max-w-measure flex-col gap-1 min-[1600px]:col-start-1">
 		<h1 class="text-3xl font-bold">{section.title}</h1>
 		{#if section.authors.length > 0}
 			<p class="text-sm text-fg-muted">By {section.authors.join(', ')}</p>

@@ -16,9 +16,9 @@
 <PageHeader {crumbs} />
 
 <main class="flex max-w-measure flex-col gap-4">
-	<h1 class="text-3xl font-bold md:-ml-10">{folder.title}</h1>
+	<h1 class="text-3xl font-bold">{folder.title}</h1>
 	{#if folder.description}
-		<p class="text-fg-muted md:-ml-10">{folder.description}</p>
+		<p class="text-fg-muted">{folder.description}</p>
 	{/if}
 	<NodeOutline nodes={folder.children} />
 </main>
