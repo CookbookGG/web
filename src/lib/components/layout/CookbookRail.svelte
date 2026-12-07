@@ -3,7 +3,7 @@
 	import { Link } from '$lib/ui';
 	import type { CookbookSummary } from '$lib/types/content';
 	import { isWithinGuide } from './utils/nav/isWithinGuide';
-	import { initialsFromTitle } from './utils/strings/initialsFromTitle';
+	import { initialsFromTitle } from '$lib/utils/strings/initialsFromTitle';
 	import RailLogo from './RailLogo.svelte';
 
 	const { cookbooks }: { cookbooks: CookbookSummary[] } = $props();
