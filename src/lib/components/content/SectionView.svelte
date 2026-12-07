@@ -2,19 +2,10 @@
 	import { tocSpy } from '$lib/actions/tocSpy';
 	import PageHeader from '$lib/components/content/PageHeader.svelte';
 	import Prose from '$lib/components/content/Prose.svelte';
-	import SectionPager from '$lib/components/content/SectionPager.svelte';
 	import Toc from '$lib/components/content/Toc.svelte';
-	import type { Crumb, Section, SectionSummary } from '$lib/types/content';
+	import type { Crumb, Section } from '$lib/types/content';
 
-	const {
-		section,
-		crumbs,
-		neighbours
-	}: {
-		section: Section;
-		crumbs: Crumb[];
-		neighbours: { prev?: SectionSummary; next?: SectionSummary };
-	} = $props();
+	const { section, crumbs }: { section: Section; crumbs: Crumb[] } = $props();
 	const showToc = $derived(section.headings.length >= 2);
 </script>
 
@@ -47,13 +38,10 @@
 	{#if showToc}
 		<Toc
 			headings={section.headings}
-			class="max-w-measure min-[1600px]:sticky min-[1600px]:top-8 min-[1600px]:col-start-2 min-[1600px]:row-span-2 min-[1600px]:row-start-2 min-[1600px]:self-start"
+			class="max-w-measure min-[1600px]:sticky min-[1600px]:top-8 min-[1600px]:col-start-2 min-[1600px]:row-start-2 min-[1600px]:self-start"
 		/>
 	{/if}
 	<div class="min-w-0 min-[1600px]:col-start-1">
 		<Prose html={section.html} />
-	</div>
-	<div class="min-[1600px]:col-start-1">
-		<SectionPager prev={neighbours.prev} next={neighbours.next} />
 	</div>
 </main>
