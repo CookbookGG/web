@@ -20,6 +20,6 @@ const attrsFor = (tagName: string): Attributes | undefined =>
 export const rehypeMediaAttrs = () => (tree: Root) => {
 	visit(tree, 'element', (element) => {
 		const attrs = attrsFor(element.tagName);
-		if (attrs) element.properties = { ...element.properties, ...attrs };
+		if (attrs) element.properties = { ...attrs, ...element.properties };
 	});
 };

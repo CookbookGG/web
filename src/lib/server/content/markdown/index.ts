@@ -1,7 +1,6 @@
 import type { Heading } from '$lib/types/content';
 import { once } from '$lib/utils/functions/once';
 import { createProcessor } from './processor';
-import { isolateGifLines } from './utils/gif';
 
 export type RenderedMarkdown = { html: string; headings: Heading[] };
 
@@ -15,7 +14,6 @@ const collectResult = (file: ProcessedFile): RenderedMarkdown => ({
 });
 
 export const renderMarkdown = async (md: string): Promise<RenderedMarkdown> => {
-	const isolated = isolateGifLines(md);
-	const file = await processor().process(isolated);
+	const file = await processor().process(md);
 	return collectResult(file);
 };
