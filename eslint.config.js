@@ -62,6 +62,10 @@ export default ts.config(
 		rules: { 'svelte/no-navigation-without-resolve': 'off' }
 	},
 	{
+		files: ['src/lib/components/search/utils/url/queryParam.ts'],
+		rules: { 'svelte/no-navigation-without-resolve': 'off' }
+	},
+	{
 		files: [
 			'src/lib/components/content/Prose.svelte',
 			'src/lib/components/content/Breadcrumbs.svelte'

@@ -13,3 +13,5 @@ export const tagHref = (cookbook: string, tag: string, page = 1): string =>
 
 export const pageJsonHref = (cookbook: string, page: number, tag?: string): string =>
 	`${listingBase(cookbook, tag)}/pages/${page}.json`;
+
+export const searchIndexHref = (cookbook: string): string => `${listingBase(cookbook)}/search.json`;

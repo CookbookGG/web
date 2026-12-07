@@ -6,11 +6,14 @@
 		href,
 		variant = 'item',
 		current = false,
+		pressed,
 		label,
 		rel,
+		onclick,
 		class: className,
 		children
 	}: LinkProps = $props();
+	const highlighted = $derived(current || pressed === true);
 	const variants = {
 		item: 'rounded-md',
 		text: 'underline-offset-4 hover:underline',
@@ -39,12 +42,13 @@
 	{rel}
 	aria-label={label}
 	title={label}
-	aria-current={current ? 'page' : undefined}
+	aria-current={current ? 'page' : pressed ? 'true' : undefined}
+	{onclick}
 	class={cn(
 		'outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent',
 		variants[variant],
 		className ?? defaultSpacing[variant],
-		current ? states[variant].current : states[variant].idle
+		highlighted ? states[variant].current : states[variant].idle
 	)}
 >
 	{@render children()}

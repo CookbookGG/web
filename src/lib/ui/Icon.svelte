@@ -6,6 +6,7 @@
 	import Folder from '@lucide/svelte/icons/folder';
 	import Menu from '@lucide/svelte/icons/menu';
 	import Search from '@lucide/svelte/icons/search';
+	import Close from '@lucide/svelte/icons/x';
 	import type { IconName, IconProps } from './types';
 
 	const icons = {
@@ -15,7 +16,8 @@
 		file: File,
 		menu: Menu,
 		clips: Clips,
-		search: Search
+		search: Search,
+		close: Close
 	} satisfies Record<IconName, typeof Folder>;
 
 	const { name, class: className }: IconProps = $props();

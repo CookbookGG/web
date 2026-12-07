@@ -25,7 +25,7 @@
 	{/if}
 	<p class="px-2 text-lg font-semibold">{nav.title}</p>
 	{#if nav.postCount > 0}
-		<div data-sveltekit-preload-code="hover">
+		<div data-sveltekit-preload-code="hover" class="mb-1 border-b border-border pb-2">
 			<Link
 				href={nav.href}
 				current={isClipsCurrent(page.url.pathname, nav.href)}

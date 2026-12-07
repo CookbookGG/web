@@ -1,10 +1,9 @@
-import type { Crumb, Cookbook } from '$lib/types/content';
+import type { Cookbook } from '$lib/types/content';
 import type { Page, Post, TagCount } from '$lib/types/posts';
 import { pageTitle } from '$lib/utils/strings/pageTitle';
-import { clipsBreadcrumbs, landingBreadcrumbs, tagBreadcrumbs } from '../tree/nodes/breadcrumbs';
 import { tagCounts } from './tags/tagCounts';
 
-const TOP_TAG_LIMIT = 12;
+const TOP_TAG_LIMIT = 20;
 
 export type Listing = {
 	cookbook: string;
@@ -12,7 +11,6 @@ export type Listing = {
 	heading: string;
 	page: Page<Post>;
 	tags: TagCount[];
-	crumbs: Crumb[];
 	tag?: string;
 	thin: boolean;
 };
@@ -28,7 +26,6 @@ export const feedListing = (cookbook: Cookbook, feed: Post[], page: Page<Post>):
 	heading: `${cookbook.title} clips`,
 	page,
 	tags: topTags(feed),
-	crumbs: page.page <= 1 ? landingBreadcrumbs(cookbook) : clipsBreadcrumbs(cookbook, page.page),
 	thin: false
 });
 
@@ -44,7 +41,6 @@ export const tagListing = (
 	heading: `${cookbook.title} #${tag} clips`,
 	page,
 	tags: topTags(feed),
-	crumbs: tagBreadcrumbs(cookbook, tag, page.page),
 	tag,
 	thin
 });

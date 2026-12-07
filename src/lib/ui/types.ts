@@ -1,4 +1,5 @@
 import type { Snippet } from 'svelte';
+import type { ClassValue } from 'svelte/elements';
 import type { Breakpoint } from './responsive/breakpoints';
 
 export type ButtonProps = {
@@ -16,9 +17,11 @@ export type LinkProps = {
 	href: string;
 	variant?: 'item' | 'text' | 'chip';
 	current?: boolean;
+	pressed?: boolean;
 	label?: string;
 	rel?: 'prev' | 'next';
-	class?: string;
+	onclick?: (event: MouseEvent) => void;
+	class?: ClassValue;
 	children: Snippet;
 };
 
@@ -38,7 +41,15 @@ export type AsideLayoutProps = {
 	children: Snippet;
 };
 
-export type IconName = 'folder' | 'folder-open' | 'chevron' | 'file' | 'menu' | 'clips' | 'search';
+export type IconName =
+	| 'folder'
+	| 'folder-open'
+	| 'chevron'
+	| 'file'
+	| 'menu'
+	| 'clips'
+	| 'search'
+	| 'close';
 
 export type IconProps = {
 	name: IconName;
@@ -68,6 +79,8 @@ export type SearchFieldProps = {
 	label: string;
 	placeholder?: string;
 	onkeydown?: (event: KeyboardEvent) => void;
+	onclear?: () => void;
+	clearLabel?: string;
 	class?: string;
 };
 

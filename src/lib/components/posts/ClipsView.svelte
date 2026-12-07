@@ -1,12 +1,14 @@
 <script lang="ts">
 	import ListingMeta from '$lib/components/meta/ListingMeta.svelte';
-	import PageHeader from '$lib/components/content/PageHeader.svelte';
-	import type { Crumb } from '$lib/types/content';
+	import { ClipsSearch } from '$lib/components/search/ClipsSearch.svelte';
+	import SearchBar from '$lib/components/search/SearchBar.svelte';
+	import SearchPanel from '$lib/components/search/SearchPanel.svelte';
 	import type { Page, Post, TagCount } from '$lib/types/posts';
-	import ClipsPager from './ClipsPager.svelte';
-	import PostList from './PostList.svelte';
-	import TopTags from './TopTags.svelte';
+	import { AsideLayout, ShellHeader } from '$lib/ui';
 	import { pageJsonHref } from '$lib/utils/paths/clipsHrefs';
+	import ClipsPager from './ClipsPager.svelte';
+	import ClipsTags from './ClipsTags.svelte';
+	import PostList from './PostList.svelte';
 	import { listingHref } from './utils/feed/listingHref';
 	import { pageHrefs } from './utils/feed/pageHrefs';
 
@@ -16,7 +18,6 @@
 		heading: string;
 		page: Page<Post>;
 		tags: TagCount[];
-		crumbs: Crumb[];
 		tag?: string;
 		thin?: boolean;
 		appended?: number;
@@ -28,11 +29,21 @@
 		heading,
 		page,
 		tags,
-		crumbs,
 		tag,
 		thin = false,
 		appended = $bindable(0)
 	}: Props = $props();
+
+	const search = $derived(new ClipsSearch(cookbook, tag === undefined ? '' : `#${tag}`));
+	$effect.pre(() => {
+		void search.generation;
+		appended = 0;
+	});
+
+	$effect(() => {
+		if (search.generation > 0) window.scrollTo({ top: 0, behavior: 'instant' });
+	});
+
 	const hrefOf = $derived(listingHref(cookbook, tag));
 	const jsonHrefOf = $derived((n: number) => pageJsonHref(cookbook, n, tag));
 	const hrefs = $derived(pageHrefs(page.page, page.pageCount, hrefOf));
@@ -46,20 +57,38 @@
 
 <ListingMeta href={hrefOf(page.page)} {description} prev={hrefs.prev} next={hrefs.next} {noindex} />
 
-<PageHeader {crumbs} />
+{#snippet aside()}
+	<ClipsTags {cookbook} {tags} {search} />
+{/snippet}
 
-<main data-pagefind-ignore class="flex max-w-measure flex-col gap-4">
-	<h1 class="text-3xl font-bold">{heading}</h1>
-	<TopTags {cookbook} {tags} current={tag} />
-	<PostList posts={page.items} {cookbook} />
-	{#key hrefOf(page.page)}
-		<ClipsPager
-			{cookbook}
-			page={page.page}
-			pageCount={page.pageCount}
-			{hrefOf}
-			{jsonHrefOf}
-			bind:appended
-		/>
-	{/key}
+<ShellHeader>
+	<div class="desktop:ps-10">
+		<SearchBar {search} />
+	</div>
+</ShellHeader>
+
+<main data-pagefind-ignore>
+	<AsideLayout {aside}>
+		{#snippet header()}
+			<h1 class="sr-only">{heading}</h1>
+		{/snippet}
+		<div class="flex max-w-measure flex-col gap-4">
+			<SearchPanel {search} />
+			<div hidden={search.active}>
+				<div class="flex flex-col gap-4">
+					<PostList posts={page.items} {cookbook} />
+					{#key `${hrefOf(page.page)}#${search.generation}`}
+						<ClipsPager
+							{cookbook}
+							page={page.page}
+							pageCount={page.pageCount}
+							{hrefOf}
+							{jsonHrefOf}
+							bind:appended
+						/>
+					{/key}
+				</div>
+			</div>
+		</div>
+	</AsideLayout>
 </main>
