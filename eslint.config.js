@@ -36,5 +36,23 @@ export default ts.config(
 				svelteConfig
 			}
 		}
+	},
+	{
+		files: ['src/**/*.{ts,svelte}'],
+		ignores: ['src/lib/ui/**'],
+		rules: {
+			'no-restricted-imports': [
+				'error',
+				{
+					patterns: [
+						'bits-ui',
+						'bits-ui/*',
+						'$lib/ui/_vendor',
+						'$lib/ui/_vendor/*',
+						'**/ui/_vendor/**'
+					]
+				}
+			]
+		}
 	}
 );
