@@ -68,11 +68,9 @@
 </ShellHeader>
 
 <main data-pagefind-ignore>
+	<h1 class="sr-only">{heading}</h1>
 	<AsideLayout {aside}>
-		{#snippet header()}
-			<h1 class="sr-only">{heading}</h1>
-		{/snippet}
-		<div class="flex max-w-measure flex-col gap-4">
+		<div class="flex max-w-measure flex-col gap-4 desktop:pt-6">
 			<SearchPanel {search} />
 			<div hidden={search.active}>
 				<div class="flex flex-col gap-4">

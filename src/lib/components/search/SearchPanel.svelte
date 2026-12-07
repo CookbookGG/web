@@ -5,7 +5,9 @@
 	const { search }: { search: ClipsSearch } = $props();
 </script>
 
-<p class="min-h-5 text-sm text-fg-muted" aria-live="polite">{search.message}</p>
+<p class={search.message === '' ? 'sr-only' : 'text-sm text-fg-muted'} aria-live="polite">
+	{search.message}
+</p>
 
 {#if search.active && search.status === 'ready'}
 	{#if search.matches.length === 0}

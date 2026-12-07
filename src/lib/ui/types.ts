@@ -36,7 +36,7 @@ export type DisclosureProps = {
 };
 
 export type AsideLayoutProps = {
-	header: Snippet;
+	header?: Snippet;
 	aside?: Snippet;
 	children: Snippet;
 };
