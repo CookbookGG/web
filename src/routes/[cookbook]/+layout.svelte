@@ -11,6 +11,6 @@
 </svelte:head>
 
 <Sidebar nav={data.nav} cookbooks={data.cookbooks} />
-<div class="min-h-screen p-4 md:ml-(--nav-width) md:py-8 md:pr-8 md:pl-14">
+<div class="min-h-screen p-4 md:ml-(--nav-width) md:pt-16 md:pr-8 md:pb-8 md:pl-14">
 	{@render children()}
 </div>
