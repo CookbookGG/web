@@ -13,8 +13,5 @@ export const isListed = (cookbook: Cookbook): boolean => !cookbook.hidden;
 export const listedCookbooks = (index: ContentIndex): Cookbook[] =>
 	index.cookbooks.filter(isListed);
 
-export const firstCookbookHref = (index: ContentIndex): string =>
-	(listedCookbooks(index)[0] ?? index.cookbooks[0]).href;
-
 export const listCookbookParams = (index: ContentIndex): CookbookParams[] =>
 	index.cookbooks.map(({ slug }) => ({ cookbook: slug }));

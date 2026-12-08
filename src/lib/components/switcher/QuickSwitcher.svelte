@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { getDrawer } from '$lib/ui';
 	import { CommandPalette } from '$lib/ui/command';
 	import { guidesProvider } from './providers/guides';
 	import { previewByKind } from './previews';
@@ -19,9 +18,12 @@
 	const HINT =
 		'Arrow keys or Tab to move, Right arrow to enter a folder, Left arrow or Backspace to go up, Enter to open, Ctrl or Cmd+Enter for a new tab, Escape to close';
 
-	let { open = $bindable(false), cookbook }: { open?: boolean; cookbook?: string } = $props();
+	let {
+		open = $bindable(false),
+		cookbook,
+		onopen
+	}: { open?: boolean; cookbook?: string; onopen?: () => void } = $props();
 
-	const drawer = getDrawer();
 	const switcher = createSwitcher(guidesProvider);
 
 	let query = $state('');
@@ -82,7 +84,7 @@
 	};
 
 	$effect(() => {
-		if (open) drawer.hide();
+		if (open) onopen?.();
 	});
 
 	$effect(() => {

@@ -1,5 +1,4 @@
-import { redirect } from '@sveltejs/kit';
 import { loadContent } from '$lib/server/content';
-import { firstCookbookHref } from '$lib/server/content/tree/queries';
+import { buildHome } from '$lib/server/home/buildHome';
 
-export const load = async () => redirect(307, firstCookbookHref(await loadContent()));
+export const load = async () => buildHome(await loadContent());

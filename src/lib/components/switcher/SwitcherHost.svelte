@@ -5,10 +5,11 @@
 
 	type QuickSwitcherProps = {
 		open: boolean;
-		cookbook: string;
+		cookbook?: string;
+		onopen?: () => void;
 	};
 
-	const { cookbook }: { cookbook: string } = $props();
+	const { cookbook, onopen }: { cookbook?: string; onopen?: () => void } = $props();
 
 	const hotkeys = getHotkeys();
 
@@ -25,5 +26,5 @@
 </script>
 
 {#if QuickSwitcher}
-	<QuickSwitcher bind:open {cookbook} />
+	<QuickSwitcher bind:open {cookbook} {onopen} />
 {/if}

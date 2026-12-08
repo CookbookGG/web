@@ -18,7 +18,7 @@ export type ButtonProps = {
 
 export type LinkProps = {
 	href: string;
-	variant?: 'item' | 'text' | 'chip';
+	variant?: 'item' | 'text' | 'chip' | 'primary' | 'outline';
 	current?: boolean;
 	pressed?: boolean;
 	label?: string;

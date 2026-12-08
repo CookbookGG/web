@@ -71,7 +71,8 @@ export default ts.config(
 	{
 		files: [
 			'src/lib/components/content/Prose.svelte',
-			'src/lib/components/content/Breadcrumbs.svelte'
+			'src/lib/components/content/Breadcrumbs.svelte',
+			'src/routes/+page.svelte'
 		],
 		rules: { 'svelte/no-at-html-tags': 'off' }
 	}
