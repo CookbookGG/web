@@ -102,7 +102,7 @@ Posts live in the content repo as one markdown file per post under `posts/<cookb
 - Search loads `/{cookbook}/clips/search.json` once, on first focus or when a tag chip is toggled. `#tag` terms are exact tag filters (AND), other terms must all appear in the post text, author name or tags. The query is shared through `?q=`.
 - Tag pages with fewer than 3 posts, and tag pages beyond page 1, are `noindex, follow`. The sitemap lists listing pages and tag pages with 3 or more posts for listed cookbooks.
 - A cookbook with no posts keeps the redirect to its first guide page and has no Clips entry.
-- Budget (`budget.json`): total JS 80 KB, largest single page JS 60 KB, CSS 15 KB, largest HTML 50 KB and largest prerendered JSON 120 KB, all gzip.
+- Budget (`budget.json`): total JS 85 KB, largest single page JS 60 KB, CSS 15 KB, largest HTML 50 KB and largest prerendered JSON 120 KB, all gzip.
 
 ## Hotkeys and quick switcher
 
@@ -141,6 +141,10 @@ Remapped actions are stored as JSON in `localStorage['cookbook:keymap:v1']`, for
 The switcher opens scoped to the current cookbook, shown as plain text in the breadcrumb row. ArrowRight (caret at the end) on a highlighted cookbook or folder drills into it, and clicking a folder crumb returns to that level. ArrowLeft at the start or Backspace on an empty input keeps going up: folders first, then the cookbook itself, which lands on the root where the cookbooks are listed and filtered by what you type (Enter on one navigates, ArrowRight scopes into it). The root is transient: closing the switcher resets the scope to the current cookbook. An empty query lists recent pages, or the children of the current chip. Scope changes are announced in the polite status line ("Scope: Fox, Basics, 12 results", "Scope: all cookbooks, 10 results").
 
 Clips posts are searchable too, by text, author, tags and `#tag`. `/{cookbook}/clips/switcher.json` holds a compact excerpt per post (about 160 characters) plus the first media url and kind, and is fetched with `?v=` after the first typed character. Pages rank above posts and posts are capped at 25 results. Selecting a post opens its listing page at `#post-{id}`. The preview pane plays the first video (muted, looped) or shows the first image, with `no-referrer`, and falls back to "Media unavailable" when it fails to load. Posts without text are titled "<author> clip · <date>". Matching needs a substring or word prefix; acronyms (2-4 letters) match short titles by word initials, and a looser contiguous-run match is used only when nothing else matches. Only contiguous matched ranges are highlighted. Rows directly under the current chip show the item type or page count, other rows show their parent path.
+
+### Glossary
+
+Cookbooks with a glossary get a "Glossary" row (`/{cookbook}/glossary`) and each term or alias is searchable, selecting a term opens `/{cookbook}/glossary#{slug}`. Terms come from `/{cookbook}/glossary/switcher.json` (under 1 KB gzip each), fetched lazily after the first typed character or when a glossary row is previewed. The preview renders the same table as the page through `glossaryTableHtml` and `Prose`, with the selected term row tinted and matches highlighted in the term column only (definition HTML is not highlighted).
 
 ### Adding a provider
 
