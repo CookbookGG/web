@@ -18,6 +18,7 @@
 		<img
 			src={nav.banner}
 			alt=""
+			referrerpolicy="no-referrer"
 			width="640"
 			height="360"
 			class="aspect-video w-full rounded-md object-cover"
