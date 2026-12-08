@@ -176,13 +176,13 @@
 					id={listId}
 					role="listbox"
 					aria-label={label}
-					class="flex flex-col gap-1 px-2 pb-2"
+					class="flex flex-col gap-1 px-2 py-3"
 				>
 					{#each items as entry, index (keyOf(entry))}
 						{#if sectionOf && (index === 0 || sectionOf(items[index - 1]) !== sectionOf(entry))}
 							<div
 								role="presentation"
-								class="px-2 pt-2 pb-0.5 text-xs font-medium text-fg-muted first:pt-0"
+								class="scroll-mt-3 px-2 pt-3 pb-1 text-xs font-medium text-fg-muted first:pt-0"
 							>
 								{sectionOf(entry)}
 							</div>
