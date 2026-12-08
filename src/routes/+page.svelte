@@ -6,6 +6,7 @@
 	import HomeFooter from '$lib/components/home/HomeFooter.svelte';
 	import HomeHeader from '$lib/components/home/HomeHeader.svelte';
 	import HomeHero from '$lib/components/home/HomeHero.svelte';
+	import SwitcherHost from '$lib/components/switcher/SwitcherHost.svelte';
 
 	const { data } = $props();
 </script>
@@ -23,3 +24,4 @@
 	<ContributePanel />
 </main>
 <HomeFooter />
+<SwitcherHost />

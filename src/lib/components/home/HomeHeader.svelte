@@ -1,5 +1,6 @@
 <script lang="ts">
 	import logo from '$lib/assets/logo.svg';
+	import SwitcherButton from '$lib/components/switcher/SwitcherButton.svelte';
 	import { Link } from '$lib/ui';
 </script>
 
@@ -14,4 +15,5 @@
 		<Link href="#clips" variant="text">Clips</Link>
 		<Link href="#contribute" variant="text">Contribute</Link>
 	</nav>
+	<SwitcherButton />
 </header>

@@ -2,7 +2,7 @@
 	import { Shell } from '$lib/ui';
 	import Sidebar from '$lib/components/layout/Sidebar.svelte';
 	import SwitcherButton from '$lib/components/switcher/SwitcherButton.svelte';
-	import SwitcherHost from '$lib/components/switcher/SwitcherHost.svelte';
+	import CookbookSwitcherHost from '$lib/components/switcher/CookbookSwitcherHost.svelte';
 
 	const { children, data } = $props();
 </script>
@@ -21,7 +21,7 @@
 		<SwitcherButton />
 	{/snippet}
 	{#snippet overlay()}
-		<SwitcherHost cookbook={data.nav.slug} />
+		<CookbookSwitcherHost cookbook={data.nav.slug} />
 	{/snippet}
 	{@render children()}
 </Shell>
