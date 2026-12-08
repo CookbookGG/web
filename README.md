@@ -104,6 +104,16 @@ Posts live in the content repo as one markdown file per post under `posts/<cookb
 - A cookbook with no posts keeps the redirect to its first guide page and has no Clips entry.
 - Budget (`budget.json`): total JS 65 KB, largest single page JS 60 KB, CSS 15 KB, largest HTML 50 KB and largest prerendered JSON 120 KB, all gzip.
 
+## Glossary
+
+A cookbook with `cookbooks/<cookbook>/glossary.yaml` in the content repo gets a glossary page at `/{cookbook}/glossary` (static HTML) and `/{cookbook}/glossary.json` (the tooltip data). Other cookbooks have no glossary page, no sidebar entry and return 404 there. The sidebar shows a Glossary link next to Clips when the cookbook has terms.
+
+- Matching: every occurrence of a term, alias or generated plural in that cookbook's guide pages and clips posts becomes `<a class="gl" href="/{cookbook}/glossary#{slug}">`. Whole words only, longest form first, case-insensitive unless the term sets `caseSensitive`. The plugin runs after sanitize, so it only touches text nodes.
+- Never linked: headings, existing links, `code`, `pre`, `kbd`, `samp`, media blocks, captions, `sup`, `button`, `summary`, and the glossary page itself.
+- Opt-outs: `glossaryLinks: false` in a page or post frontmatter, and `link: false` on a term.
+- Tooltip: terms are underlined with a dotted line. One delegated listener set per `Prose` container loads the tooltip chunk on the first hover, focus or tap, fetches `glossary.json` once and shows a single `popover="manual"` element. Mouse shows after 300 ms and stays open while hovered, keyboard focus shows it and Escape hides it, touch needs a second tap to follow the link. Without JavaScript the links go to the glossary entries.
+- Budget: the tooltip chunk is lazy and never linked from HTML. After the budget check, `scripts/budget/report-glossary-links.mjs` prints the 10 pages with most term links and fails the build when a page with links is within 1 KB of the HTML limit.
+
 ## Build
 
 ```sh
