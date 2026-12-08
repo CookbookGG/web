@@ -1,6 +1,14 @@
 import type { PreviewShard } from '$lib/types/switcher';
 
-export type SwitcherKind = 'cookbook' | 'folder' | 'page';
+export type SwitcherKind = 'cookbook' | 'folder' | 'page' | 'post';
+
+export type PostMeta = {
+	author: string;
+	date: string;
+	tags: string[];
+	text: string;
+	media: boolean;
+};
 
 export type SwitcherItem = {
 	key: string;
@@ -12,6 +20,7 @@ export type SwitcherItem = {
 	avatar?: string;
 	banner?: string;
 	description?: string;
+	post?: PostMeta;
 	folded: { title: string; trail: string };
 };
 

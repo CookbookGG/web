@@ -27,9 +27,8 @@
 	let activeIndex = $state(0);
 
 	const recent = $derived(open ? readRecent(safeLocalStorage()) : []);
-	const results = $derived(
-		listResults({ query, items: switcher.items, recent, cookbook, currentHref })
-	);
+	const allItems = $derived([...switcher.items, ...switcher.posts]);
+	const results = $derived(listResults({ query, items: allItems, recent, cookbook, currentHref }));
 	const activeItem = $derived(results.items[activeIndex]);
 	const data: SwitcherData = $derived({
 		items: switcher.items,
@@ -60,6 +59,10 @@
 	});
 
 	$effect(() => {
+		if (query.trim() !== '') switcher.ensurePosts(cookbook);
+	});
+
+	$effect(() => {
 		const target = activeItem?.cookbook;
 		if (target === undefined) return;
 		const timer = setTimeout(() => switcher.ensureShard(target), PREVIEW_DELAY_MS);
@@ -82,7 +85,7 @@
 	hint={HINT}
 >
 	{#snippet item(entry)}
-		<SwitcherOption item={entry} />
+		<SwitcherOption item={entry} {query} />
 	{/snippet}
 	{#snippet preview(entry)}
 		{@const Preview = previewByKind[entry.kind]}

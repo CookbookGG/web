@@ -2,7 +2,12 @@ import type { SwitcherItem, SwitcherKind } from '../../types';
 
 export type Ranked = { item: SwitcherItem; score: number };
 
-const kindOrder: Readonly<Record<SwitcherKind, number>> = { cookbook: 0, folder: 1, page: 2 };
+const kindOrder: Readonly<Record<SwitcherKind, number>> = {
+	cookbook: 0,
+	folder: 1,
+	page: 2,
+	post: 3
+};
 
 export const compareRanked = (a: Ranked, b: Ranked): number =>
 	b.score - a.score ||
