@@ -1,5 +1,5 @@
 import type { ParsedQuery } from '../../types';
-import { foldText } from '../text/foldText';
+import { foldText } from '$lib/utils/strings/foldText';
 
 const TAG_PREFIX = '#';
 
