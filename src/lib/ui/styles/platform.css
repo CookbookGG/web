@@ -1,7 +1,0 @@
-:root[data-platform='apple'] .other-only {
-	display: none;
-}
-
-:root:not([data-platform='apple']) .apple-only {
-	display: none;
-}

@@ -126,7 +126,7 @@ Combos are `+` separated and case-insensitive: `mod+k`, `shift+/`, `alt+arrowdow
 
 ### Overrides
 
-Remapped actions are stored as JSON in `localStorage['cookbook:keymap:v1']`, for example `{"switcher.open": ["mod+j"], "search.focus": []}`. An empty array unbinds the action. Unknown ids, unparsable combos and reserved combos are dropped. There is no remapping UI yet. Hints on the header button show the defaults.
+Remapped actions are stored as JSON in `localStorage['cookbook:keymap:v1']`, for example `{"switcher.open": ["mod+j"], "search.focus": []}`. An empty array unbinds the action. Unknown ids, unparsable combos and reserved combos are dropped. There is no remapping UI yet. The header button is icon-only (aria-label "Search", `aria-keyshortcuts` Meta+K and Control+K) and shows no key hint.
 
 ### preventDefault, typing, IME and repeat
 
