@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Icon, Link } from '$lib/ui';
+	import Prose from '$lib/components/content/Prose.svelte';
+	import { Link } from '$lib/ui';
 	import type { ClipHighlight } from '$lib/types/home';
 
 	const { clips, clipsHref }: { clips: ClipHighlight[]; clipsHref: string } = $props();
@@ -21,25 +22,7 @@
 					<article
 						class="flex w-full min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-surface-raised"
 					>
-						{#if clip.thumbnail}
-							<img
-								src={clip.thumbnail}
-								alt=""
-								referrerpolicy="no-referrer"
-								width="640"
-								height="360"
-								loading="lazy"
-								decoding="async"
-								class="aspect-video w-full bg-surface object-cover"
-							/>
-						{:else}
-							<div
-								class="flex aspect-video w-full items-center justify-center bg-surface text-fg-muted"
-								aria-hidden="true"
-							>
-								<Icon name="clips" class="size-8" />
-							</div>
-						{/if}
+						<Prose html={clip.media} as="div" />
 						<div class="flex flex-1 flex-col gap-2 p-4">
 							<p class="leading-snug font-semibold wrap-anywhere">
 								<Link href={clip.href} variant="text" class="px-0 py-0 text-fg">

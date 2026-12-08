@@ -16,7 +16,7 @@ export type ClipHighlight = {
 	dateLabel: string;
 	tags: string[];
 	text: string;
-	thumbnail?: string;
+	media: string;
 };
 
 export type HomeData = {
