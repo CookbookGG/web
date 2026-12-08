@@ -8,8 +8,17 @@ const toCookbook = ({
 	href,
 	avatar,
 	banner,
-	description
-}: Cookbook): SwitcherCookbook => ({ slug, title, href, avatar, banner, description });
+	description,
+	glossaryCount
+}: Cookbook): SwitcherCookbook => ({
+	slug,
+	title,
+	href,
+	avatar,
+	banner,
+	description,
+	glossary: glossaryCount > 0 ? true : undefined
+});
 
 const toNode = ({ kind, title, href }: Node): SwitcherNode => ({ kind, title, href });
 

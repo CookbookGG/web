@@ -5,6 +5,7 @@ export type SwitcherCookbook = {
 	avatar?: string;
 	banner?: string;
 	description?: string;
+	glossary?: boolean;
 };
 
 export type SwitcherNode = { kind: 'folder' | 'page'; title: string; href: string };
@@ -32,3 +33,13 @@ export type PostEntry = {
 };
 
 export type PostsShard = { posts: PostEntry[] };
+
+export type GlossaryEntry = {
+	slug: string;
+	term: string;
+	aliases: string[];
+	definitionHtml: string;
+	bodyHtml?: string;
+};
+
+export type GlossaryShard = { terms: GlossaryEntry[] };
