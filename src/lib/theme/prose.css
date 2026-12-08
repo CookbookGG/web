@@ -111,6 +111,14 @@
 	background-color: var(--color-surface-raised);
 }
 
+[data-prose] tr[id] {
+	scroll-margin-top: var(--header-height);
+}
+
+[data-prose] tr:target {
+	background-color: color-mix(in srgb, var(--color-accent) 15%, transparent);
+}
+
 [data-prose] hr {
 	border-color: var(--color-border);
 }
