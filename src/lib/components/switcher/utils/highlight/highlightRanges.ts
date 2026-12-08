@@ -1,11 +1,22 @@
 import { foldText } from '$lib/utils/strings/foldText';
-import { matchRuns, type Run } from '../match/matchRuns';
+import type { Run } from '../match/matchRuns';
+
+const BOUNDARY = /[\s/-]/;
+const SUBSTRING_MIN = 3;
 
 export type Range = Run;
 
+const startsWord = (folded: string, at: number): boolean =>
+	at === 0 || BOUNDARY.test(folded[at - 1]);
+
+const wordPrefixAt = (token: string, folded: string, from = 0): number => {
+	const at = folded.indexOf(token, from);
+	return at === -1 || startsWord(folded, at) ? at : wordPrefixAt(token, folded, at + 1);
+};
+
 const rangesOfToken = (token: string, folded: string): readonly Run[] => {
-	const at = folded.indexOf(token);
-	return at !== -1 ? [[at, at + token.length]] : (matchRuns(token, folded) ?? []);
+	const at = token.length >= SUBSTRING_MIN ? folded.indexOf(token) : wordPrefixAt(token, folded);
+	return at === -1 ? [] : [[at, at + token.length]];
 };
 
 const mergeRange = (merged: Run[], range: Run): Run[] => {
@@ -20,7 +31,6 @@ export const highlightRanges = (title: string, tokens: readonly string[]): Run[]
 	return folded.length !== title.length
 		? []
 		: tokens
-				.filter((token) => token.length >= 2 || folded.includes(token))
 				.flatMap((token) => rangesOfToken(token, folded))
 				.sort((a, b) => a[0] - b[0])
 				.reduce<Run[]>(mergeRange, []);
