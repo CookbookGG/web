@@ -1,6 +1,8 @@
 import { CLIP_HIGHLIGHT_COUNT, MAIN_COOKBOOK, featuredPicks } from '$lib/home/featured';
 import { findFeed } from '$lib/server/content/posts/queries';
 import { findCookbook, listedCookbooks } from '$lib/server/content/tree/queries';
+import { scoreTable } from '$lib/server/content/tree/size/scoreTable';
+import { sortByScore } from '$lib/server/content/tree/size/sortByScore';
 import type { ContentIndex, Cookbook } from '$lib/types/content';
 import type { HomeBanner, HomeCookbook, HomeData } from '$lib/types/home';
 import { clipsHref } from '$lib/utils/paths/clipsHrefs';
@@ -10,7 +12,6 @@ import { statLabels } from './utils/statLabels';
 import { toClipHighlights } from './utils/toClipHighlights';
 import { toFeaturedCards } from './utils/toFeaturedCards';
 import { toHomeStats } from './utils/toHomeStats';
-import { mainFirst } from './utils/mainFirst';
 
 const DESCRIPTION =
 	'Melee guides and clips written by the community. Browse cookbooks for every character, with guides, a glossary and a searchable library of clips.';
@@ -35,10 +36,12 @@ export const buildHome = (index: ContentIndex): HomeData => {
 	const main = requireMain(index);
 	const listed = listedCookbooks(index);
 	const banner = toBanner(main);
+	console.info('Cookbook order by content score');
+	console.table(scoreTable(listed));
 	return {
 		stats: statLabels(toHomeStats(listed)),
 		banner,
-		cookbooks: mainFirst(listed, MAIN_COOKBOOK).map(toHomeCookbook),
+		cookbooks: sortByScore(listed).map(toHomeCookbook),
 		featured: toFeaturedCards(index, featuredPicks),
 		clips: toClipHighlights(main.slug, findFeed(index, main.slug), CLIP_HIGHLIGHT_COUNT),
 		clipsHref: clipsHref(main.slug),

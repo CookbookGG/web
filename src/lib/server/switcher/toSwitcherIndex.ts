@@ -1,6 +1,7 @@
 import type { ContentIndex, Cookbook, Node } from '$lib/types/content';
 import type { SwitcherCookbook, SwitcherIndex, SwitcherNode } from '$lib/types/switcher';
 import { listedCookbooks } from '$lib/server/content/tree/queries';
+import { sortByScore } from '$lib/server/content/tree/size/sortByScore';
 
 const toCookbook = ({
 	slug,
@@ -28,7 +29,7 @@ const walk = (nodes: readonly Node[]): SwitcherNode[] =>
 	);
 
 export const toSwitcherIndex = (index: ContentIndex): SwitcherIndex => {
-	const listed = listedCookbooks(index);
+	const listed = sortByScore(listedCookbooks(index));
 	return {
 		cookbooks: listed.map(toCookbook),
 		nodes: listed.flatMap((cookbook) => walk(cookbook.items))
