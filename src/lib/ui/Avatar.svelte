@@ -3,7 +3,14 @@
 	import { hideBrokenImage } from './utils/dom/hideBrokenImage';
 	import type { AvatarProps } from './types';
 
-	const { src, fallback, seed, size = 'md', variant = 'person', class: className }: AvatarProps = $props();
+	const {
+		src,
+		fallback,
+		seed,
+		size = 'md',
+		variant = 'person',
+		class: className
+	}: AvatarProps = $props();
 	const tone = $derived(
 		seed ? [avatarTone(seed), 'text-accent-contrast'] : ['bg-surface-raised', 'text-fg-muted']
 	);
@@ -26,7 +33,10 @@
 			alt=""
 			loading="lazy"
 			decoding="async"
-			class={['absolute inset-0 size-full', variant === 'icon' ? 'object-contain' : 'object-cover']}
+			class={[
+				'absolute inset-0 size-full',
+				variant === 'icon' ? 'object-contain' : 'object-cover'
+			]}
 			{@attach hideBrokenImage}
 		/>
 	{/if}
