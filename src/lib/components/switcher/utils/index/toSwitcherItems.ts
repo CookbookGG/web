@@ -16,8 +16,17 @@ const cookbookSlugOf = (href: string): string => href.split('/')[1];
 export const toSwitcherItems = ({ cookbooks, nodes }: SwitcherIndex): SwitcherItem[] => {
 	const titles = new Map([...cookbooks, ...nodes].map(({ href, title }) => [href, title]));
 	const avatars = new Map(cookbooks.map(({ slug, avatar }) => [slug, avatar]));
-	const cookbookItems = cookbooks.map(({ slug, title, href, avatar }) =>
-		withFolded({ kind: 'cookbook', title, href, cookbook: slug, trail: [], avatar })
+	const cookbookItems = cookbooks.map(({ slug, title, href, avatar, banner, description }) =>
+		withFolded({
+			kind: 'cookbook',
+			title,
+			href,
+			cookbook: slug,
+			trail: [],
+			avatar,
+			banner,
+			description
+		})
 	);
 	const nodeItems = nodes.map(({ kind, title, href }) =>
 		withFolded({

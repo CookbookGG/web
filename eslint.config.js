@@ -62,7 +62,10 @@ export default ts.config(
 		rules: { 'svelte/no-navigation-without-resolve': 'off' }
 	},
 	{
-		files: ['src/lib/components/search/utils/url/queryParam.ts'],
+		files: [
+			'src/lib/components/search/utils/url/queryParam.ts',
+			'src/lib/components/switcher/utils/navigate/goToHref.ts'
+		],
 		rules: { 'svelte/no-navigation-without-resolve': 'off' }
 	},
 	{

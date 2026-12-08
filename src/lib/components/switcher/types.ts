@@ -1,4 +1,4 @@
-import type { SwitcherCookbook } from '$lib/types/switcher';
+import type { PreviewShard } from '$lib/types/switcher';
 
 export type SwitcherKind = 'cookbook' | 'folder' | 'page';
 
@@ -10,6 +10,8 @@ export type SwitcherItem = {
 	cookbook: string;
 	trail: string[];
 	avatar?: string;
+	banner?: string;
+	description?: string;
 	folded: { title: string; trail: string };
 };
 
@@ -22,6 +24,6 @@ export type SwitcherProvider = {
 };
 
 export type SwitcherData = {
-	cookbooks: readonly SwitcherCookbook[];
 	items: readonly SwitcherItem[];
+	shard?: PreviewShard;
 };
