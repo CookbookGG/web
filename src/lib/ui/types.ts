@@ -95,6 +95,7 @@ export type SearchFieldProps = {
 export type AvatarProps = {
 	src?: string;
 	fallback: string;
+	seed?: string;
 	size?: 'sm' | 'md';
 	class?: string;
 };
