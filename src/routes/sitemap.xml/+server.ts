@@ -5,7 +5,7 @@ import { clipsSitemapHrefs } from '$lib/server/content/posts/sitemapHrefs';
 import { flattenFolders } from '$lib/server/content/tree/nodes/flattenFolders';
 import { flattenPages } from '$lib/server/content/tree/nodes/flattenPages';
 import { listedCookbooks } from '$lib/server/content/tree/queries';
-import { toSitemapXml } from '$lib/server/sitemap/toSitemapXml';
+import { toSitemapXml, type SitemapEntry } from '$lib/server/sitemap/toSitemapXml';
 import type { ContentIndex, Cookbook } from '$lib/types/content';
 
 export const prerender = true;
@@ -28,7 +28,14 @@ const toHrefs = (index: ContentIndex): string[] => {
 	];
 };
 
+const HOME_PRIORITY = 1;
+
+const toEntries = (index: ContentIndex): SitemapEntry[] => [
+	{ href: '/', priority: HOME_PRIORITY },
+	...toHrefs(index).map((href) => ({ href }))
+];
+
 export const GET = async () =>
-	new Response(toSitemapXml(siteOrigin, toHrefs(await loadContent())), {
+	new Response(toSitemapXml(siteOrigin, toEntries(await loadContent())), {
 		headers: { 'Content-Type': 'application/xml' }
 	});
