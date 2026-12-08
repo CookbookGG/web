@@ -37,7 +37,7 @@
 						height="28"
 						loading="lazy"
 						decoding="async"
-						class={['absolute inset-0 size-7 rounded-sm object-cover', !current && 'grayscale']}
+						class={['absolute inset-0 size-7 object-contain', !current && 'grayscale']}
 					/>
 				{/if}
 			</span>

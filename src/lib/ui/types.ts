@@ -97,6 +97,8 @@ export type AvatarProps = {
 	fallback: string;
 	seed?: string;
 	size?: 'sm' | 'md';
+	/** 'icon' shows the full image uncropped, without a circular mask. */
+	variant?: 'person' | 'icon';
 	class?: string;
 };
 

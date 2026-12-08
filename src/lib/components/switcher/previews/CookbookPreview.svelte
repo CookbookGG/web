@@ -28,7 +28,7 @@
 		/>
 	{/if}
 	<div class="flex items-center gap-2">
-		<Avatar src={item.avatar} fallback={initialsFromTitle(item.title)} />
+		<Avatar variant="icon" src={item.avatar} fallback={initialsFromTitle(item.title)} />
 		<p class="min-w-0 truncate font-medium text-fg">
 			<Highlighted text={item.title} query={data.query} />
 		</p>

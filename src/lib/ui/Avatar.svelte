@@ -3,7 +3,7 @@
 	import { hideBrokenImage } from './utils/dom/hideBrokenImage';
 	import type { AvatarProps } from './types';
 
-	const { src, fallback, seed, size = 'md', class: className }: AvatarProps = $props();
+	const { src, fallback, seed, size = 'md', variant = 'person', class: className }: AvatarProps = $props();
 	const tone = $derived(
 		seed ? [avatarTone(seed), 'text-accent-contrast'] : ['bg-surface-raised', 'text-fg-muted']
 	);
@@ -12,7 +12,8 @@
 
 <span
 	class={[
-		'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-medium',
+		'relative inline-flex shrink-0 items-center justify-center overflow-hidden font-medium',
+		variant === 'icon' ? 'rounded-sm' : 'rounded-full',
 		tone,
 		sizes[size],
 		className
@@ -25,7 +26,7 @@
 			alt=""
 			loading="lazy"
 			decoding="async"
-			class="absolute inset-0 size-full object-cover"
+			class={['absolute inset-0 size-full', variant === 'icon' ? 'object-contain' : 'object-cover']}
 			{@attach hideBrokenImage}
 		/>
 	{/if}
