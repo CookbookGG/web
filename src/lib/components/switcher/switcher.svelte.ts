@@ -1,5 +1,7 @@
-import type { PreviewShard } from '$lib/types/switcher';
+import type { GlossaryEntry, PreviewShard } from '$lib/types/switcher';
 import type { SwitcherItem, SwitcherProvider } from './types';
+import { loadGlossaryShard } from './utils/glossary/loadGlossaryShard';
+import { toTermItems } from './utils/glossary/toTermItems';
 import { loadPostsShard } from './utils/posts/loadPostsShard';
 import { toPostItems } from './utils/posts/toPostItems';
 import { loadPreviewShard } from './utils/preview/loadPreviewShard';
@@ -14,6 +16,9 @@ export const createSwitcher = (provider: SwitcherProvider) => {
 	let shards = $state.raw<Readonly<Record<string, PreviewShard>>>({});
 	let posts = $state.raw<readonly SwitcherItem[]>([]);
 	let postsRequested: readonly string[] = [];
+	let terms = $state.raw<readonly SwitcherItem[]>([]);
+	let glossaries = $state.raw<Readonly<Record<string, readonly GlossaryEntry[]>>>({});
+	let glossaryRequested: readonly string[] = [];
 	let started = false;
 	let requested: readonly string[] = [];
 
@@ -56,7 +61,30 @@ export const createSwitcher = (provider: SwitcherProvider) => {
 		);
 	};
 
+	const ensureGlossary = (cookbook: string): void => {
+		const owner = items.find((item) => item.kind === 'glossary' && item.cookbook === cookbook);
+		if (!owner || glossaryRequested.includes(cookbook)) return;
+		glossaryRequested = [...glossaryRequested, cookbook];
+		loadGlossaryShard(cookbook).then(
+			(shard) => {
+				glossaries = { ...glossaries, [cookbook]: shard.terms };
+				terms = [
+					...terms,
+					...toTermItems(shard, { slug: cookbook, title: owner.trail[0], avatar: owner.avatar })
+				];
+			},
+			() => undefined
+		);
+	};
+
 	return {
+		get terms() {
+			return terms;
+		},
+		get glossaries() {
+			return glossaries;
+		},
+		ensureGlossary,
 		get posts() {
 			return posts;
 		},

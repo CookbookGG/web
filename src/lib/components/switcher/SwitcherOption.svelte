@@ -18,7 +18,13 @@
 		pageCounts: ReadonlyMap<string, number>;
 	} = $props();
 
-	const iconByKind = { folder: 'folder', page: 'file', post: 'clips' } as const;
+	const iconByKind = {
+		folder: 'folder',
+		page: 'file',
+		post: 'clips',
+		glossary: 'glossary',
+		term: 'glossary'
+	} as const;
 
 	const secondary = $derived(
 		secondaryText(item, {

@@ -87,3 +87,7 @@ dialog[data-command]::backdrop {
 		display: none;
 	}
 }
+
+[data-command-preview] tr[data-active] {
+	background-color: color-mix(in srgb, var(--color-accent) 15%, transparent);
+}

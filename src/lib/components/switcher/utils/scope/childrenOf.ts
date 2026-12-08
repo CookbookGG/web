@@ -9,6 +9,7 @@ export const childrenOf = (
 	items.filter(
 		(item) =>
 			item.kind !== 'post' &&
+			item.kind !== 'term' &&
 			isWithin(item, scopeItem?.href) &&
 			depthOf(item) === depthOf(scopeItem) + 1
 	);

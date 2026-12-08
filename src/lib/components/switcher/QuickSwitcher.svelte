@@ -33,7 +33,7 @@
 	let path = $state.raw<SwitcherItem[]>();
 
 	const recent = $derived(open ? readRecent(safeLocalStorage()) : []);
-	const items = $derived([...switcher.items, ...switcher.posts]);
+	const items = $derived([...switcher.items, ...switcher.posts, ...switcher.terms]);
 	const pageCounts = $derived(countPages(items));
 	const defaultScope = $derived(
 		items.filter((item) => item.kind === 'cookbook' && item.cookbook === cookbook)
@@ -44,7 +44,8 @@
 	const data: SwitcherData = $derived({
 		items: switcher.items,
 		query,
-		shard: activeItem ? switcher.shards[activeItem.cookbook] : undefined
+		shard: activeItem ? switcher.shards[activeItem.cookbook] : undefined,
+		glossary: activeItem ? switcher.glossaries[activeItem.cookbook] : undefined
 	});
 	const status = $derived(
 		statusText(
@@ -89,13 +90,20 @@
 
 	$effect(() => {
 		const scoped = scope[0]?.cookbook;
-		if (scoped !== undefined && query.trim() !== '') switcher.ensurePosts(scoped);
+		if (scoped !== undefined && query.trim() !== '') {
+			switcher.ensurePosts(scoped);
+			switcher.ensureGlossary(scoped);
+		}
 	});
 
 	$effect(() => {
 		const target = activeItem?.cookbook;
+		const kind = activeItem?.kind;
 		if (target === undefined) return;
-		const timer = setTimeout(() => switcher.ensureShard(target), PREVIEW_DELAY_MS);
+		const timer = setTimeout(() => {
+			switcher.ensureShard(target);
+			if (kind === 'glossary' || kind === 'term') switcher.ensureGlossary(target);
+		}, PREVIEW_DELAY_MS);
 		return () => clearTimeout(timer);
 	});
 </script>

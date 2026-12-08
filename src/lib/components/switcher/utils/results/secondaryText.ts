@@ -23,6 +23,8 @@ const kindLabel = (item: SwitcherItem, pageCounts: ReadonlyMap<string, number>):
 
 export const secondaryText = (item: SwitcherItem, context: SecondaryContext): string => {
 	if (item.kind === 'cookbook') return 'Cookbook';
+	if (item.kind === 'glossary') return [...item.trail, 'Glossary'].join(TRAIL_SEPARATOR);
+	if (item.kind === 'term') return item.definition ?? '';
 	if (item.kind !== 'post' && isDirectChild(item, context.scopeHref))
 		return kindLabel(item, context.pageCounts);
 	return [item.trail.join(TRAIL_SEPARATOR), ...postFields(item, context.tags)]

@@ -6,7 +6,9 @@ const kindOrder: Readonly<Record<SwitcherKind, number>> = {
 	cookbook: 0,
 	folder: 1,
 	page: 2,
-	post: 3
+	glossary: 2,
+	term: 3,
+	post: 4
 };
 
 export const compareRanked = (a: Ranked, b: Ranked): number =>

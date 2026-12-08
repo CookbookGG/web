@@ -38,5 +38,17 @@ export const toSwitcherItems = ({ cookbooks, nodes }: SwitcherIndex): SwitcherIt
 			avatar: avatars.get(cookbookSlugOf(href))
 		})
 	);
-	return [...cookbookItems, ...nodeItems];
+	const glossaryItems = cookbooks
+		.filter(({ glossary }) => glossary)
+		.map(({ slug, title, href, avatar }) =>
+			withFolded({
+				kind: 'glossary',
+				title: 'Glossary',
+				href: `${href}/glossary`,
+				cookbook: slug,
+				trail: [title],
+				avatar
+			})
+		);
+	return [...cookbookItems, ...nodeItems, ...glossaryItems];
 };

@@ -1,6 +1,6 @@
-import type { PostMedia, PreviewShard } from '$lib/types/switcher';
+import type { GlossaryEntry, PostMedia, PreviewShard } from '$lib/types/switcher';
 
-export type SwitcherKind = 'cookbook' | 'folder' | 'page' | 'post';
+export type SwitcherKind = 'cookbook' | 'folder' | 'page' | 'post' | 'glossary' | 'term';
 
 export type PostMeta = {
 	author: string;
@@ -21,6 +21,7 @@ export type SwitcherItem = {
 	banner?: string;
 	description?: string;
 	post?: PostMeta;
+	definition?: string;
 	folded: { title: string; trail: string };
 };
 
@@ -36,4 +37,5 @@ export type SwitcherData = {
 	items: readonly SwitcherItem[];
 	query: string;
 	shard?: PreviewShard;
+	glossary?: readonly GlossaryEntry[];
 };
