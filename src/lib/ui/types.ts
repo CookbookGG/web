@@ -50,6 +50,7 @@ export type IconName =
 	| 'file'
 	| 'menu'
 	| 'clips'
+	| 'glossary'
 	| 'search'
 	| 'close';
 
@@ -100,4 +101,17 @@ export type PaginationProps = {
 	prev?: string;
 	next?: string;
 	pages: PaginationPage[];
+};
+
+export type TooltipLinksOptions = {
+	selector: string;
+	describe: (anchor: HTMLAnchorElement) => Promise<string | null>;
+	tapHint: string;
+	showDelay?: number;
+	hideDelay?: number;
+};
+
+export type TooltipLinksController = {
+	handle: (event: Event) => void;
+	destroy: () => void;
 };

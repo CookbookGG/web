@@ -1,4 +1,5 @@
 import { siteOrigin } from '$lib/config/site';
+import { glossarySitemapHrefs } from '$lib/server/content/glossary/sitemapHrefs';
 import { loadContent } from '$lib/server/content';
 import { clipsSitemapHrefs } from '$lib/server/content/posts/sitemapHrefs';
 import { flattenFolders } from '$lib/server/content/tree/nodes/flattenFolders';
@@ -19,6 +20,7 @@ const toHrefs = (index: ContentIndex): string[] => {
 	const listed = listedCookbooks(index);
 	return [
 		...listed.flatMap(guideHrefs),
+		...glossarySitemapHrefs(listed),
 		...clipsSitemapHrefs(
 			index,
 			listed.map(({ slug }) => slug)

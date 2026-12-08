@@ -2,46 +2,26 @@ import {
 	parseRepo,
 	readContentFiles,
 	validateRepo,
-	type ValidPost,
 	type ValidRepo
 } from '@cookbookgg/content-tools';
 import { contentDir, includeDrafts } from 'virtual:content-config';
 import type { ContentIndex, Cookbook } from '$lib/types/content';
 import type { Post } from '$lib/types/posts';
 import { once } from '$lib/utils/functions/once';
-import { renderMarkdown, type RenderedMarkdown } from './markdown';
-import { renderPost } from './markdown/renderPost';
+import type { RenderedMarkdown } from './markdown';
 import { buildCookbook } from './tree/buildCookbook';
 import { buildIndex } from './tree/buildIndex';
 import { buildTree } from './tree/build/buildTree';
-import { buildAuthors } from './posts/buildAuthors';
-import { buildFeeds, type FeedEntry } from './posts/buildFeeds';
-import { buildPost } from './posts/buildPost';
+import { buildFeeds } from './posts/buildFeeds';
+import { buildGlossaries } from './glossary/buildGlossaries';
+import { buildMatchers } from './glossary/buildMatchers';
+import { renderAllPages } from './render/renderAllPages';
+import { renderAllPosts } from './render/renderAllPosts';
+import type { LoadOptions } from './render/types';
 import { assertValid } from './validate/assertValid';
 
-type LoadOptions = { includeDrafts: boolean };
-
-const renderAllMarkdown = async (
-	repo: ValidRepo,
-	options: LoadOptions
-): Promise<Record<string, RenderedMarkdown>> => {
-	const visible = repo.pages.filter((page) => options.includeDrafts || !page.meta.draft);
-	const rendered = await Promise.all(visible.map((page) => renderMarkdown(page.body)));
-	return Object.fromEntries(visible.map((page, i) => [page.path, rendered[i]]));
-};
-
-const visiblePosts = (repo: ValidRepo, options: LoadOptions): ValidPost[] =>
-	repo.posts.filter((post) => options.includeDrafts || !post.meta.draft);
-
-const renderAllPosts = async (repo: ValidRepo, options: LoadOptions): Promise<FeedEntry[]> => {
-	const authors = buildAuthors(repo.authors);
-	const visible = visiblePosts(repo, options);
-	const htmls = await Promise.all(visible.map((post) => renderPost(post.body)));
-	return visible.map((post, i) => ({
-		cookbook: post.cookbook,
-		post: buildPost(post, htmls[i], authors)
-	}));
-};
+const glossaryCountOf = (repo: ValidRepo, cookbook: string): number =>
+	repo.glossaries.find((glossary) => glossary.cookbook === cookbook)?.meta.terms.length ?? 0;
 
 const buildCookbooks = (
 	repo: ValidRepo,
@@ -54,7 +34,8 @@ const buildCookbooks = (
 			slug,
 			meta,
 			buildTree(slug, meta, repo, rendered, options.includeDrafts),
-			feeds[slug]?.length ?? 0
+			feeds[slug]?.length ?? 0,
+			glossaryCountOf(repo, slug)
 		)
 	);
 
@@ -65,13 +46,15 @@ export const loadContentFrom = async (
 	const files = await readContentFiles(root);
 	const parsed = parseRepo(files);
 	const repo = assertValid(validateRepo(parsed));
+	const matchers = buildMatchers(repo);
 	const [rendered, entries] = await Promise.all([
-		renderAllMarkdown(repo, options),
-		renderAllPosts(repo, options)
+		renderAllPages(repo, matchers, options),
+		renderAllPosts(repo, matchers, options)
 	]);
 	const feeds = buildFeeds(entries);
 	const cookbooks = buildCookbooks(repo, rendered, feeds, options);
-	return buildIndex(cookbooks, repo.redirects, feeds);
+	const glossaries = await buildGlossaries(repo, cookbooks);
+	return buildIndex(cookbooks, repo.redirects, feeds, glossaries);
 };
 
 export const loadContent = once(() => loadContentFrom(contentDir, { includeDrafts }));

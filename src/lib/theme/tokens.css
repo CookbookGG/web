@@ -38,10 +38,12 @@
 
 	--motion-drawer-duration: 150ms;
 	--motion-drawer-easing: cubic-bezier(0.4, 0, 0.2, 1);
+	--motion-tooltip-duration: 120ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
 	:root {
 		--motion-drawer-duration: 0ms;
+		--motion-tooltip-duration: 0ms;
 	}
 }

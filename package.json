@@ -5,7 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "sh scripts/fetch-content.sh --if-missing && vite dev",
-		"build": "sh scripts/fetch-content.sh && vite build && node scripts/budget/check-budget.mjs",
+		"build": "sh scripts/fetch-content.sh && vite build && node scripts/budget/check-budget.mjs && node scripts/budget/report-glossary-links.mjs",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -16,7 +16,7 @@
 		"content:validate": "sh scripts/validate-content.sh"
 	},
 	"devDependencies": {
-		"@cookbookgg/content-tools": "github:CookbookGG/content-tools#v1.3.0",
+		"@cookbookgg/content-tools": "github:CookbookGG/content-tools#v1.4.0",
 		"@eslint/compat": "^1.2.5",
 		"@eslint/js": "^9.18.0",
 		"@lucide/svelte": "^0.515.0",

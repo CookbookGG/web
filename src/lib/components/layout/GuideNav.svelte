@@ -1,9 +1,7 @@
 <script lang="ts">
-	import { page } from '$app/state';
-	import { Icon, Link } from '$lib/ui';
 	import type { NavCookbook } from '$lib/types/content';
+	import CookbookLinks from './CookbookLinks.svelte';
 	import SidebarNode from './SidebarNode.svelte';
-	import { isClipsCurrent } from './utils/nav/isClipsCurrent';
 	import { firstFolderHref } from './utils/nav/firstFolderHref';
 
 	const { nav }: { nav: NavCookbook } = $props();
@@ -25,18 +23,7 @@
 		/>
 	{/if}
 	<p class="px-2 text-lg font-semibold">{nav.title}</p>
-	{#if nav.postCount > 0}
-		<div data-sveltekit-preload-code="hover" class="mb-1 border-b border-border pb-2">
-			<Link
-				href={nav.href}
-				current={isClipsCurrent(page.url.pathname, nav.href)}
-				class="flex items-center gap-1.5 px-2 py-1.5 text-sm"
-			>
-				<Icon name="clips" class="size-3.5" />
-				<span class="truncate">Clips</span>
-			</Link>
-		</div>
-	{/if}
+	<CookbookLinks {nav} />
 	{#each nav.items as node (node.href)}
 		<SidebarNode {node} defaultOpen={node.href === openByDefault} />
 	{/each}
