@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { glossaryTooltips } from '$lib/components/glossary/glossaryTooltips';
 	import { lazyVideo } from '$lib/actions/lazyVideo';
 	import { mediaFallback } from '$lib/actions/mediaFallback';
 	import { youtubeFacade } from '$lib/actions/youtubeFacade';
@@ -12,6 +13,7 @@
 	{@attach lazyVideo(html)}
 	{@attach mediaFallback(html)}
 	{@attach youtubeFacade}
+	{@attach glossaryTooltips(html)}
 >
 	{@html html}
 </svelte:element>
