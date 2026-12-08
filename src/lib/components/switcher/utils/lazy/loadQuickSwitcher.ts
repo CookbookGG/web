@@ -1,3 +1,1 @@
-import { once } from '$lib/utils/functions/once';
-
-export const loadQuickSwitcher = once(() => import('../../QuickSwitcher.svelte'));
+export const loadQuickSwitcher = () => import('../../QuickSwitcher.svelte');
