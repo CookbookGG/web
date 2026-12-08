@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Glossary from '@lucide/svelte/icons/book-a';
+	import Compass from '@lucide/svelte/icons/compass';
 	import Chevron from '@lucide/svelte/icons/chevron-right';
 	import Clips from '@lucide/svelte/icons/film';
 	import File from '@lucide/svelte/icons/file';
@@ -19,7 +20,8 @@
 		clips: Clips,
 		glossary: Glossary,
 		search: Search,
-		close: Close
+		close: Close,
+		switcher: Compass
 	} satisfies Record<IconName, typeof Folder>;
 
 	const { name, class: className }: IconProps = $props();

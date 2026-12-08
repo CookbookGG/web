@@ -52,7 +52,8 @@ export type IconName =
 	| 'clips'
 	| 'glossary'
 	| 'search'
-	| 'close';
+	| 'close'
+	| 'switcher';
 
 export type IconProps = {
 	name: IconName;
@@ -122,4 +123,23 @@ export type KbdProps = {
 	apple: string[];
 	other: string[];
 	class?: string;
+};
+
+export type CommandPaletteProps<T> = {
+	open?: boolean;
+	label: string;
+	placeholder: string;
+	query?: string;
+	items: readonly T[];
+	activeIndex?: number;
+	keyOf: (item: T) => string;
+	hrefOf: (item: T) => string;
+	onselect: (item: T, target: 'self' | 'blank') => void;
+	status: string;
+	heading?: string;
+	hint?: string;
+	closeLabel?: string;
+	item: Snippet<[T, boolean]>;
+	preview?: Snippet<[T]>;
+	empty?: Snippet;
 };

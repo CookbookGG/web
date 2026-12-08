@@ -7,6 +7,7 @@ export { default as Icon } from './Icon.svelte';
 export { default as SearchField } from './SearchField.svelte';
 export { default as Avatar } from './Avatar.svelte';
 export { default as Kbd } from './Kbd.svelte';
+export { default as CommandPalette } from './command/CommandPalette.svelte';
 export { default as Pagination } from './Pagination.svelte';
 export { supportsTooltipLinks } from './tooltip/supportsTooltipLinks';
 export { isTouchPointer, needsSecondTap } from './tooltip/tapGate';
@@ -27,6 +28,7 @@ export type {
 	AvatarProps,
 	PaginationProps,
 	KbdProps,
+	CommandPaletteProps,
 	PaginationPage,
 	TooltipLinksOptions,
 	TooltipLinksController
