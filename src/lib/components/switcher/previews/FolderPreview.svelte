@@ -17,7 +17,7 @@
 <div class="flex flex-col gap-3">
 	<div>
 		<p class="font-medium text-fg">{item.title}</p>
-		<p class="truncate text-xs text-fg-muted">{item.trail.join(' › ')}</p>
+		<p class="truncate text-xs text-fg-muted">{item.trail.join(' / ')}</p>
 	</div>
 	{#if description}
 		<p class="text-sm text-fg-muted">{description}</p>

@@ -160,11 +160,17 @@
 			</button>
 		</div>
 		<div data-command-body>
-			<div data-command-results>
+			<div data-command-results class="scroll-thin">
 				{#if heading}
 					<p class="px-4 pt-2 pb-1 text-xs font-medium text-fg-muted">{heading}</p>
 				{/if}
-				<div bind:this={list} id={listId} role="listbox" aria-label={label} class="px-2 pb-2">
+				<div
+					bind:this={list}
+					id={listId}
+					role="listbox"
+					aria-label={label}
+					class="flex flex-col gap-1 px-2 pb-2"
+				>
 					{#each items as entry, index (keyOf(entry))}
 						<a
 							id={optionId(listId, keyOf(entry))}
@@ -174,7 +180,7 @@
 							aria-selected={index === activeIndex}
 							onpointermove={() => (activeIndex = index)}
 							onclick={(event) => onoptionclick(event, entry)}
-							class="block rounded-md px-2 py-1.5 text-fg aria-selected:bg-surface aria-selected:text-accent"
+							class="block rounded-md border-s-2 border-transparent px-3 py-2 text-fg no-underline visited:text-fg aria-selected:border-accent aria-selected:bg-surface"
 						>
 							{@render item(entry, index === activeIndex)}
 						</a>
@@ -185,14 +191,14 @@
 				{/if}
 			</div>
 			{#if preview}
-				<aside data-command-preview aria-hidden="true">
+				<aside data-command-preview class="scroll-thin" aria-hidden="true">
 					{#if activeItem !== undefined}
 						{@render preview(activeItem)}
 					{/if}
 				</aside>
 			{/if}
 		</div>
-		<p id={hintId} data-command-hint>{hint}</p>
+		<p id={hintId} class="sr-only">{hint}</p>
 		<p role="status" class="sr-only">{status}</p>
 	</div>
 </CommandDialog>
