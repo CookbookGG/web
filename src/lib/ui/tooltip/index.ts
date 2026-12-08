@@ -1,0 +1,1 @@
+export { attachTooltipLinks } from './tooltipLinks';
