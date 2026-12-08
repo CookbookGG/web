@@ -134,7 +134,13 @@ Remapped actions are stored as JSON in `localStorage['cookbook:keymap:v1']`, for
 
 ### Switcher data
 
-`/switcher.json` lists listed cookbooks, folders and pages (about 7 KB gzip). `/{cookbook}/previews.json` holds excerpts and first images per cookbook (largest about 9 KB gzip). Both are fetched with `?v=<build version>` on first use. Recent pages (8 hrefs) are stored in `localStorage['cookbook:switcher:recent:v1']`. Type `@cookbook` to scope a search.
+`/switcher.json` lists listed cookbooks, folders and pages (about 7 KB gzip). `/{cookbook}/previews.json` holds excerpts and first images per cookbook (largest about 9 KB gzip). Both are fetched with `?v=<build version>` on first use. Recent pages (8 hrefs) are stored in `localStorage['cookbook:switcher:recent:v1']`. Type `@cookbook` followed by a space to turn it into a cookbook breadcrumb.
+
+### Breadcrumb scope and posts
+
+The input row starts with breadcrumb chips (`All / Fox / Basics /`). Results are limited to descendants of the current scope, and an empty query lists the children of the scope. Click a chip to go back to that level. The scope resets when the switcher closes, and changes are announced in the polite status line ("Scope: Fox, Basics, 12 results").
+
+Clips posts are searchable too, by text, author, tags and `#tag`. `/{cookbook}/clips/switcher.json` holds a compact excerpt per post (about 160 characters, no media URLs) and is fetched with `?v=` only after the first typed character or when a cookbook scope is entered, for the current or scoped cookbook only. Pages rank above posts, and posts are capped at 5 results unscoped and 25 when scoped. Selecting a post opens its listing page at `#post-{id}`.
 
 ### Adding a provider
 
