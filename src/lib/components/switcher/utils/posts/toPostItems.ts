@@ -1,4 +1,5 @@
 import { POSTS_PER_PAGE } from '$lib/config/clips';
+import { formatPostDate } from '$lib/utils/dates/formatPostDate';
 import { clipsHref } from '$lib/utils/paths/clipsHrefs';
 import { foldText } from '$lib/utils/strings/foldText';
 import type { PostEntry, PostsShard } from '$lib/types/switcher';
@@ -15,6 +16,11 @@ const searchableTrail = (cookbook: CookbookRef, entry: PostEntry): string =>
 		[cookbook.title, 'clips', entry.author, ...entry.tags.map((tag) => `#${tag}`)].join(' ')
 	);
 
+const titleOf = (entry: PostEntry): string =>
+	entry.text === ''
+		? `${entry.author} clip · ${formatPostDate(entry.date)}`
+		: firstLine(entry.text);
+
 const toItem =
 	(cookbook: CookbookRef) =>
 	(entry: PostEntry, position: number): SwitcherItem => {
@@ -22,7 +28,7 @@ const toItem =
 		return {
 			key: `post:${cookbook.slug}:${entry.id}`,
 			kind: 'post',
-			title: firstLine(entry.text) || 'Media post',
+			title: titleOf(entry),
 			href,
 			cookbook: cookbook.slug,
 			trail: [cookbook.title, 'clips'],
