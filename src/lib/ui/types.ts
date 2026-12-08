@@ -142,6 +142,7 @@ export type CommandPaletteProps<T> = {
 	closeLabel?: string;
 	item: Snippet<[T, boolean]>;
 	preview?: Snippet<[T]>;
+	previewPlaceholder?: string;
 	empty?: Snippet;
 	crumbs?: readonly CommandCrumb[];
 	crumbsLabel?: string;

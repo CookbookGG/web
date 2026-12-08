@@ -24,6 +24,7 @@
 		closeLabel = 'Close',
 		item,
 		preview,
+		previewPlaceholder = 'No preview',
 		empty,
 		crumbs = [],
 		crumbsLabel = 'Search scope',
@@ -194,6 +195,8 @@
 				<aside data-command-preview class="scroll-thin" aria-hidden="true">
 					{#if activeItem !== undefined}
 						{@render preview(activeItem)}
+					{:else}
+						<p class="text-sm text-fg-muted">{previewPlaceholder}</p>
 					{/if}
 				</aside>
 			{/if}
