@@ -11,7 +11,6 @@ export type ButtonProps = {
 	label?: string;
 	keyshortcuts?: string;
 	onclick?: () => void;
-	onintent?: () => void;
 	class?: string;
 	children: Snippet;
 };

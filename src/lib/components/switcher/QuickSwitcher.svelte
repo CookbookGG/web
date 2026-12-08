@@ -1,10 +1,14 @@
 <script lang="ts">
+	import { page } from '$app/state';
+	import { getDrawer } from '$lib/ui';
 	import { CommandPalette } from '$lib/ui/command';
 	import { guidesProvider } from './providers/guides';
 	import { previewByKind } from './previews';
 	import SwitcherOption from './SwitcherOption.svelte';
 	import { createSwitcher } from './switcher.svelte';
 	import type { SwitcherData, SwitcherItem } from './types';
+	import { safeLocalStorage } from '$lib/utils/storage/safeLocalStorage';
+	import { readRecent } from './utils/recent/readRecent';
 	import { goToHref, openInNewTab } from './utils/navigate/goToHref';
 	import { listResults } from './utils/results/listResults';
 	import { statusText } from './utils/results/statusText';
@@ -13,23 +17,16 @@
 	const HINT =
 		'Arrow keys or Tab to move, Enter to open, Ctrl or Cmd+Enter for a new tab, Escape to close';
 
-	let {
-		open = $bindable(false),
-		cookbook,
-		recent,
-		currentHref
-	}: {
-		open?: boolean;
-		cookbook: string;
-		recent: readonly string[];
-		currentHref: string;
-	} = $props();
+	let { open = $bindable(false), cookbook }: { open?: boolean; cookbook: string } = $props();
 
+	const drawer = getDrawer();
+	const currentHref = $derived(page.url.pathname);
 	const switcher = createSwitcher(guidesProvider);
 
 	let query = $state('');
 	let activeIndex = $state(0);
 
+	const recent = $derived(open ? readRecent(safeLocalStorage()) : []);
 	const results = $derived(
 		listResults({ query, items: switcher.items, recent, cookbook, currentHref })
 	);
@@ -52,6 +49,10 @@
 		setOpen(false);
 		void goToHref(entry.href);
 	};
+
+	$effect(() => {
+		if (open) drawer.hide();
+	});
 
 	$effect(() => {
 		switcher.start(cookbook);

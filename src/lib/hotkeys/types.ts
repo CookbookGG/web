@@ -27,6 +27,13 @@ export type Hotkeys = {
 	register: (id: ActionId, handler: Handler) => () => void;
 	run: (id: ActionId, event?: KeyboardEvent) => boolean;
 	handle: (event: KeyboardEvent) => void;
+	preload: () => () => void;
+};
+
+export type RunAction = (id: ActionId, event?: KeyboardEvent) => boolean;
+
+export type KeymapCore = {
+	handle: (event: KeyboardEvent, run: RunAction, replay: boolean) => void;
 	keymap: () => Keymap;
 	reload: () => void;
 };

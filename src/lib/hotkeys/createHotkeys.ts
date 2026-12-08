@@ -1,17 +1,10 @@
 import { actions, type ActionId } from './actions';
-import { KEYMAP_STORAGE_KEY } from './config';
-import type { ActionDefinition, Handler, Hotkeys, Keymap } from './types';
-import { comboId } from './utils/combo/comboId';
-import { comboOfEvent } from './utils/combo/comboOfEvent';
-import { isTypingTarget } from './utils/events/isTypingTarget';
-import { shouldSkipEvent } from './utils/events/shouldSkipEvent';
-import { indexKeymap } from './utils/keymap/indexKeymap';
-import { resolveKeymap } from './utils/keymap/resolveKeymap';
-import { isApplePlatform } from './utils/platform/isApplePlatform';
-import { safeLocalStorage } from '$lib/utils/storage/safeLocalStorage';
+import type { ActionDefinition, Handler, Hotkeys, KeymapCore } from './types';
+import { looksLikeDefaultHotkey } from './utils/events/looksLikeDefaultHotkey';
 
 type HandlerMap = ReadonlyMap<ActionId, readonly Handler[]>;
-type KeymapState = { keymap: Keymap; index: ReadonlyMap<string, readonly ActionId[]> };
+
+const PRELOAD_DELAY_MS = 300;
 
 const definitionOf = (id: ActionId): ActionDefinition => actions[id];
 
@@ -23,47 +16,13 @@ const withHandler = (handlers: HandlerMap, id: ActionId, handler: Handler): Hand
 const withoutHandler = (handlers: HandlerMap, id: ActionId, handler: Handler): HandlerMap =>
 	new Map([...handlers, [id, (handlers.get(id) ?? []).filter((entry) => entry !== handler)]]);
 
-const isEligible = (id: ActionId, event: KeyboardEvent): boolean => {
-	const definition = definitionOf(id);
-	return (
-		(definition.allowInInput === true || !isTypingTarget(event.target)) &&
-		(!event.repeat || definition.allowRepeat === true)
-	);
-};
-
-const stateOf = (keymap: Keymap): KeymapState => {
-	if (import.meta.env.DEV)
-		void import('./dev/reportKeymapProblems').then((module) => module.reportKeymapProblems(keymap));
-	return { keymap, index: indexKeymap(keymap, isApplePlatform()) };
-};
-
-const hasStoredOverrides = (): boolean => {
-	try {
-		return safeLocalStorage()?.getItem(KEYMAP_STORAGE_KEY) != null;
-	} catch {
-		return false;
-	}
-};
-
-const loadOverriddenState = async (): Promise<KeymapState> => {
-	const { readOverrides } = await import('./utils/keymap/readOverrides');
-	return stateOf(resolveKeymap(readOverrides(safeLocalStorage())));
-};
-
 export const createHotkeys = (): Hotkeys => {
 	let handlers: HandlerMap = new Map();
-	let state: KeymapState | undefined;
+	let core: KeymapCore | undefined;
+	let loading: Promise<KeymapCore> | undefined;
 
-	const build = (): KeymapState => {
-		const initial = stateOf(resolveKeymap({}));
-		if (hasStoredOverrides())
-			void loadOverriddenState().then((overridden) => {
-				state = overridden;
-			});
-		return initial;
-	};
-
-	const current = (): KeymapState => (state ??= build());
+	const loadCore = (): Promise<KeymapCore> =>
+		(loading ??= import('./core').then((module) => (core = module.createCore())));
 
 	const register = (id: ActionId, handler: Handler): (() => void) => {
 		handlers = withHandler(handlers, id, handler);
@@ -78,26 +37,24 @@ export const createHotkeys = (): Hotkeys => {
 		return handled || (isActionId(fallback) && run(fallback, event));
 	};
 
-	const shouldPreventDefault = (id: ActionId): boolean => {
-		return definitionOf(id).preventDefault !== false;
+	const replayWhenLoaded = (event: KeyboardEvent): void => {
+		const expected = looksLikeDefaultHotkey(event);
+		if (expected) event.preventDefault();
+		void loadCore().then((loaded) => loaded.handle(event, run, expected));
 	};
 
 	const handle = (event: KeyboardEvent): void => {
-		if (shouldSkipEvent(event)) return;
-		const combo = comboOfEvent(event);
-		if (!combo) return;
-		const candidates = current().index.get(comboId(combo)) ?? [];
-		const handledId = candidates.filter((id) => isEligible(id, event)).find((id) => run(id, event));
-		if (handledId !== undefined && shouldPreventDefault(handledId)) event.preventDefault();
+		if (core) core.handle(event, run, false);
+		else if (!event.defaultPrevented) replayWhenLoaded(event);
 	};
 
 	return {
 		register,
 		run,
 		handle,
-		keymap: () => current().keymap,
-		reload: () => {
-			state = undefined;
+		preload: () => {
+			const timer = setTimeout(loadCore, PRELOAD_DELAY_MS);
+			return () => clearTimeout(timer);
 		}
 	};
 };

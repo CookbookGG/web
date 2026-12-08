@@ -10,6 +10,7 @@
 	setHotkeys(hotkeys);
 
 	$effect(() => hotkeys.register('field.blur', blurTypingField));
+	$effect(() => hotkeys.preload());
 </script>
 
 <svelte:head>
