@@ -7,7 +7,12 @@
 	const { headings, class: className }: { headings: Heading[]; class?: string } = $props();
 </script>
 
-<Disclosure expandAt="wide" summaryClass="px-3 py-2 text-sm font-medium" class={className}>
+<Disclosure
+	expandAt="wide"
+	chevronInline
+	summaryClass="px-3 py-2 text-sm font-medium"
+	class={className}
+>
 	{#snippet summary()}
 		On this page
 	{/snippet}

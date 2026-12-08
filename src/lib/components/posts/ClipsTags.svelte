@@ -26,7 +26,7 @@
 		};
 </script>
 
-<Disclosure expandAt="wide" summaryClass="px-3 py-2 text-sm font-medium">
+<Disclosure expandAt="wide" chevronInline summaryClass="px-3 py-2 text-sm font-medium">
 	{#snippet summary()}
 		Tags
 	{/snippet}
