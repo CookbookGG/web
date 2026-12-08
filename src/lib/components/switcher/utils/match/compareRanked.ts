@@ -11,8 +11,12 @@ const kindOrder: Readonly<Record<SwitcherKind, number>> = {
 	post: 4
 };
 
+const newestFirst = (a: Ranked, b: Ranked): number =>
+	(b.item.post?.date ?? '').localeCompare(a.item.post?.date ?? '');
+
 export const compareRanked = (a: Ranked, b: Ranked): number =>
 	b.score - a.score ||
+	newestFirst(a, b) ||
 	a.item.title.length - b.item.title.length ||
 	kindOrder[a.item.kind] - kindOrder[b.item.kind] ||
 	a.item.title.localeCompare(b.item.title);
