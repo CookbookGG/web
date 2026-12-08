@@ -8,7 +8,17 @@
 	import { matchingTags } from './utils/posts/matchingTags';
 	import { secondaryText } from './utils/results/secondaryText';
 
-	const { item, query }: { item: SwitcherItem; query: string } = $props();
+	const {
+		item,
+		query,
+		scopeHref,
+		pageCounts
+	}: {
+		item: SwitcherItem;
+		query: string;
+		scopeHref?: string;
+		pageCounts: ReadonlyMap<string, number>;
+	} = $props();
 
 	const iconByKind = { folder: 'folder', page: 'file', post: 'clips' } as const;
 
@@ -16,7 +26,11 @@
 		splitByRanges(item.title, highlightRanges(item.title, queryTokens(query)))
 	);
 	const secondary = $derived(
-		secondaryText(item, item.post ? matchingTags(item.post.tags, query) : [])
+		secondaryText(item, {
+			tags: item.post ? matchingTags(item.post.tags, query) : [],
+			scopeHref,
+			pageCounts
+		})
 	);
 </script>
 

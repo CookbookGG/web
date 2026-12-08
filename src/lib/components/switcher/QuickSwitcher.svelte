@@ -9,6 +9,7 @@
 	import type { SwitcherData, SwitcherItem } from './types';
 	import { safeLocalStorage } from '$lib/utils/storage/safeLocalStorage';
 	import { readRecent } from './utils/recent/readRecent';
+	import { countPages } from './utils/scope/countPages';
 	import { crumbsOf } from './utils/scope/crumbsOf';
 	import { isDrillable } from './utils/scope/isDrillable';
 	import { scopeAtCrumb } from './utils/scope/scopeAtCrumb';
@@ -37,6 +38,7 @@
 			(item) => cookbook === undefined || item.cookbook === cookbook
 		)
 	);
+	const pageCounts = $derived(countPages(items));
 	const cookbookItem = $derived(
 		items.find((item) => item.kind === 'cookbook' && item.cookbook === cookbook)
 	);
@@ -120,7 +122,7 @@
 	onascend={() => setFolders(folders.slice(0, -1))}
 >
 	{#snippet item(entry)}
-		<SwitcherOption item={entry} {query} />
+		<SwitcherOption item={entry} {query} scopeHref={scope[scope.length - 1]?.href} {pageCounts} />
 	{/snippet}
 	{#snippet preview(entry)}
 		{@const Preview = previewByKind[entry.kind]}
