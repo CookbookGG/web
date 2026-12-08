@@ -1,18 +1,25 @@
 import type { SwitcherItem } from '../../types';
-import { scoreToken } from './scoreToken';
+import { scoreToken, scoreTokenLoose } from './scoreToken';
+
+export type Scorer = (token: string, text: string) => number | undefined;
 
 const TRAIL_WEIGHT = 0.5;
 
-const tokenScore = (token: string, item: SwitcherItem): number | undefined => {
-	const title = scoreToken(token, item.folded.title);
-	const trail = scoreToken(token, item.folded.trail);
+const tokenScore = (token: string, item: SwitcherItem, scorer: Scorer): number | undefined => {
+	const title = scorer(token, item.folded.title);
+	const trail = scorer(token, item.folded.trail);
 	return title === undefined && trail === undefined
 		? undefined
 		: Math.max(title ?? 0, (trail ?? 0) * TRAIL_WEIGHT);
 };
 
-export const scoreItem = (item: SwitcherItem, tokens: readonly string[]): number | undefined => {
-	const scores = tokens.map((token) => tokenScore(token, item));
+export const scoreItem = (
+	item: SwitcherItem,
+	tokens: readonly string[],
+	loose: boolean
+): number | undefined => {
+	const scorer = loose ? scoreTokenLoose : scoreToken;
+	const scores = tokens.map((token) => tokenScore(token, item, scorer));
 	return scores.some((score) => score === undefined)
 		? undefined
 		: scores.reduce<number>((sum, score) => sum + (score ?? 0), 0);
