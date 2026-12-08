@@ -102,7 +102,47 @@ Posts live in the content repo as one markdown file per post under `posts/<cookb
 - Search loads `/{cookbook}/clips/search.json` once, on first focus or when a tag chip is toggled. `#tag` terms are exact tag filters (AND), other terms must all appear in the post text, author name or tags. The query is shared through `?q=`.
 - Tag pages with fewer than 3 posts, and tag pages beyond page 1, are `noindex, follow`. The sitemap lists listing pages and tag pages with 3 or more posts for listed cookbooks.
 - A cookbook with no posts keeps the redirect to its first guide page and has no Clips entry.
-- Budget (`budget.json`): total JS 65 KB, largest single page JS 60 KB, CSS 15 KB, largest HTML 50 KB and largest prerendered JSON 120 KB, all gzip.
+- Budget (`budget.json`): total JS 70 KB, largest single page JS 60 KB, CSS 15 KB, largest HTML 50 KB and largest prerendered JSON 120 KB, all gzip.
+
+## Hotkeys and quick switcher
+
+### Default keys
+
+| Keys                                        | Action id       | Effect                                                          |
+| ------------------------------------------- | --------------- | --------------------------------------------------------------- |
+| `/`                                         | `search.focus`  | Focuses the clips search; elsewhere it opens the quick switcher |
+| `Escape`                                    | `field.blur`    | Leaves the focused text field                                   |
+| `Cmd+K` / `Ctrl+K`                          | `switcher.open` | Opens the quick switcher (and closes it when open)              |
+| `ArrowDown`, `Tab` / `ArrowUp`, `Shift+Tab` |                 | Move the selection in the switcher (wraps around)               |
+| `Enter` / `Cmd+Enter`, `Ctrl+Enter`         |                 | Open the selection / open it in a new tab                       |
+
+### Adding an action
+
+Add an entry to `src/lib/hotkeys/actions.ts` (description, `defaults`, optional `allowInInput`, `allowRepeat`, `preventDefault`, `fallback`). Then call `getHotkeys().register(id, handler)` inside an `$effect` of the owning component. A handler returns `false` to decline, which passes the key to the next handler, then to the `fallback` action, then to the browser.
+
+### Combo syntax
+
+Combos are `+` separated and case-insensitive: `mod+k`, `shift+/`, `alt+arrowdown`. `mod` is Cmd on Apple platforms and Ctrl elsewhere; `cmd`, `command`, `option`, `opt`, `control` and `esc` are aliases and a literal plus is `plus`. Canonical order is `alt+ctrl+meta+shift+key`. Keys match `event.key` (so `/` follows the layout) and fall back to `event.code` for non-ASCII layouts. Browser and OS combos in `src/lib/hotkeys/reserved.ts` cannot be bound.
+
+### Overrides
+
+Remapped actions are stored as JSON in `localStorage['cookbook:keymap:v1']`, for example `{"switcher.open": ["mod+j"], "search.focus": []}`. An empty array unbinds the action. Unknown ids, unparsable combos and reserved combos are dropped. There is no remapping UI yet. Hints on the header button show the defaults.
+
+### preventDefault, typing, IME and repeat
+
+`preventDefault` is called only when a handler handled the key. Escape never prevents the default. Keys are ignored while composing (IME), inside an open `dialog`, after `defaultPrevented`, and while typing unless the action sets `allowInInput`. Held keys are ignored unless `allowRepeat`.
+
+### Switcher data
+
+`/switcher.json` lists listed cookbooks, folders and pages (about 7 KB gzip). `/{cookbook}/previews.json` holds excerpts and first images per cookbook (largest about 9 KB gzip). Both are fetched with `?v=<build version>` on first use. Recent pages (8 hrefs) are stored in `localStorage['cookbook:switcher:recent:v1']`. Type `@cookbook` to scope a search.
+
+### Adding a provider
+
+Add a kind to `SwitcherKind` in `src/lib/components/switcher/types.ts`, a `SwitcherProvider` under `providers/`, and a preview component registered in `previews/index.ts` (the type checker enforces it). Reserved prefixes: `@` cookbook scope, `#` clips and tags, `?` glossary terms.
+
+### Accessibility
+
+The switcher is a native modal `dialog` with a combobox input and a listbox of real links. Tab and Shift+Tab move the selection while the dialog is open; Escape always closes it and returns focus to the previous element. The preview pane is hidden from assistive technology and below the desktop breakpoint.
 
 ## Glossary
 
