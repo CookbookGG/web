@@ -19,7 +19,8 @@
 		clips: Clips,
 		glossary: Glossary,
 		search: Search,
-		close: Close
+		close: Close,
+		switcher: Search
 	} satisfies Record<IconName, typeof Folder>;
 
 	const { name, class: className }: IconProps = $props();

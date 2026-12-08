@@ -1,4 +1,4 @@
-import { foldText } from '../text/foldText';
+import { foldText } from '$lib/utils/strings/foldText';
 
 export type FoldedText = { folded: string; starts: number[]; ends: number[] };
 

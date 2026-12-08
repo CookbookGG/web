@@ -1,6 +1,6 @@
 import type { Post, SearchIndex } from '$lib/types/posts';
 import type { SearchablePost } from '../../types';
-import { foldText } from '../text/foldText';
+import { foldText } from '$lib/utils/strings/foldText';
 import { htmlToText } from '../text/htmlToText';
 
 const toPost =

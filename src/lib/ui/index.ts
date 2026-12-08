@@ -6,11 +6,13 @@ export { default as AsideLayout } from './AsideLayout.svelte';
 export { default as Icon } from './Icon.svelte';
 export { default as SearchField } from './SearchField.svelte';
 export { default as Avatar } from './Avatar.svelte';
+export { default as Kbd } from './Kbd.svelte';
 export { default as Pagination } from './Pagination.svelte';
 export { supportsTooltipLinks } from './tooltip/supportsTooltipLinks';
 export { isTouchPointer, needsSecondTap } from './tooltip/tapGate';
 export { default as Shell } from './shell/Shell.svelte';
 export { default as ShellHeader } from './shell/ShellHeader.svelte';
+export { getDrawer } from './shell/drawerContext';
 export type {
 	ButtonProps,
 	LinkProps,
@@ -24,6 +26,9 @@ export type {
 	SearchFieldProps,
 	AvatarProps,
 	PaginationProps,
+	KbdProps,
+	CommandPaletteProps,
+	CommandCrumb,
 	PaginationPage,
 	TooltipLinksOptions,
 	TooltipLinksController

@@ -102,7 +102,57 @@ Posts live in the content repo as one markdown file per post under `posts/<cookb
 - Search loads `/{cookbook}/clips/search.json` once, on first focus or when a tag chip is toggled. `#tag` terms are exact tag filters (AND), other terms must all appear in the post text, author name or tags. The query is shared through `?q=`.
 - Tag pages with fewer than 3 posts, and tag pages beyond page 1, are `noindex, follow`. The sitemap lists listing pages and tag pages with 3 or more posts for listed cookbooks.
 - A cookbook with no posts keeps the redirect to its first guide page and has no Clips entry.
-- Budget (`budget.json`): total JS 65 KB, largest single page JS 60 KB, CSS 15 KB, largest HTML 50 KB and largest prerendered JSON 120 KB, all gzip.
+- Budget (`budget.json`): total JS 85 KB, largest single page JS 60 KB, CSS 15 KB, largest HTML 50 KB and largest prerendered JSON 120 KB, all gzip.
+
+## Hotkeys and quick switcher
+
+### Default keys
+
+| Keys                                        | Action id       | Effect                                             |
+| ------------------------------------------- | --------------- | -------------------------------------------------- |
+| `/`                                         | `search.focus`  | Focuses the clips search when the page has one     |
+| `Escape`                                    | `field.blur`    | Leaves the focused text field                      |
+| `Cmd+K` / `Ctrl+K`                          | `switcher.open` | Opens the quick switcher (and closes it when open) |
+| `ArrowDown`, `Tab` / `ArrowUp`, `Shift+Tab` |                 | Move the selection in the switcher (wraps around)  |
+| `Enter` / `Cmd+Enter`, `Ctrl+Enter`         |                 | Open the selection / open it in a new tab          |
+
+### Adding an action
+
+Add an entry to `src/lib/hotkeys/actions.ts` (description, `defaults`, optional `allowInInput`, `allowRepeat`, `preventDefault`, `fallback`). Then call `getHotkeys().register(id, handler)` inside an `$effect` of the owning component. A handler returns `false` to decline, which passes the key to the next handler, then to the `fallback` action, then to the browser.
+
+### Combo syntax
+
+Combos are `+` separated and case-insensitive: `mod+k`, `shift+/`, `alt+arrowdown`. `mod` is Cmd on Apple platforms and Ctrl elsewhere; `cmd`, `command`, `option`, `opt`, `control` and `esc` are aliases and a literal plus is `plus`. Canonical order is `alt+ctrl+meta+shift+key`. Keys match `event.key` (so `/` follows the layout) and fall back to `event.code` for non-ASCII layouts. Browser and OS combos in `src/lib/hotkeys/reserved.ts` cannot be bound.
+
+### Overrides
+
+Remapped actions are stored as JSON in `localStorage['cookbook:keymap:v1']`, for example `{"switcher.open": ["mod+j"], "search.focus": []}`. An empty array unbinds the action. Unknown ids, unparsable combos and reserved combos are dropped. There is no remapping UI yet. The header button is a search icon (aria-label "Search", `aria-keyshortcuts` Meta+K and Control+K) followed, at the desktop breakpoint and wider, by an `aria-hidden` key hint, "⌘K" on Apple platforms and "Ctrl K" elsewhere. The platform comes from a tiny inline script in `app.html` that sets `data-platform` before paint and CSS in `platform.css` picks the span, so there is no runtime platform code in the bundle. The hint always shows the default combo, even when it is remapped. The tooltip stays a plain "Search" because it cannot be platform-specific without runtime code.
+
+### preventDefault, typing, IME and repeat
+
+`preventDefault` is called only when a handler handled the key. Escape never prevents the default. Keys are ignored while composing (IME), inside an open `dialog`, after `defaultPrevented`, and while typing unless the action sets `allowInInput`. Held keys are ignored unless `allowRepeat`.
+
+### Switcher data
+
+`/switcher.json` lists listed cookbooks, folders and pages (about 7 KB gzip). `/{cookbook}/previews.json` holds excerpts and first images per cookbook (largest about 9 KB gzip). Both are fetched with `?v=<build version>` on first use.
+
+### Scope and posts
+
+The switcher opens scoped to the current cookbook, shown as plain text in the breadcrumb row. ArrowRight (caret at the end) on a highlighted cookbook or folder drills into it, and clicking a folder crumb returns to that level. ArrowLeft at the start or Backspace on an empty input keeps going up: folders first, then the cookbook itself, which lands on the root where the cookbooks are listed and filtered by what you type (Enter, click or ArrowRight on a cookbook only scopes the search to it, clears the query and keeps the dialog open; the page changes only when you pick a page, folder, post or glossary row). The root is transient: closing the switcher resets the scope to the current cookbook. An empty query lists the children of the current chip. Scope changes are announced in the polite status line ("Scope: Fox, Basics, 12 results", "Scope: all cookbooks, 10 results").
+
+Clips posts are searchable too, by text, author, tags and `#tag`. `/{cookbook}/clips/switcher.json` holds a compact excerpt per post (about 160 characters) plus the first media url and kind, and is fetched with `?v=` after the first typed character. Post fields are weighted tag exact match, then tag partial match, author, word-prefix in the text and substring in the text, so a tagged post outranks one that only mentions the word; a `#tag` term matches tags only, and equal scores list newest first. Typed queries show two independently ranked sections in one continuous keyboard list: "Guides" (cookbooks, folders, pages, the glossary page and terms, up to 8) and "Posts" (up to 10), each header with its count; an empty section is hidden, and a "Searching posts…" line shows while the posts shard loads. The status line reads "N guides, M posts". Selecting a post opens its listing page at `#post-{id}`. The preview pane plays the first video (muted, looped) or shows the first image, with `no-referrer`, and falls back to "Media unavailable" when it fails to load. Posts without text are titled "<author> clip · <date>". Matching needs a substring or word prefix; acronyms (2-4 letters) match short titles by word initials, and a looser contiguous-run match is used only when nothing else matches. Only contiguous matched ranges are highlighted. Rows directly under the current chip show the item type or page count, other rows show their parent path.
+
+### Glossary
+
+Cookbooks with a glossary get a "Glossary" row (`/{cookbook}/glossary`) and each term or alias is searchable, selecting a term opens `/{cookbook}/glossary#{slug}`. Terms come from `/{cookbook}/glossary/switcher.json` (under 1 KB gzip each), fetched lazily after the first typed character or when a glossary row is previewed. The preview renders the same table as the page through `glossaryTableHtml` and `Prose`, with the selected term row tinted and matches highlighted in the term column only (definition HTML is not highlighted).
+
+### Adding a provider
+
+Add a kind to `SwitcherKind` in `src/lib/components/switcher/types.ts`, a `SwitcherProvider` under `providers/`, and a preview component registered in `previews/index.ts` (the type checker enforces it).
+
+### Accessibility
+
+The switcher is a native modal `dialog` with a combobox input and a listbox of real links. Tab and Shift+Tab move the selection while the dialog is open; Escape always closes it and returns focus to the previous element. The preview pane is hidden from assistive technology and below the desktop breakpoint.
 
 ## Glossary
 

@@ -9,6 +9,8 @@ export type ButtonProps = {
 	popovertarget?: string;
 	controls?: string;
 	label?: string;
+	title?: string;
+	keyshortcuts?: string;
 	onclick?: () => void;
 	class?: string;
 	children: Snippet;
@@ -52,7 +54,8 @@ export type IconName =
 	| 'clips'
 	| 'glossary'
 	| 'search'
-	| 'close';
+	| 'close'
+	| 'switcher';
 
 export type IconProps = {
 	name: IconName;
@@ -62,6 +65,8 @@ export type IconProps = {
 export type ShellProps = {
 	navLabel: string;
 	nav: Snippet;
+	toolbar?: Snippet;
+	overlay?: Snippet;
 	children: Snippet;
 };
 
@@ -115,3 +120,39 @@ export type TooltipLinksController = {
 	handle: (event: Event) => void;
 	destroy: () => void;
 };
+
+export type KbdProps = {
+	apple: string[];
+	other: string[];
+	class?: string;
+};
+
+export type CommandPaletteProps<T> = {
+	open?: boolean;
+	label: string;
+	placeholder: string;
+	query?: string;
+	items: readonly T[];
+	activeIndex?: number;
+	keyOf: (item: T) => string;
+	hrefOf: (item: T) => string;
+	onselect: (item: T, target: 'self' | 'blank') => void;
+	status: string;
+	heading?: string;
+	sectionOf?: (entry: T) => string;
+	trailing?: Snippet;
+	hint?: string;
+	closeLabel?: string;
+	item: Snippet<[T, boolean]>;
+	preview?: Snippet<[T]>;
+	previewPlaceholder?: string;
+	empty?: Snippet;
+	crumbs?: readonly CommandCrumb[];
+	crumbsLabel?: string;
+	oncrumb?: (index: number) => void;
+	drillable?: (item: T) => boolean;
+	ondrill?: (item: T) => void;
+	onascend?: () => void;
+};
+
+export type CommandCrumb = { key: string; label: string; fixed?: boolean };

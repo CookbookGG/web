@@ -1,8 +1,20 @@
 import type { GlossaryTerm } from '$lib/types/glossary';
 import { escapeHtml } from '../describe/escapeHtml';
 
-const row = ({ slug, term, definitionHtml, bodyHtml }: GlossaryTerm): string =>
-	`<tr id="${escapeHtml(slug)}"><td>${escapeHtml(term)}</td><td>${definitionHtml}${bodyHtml ?? ''}</td></tr>`;
+export type TableTerm = Pick<GlossaryTerm, 'slug' | 'term' | 'definitionHtml' | 'bodyHtml'>;
 
-export const glossaryTableHtml = (terms: GlossaryTerm[]): string =>
-	`<table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>${terms.map(row).join('')}</tbody></table>`;
+export type TableOptions = {
+	termHtml?: (term: string) => string;
+	activeSlug?: string;
+};
+
+const row =
+	({ termHtml = escapeHtml, activeSlug }: TableOptions) =>
+	({ slug, term, definitionHtml, bodyHtml }: TableTerm): string =>
+		`<tr id="${escapeHtml(slug)}"${slug === activeSlug ? ' data-active' : ''}><td>${termHtml(term)}</td><td>${definitionHtml}${bodyHtml ?? ''}</td></tr>`;
+
+export const glossaryTableHtml = (
+	terms: readonly TableTerm[],
+	options: TableOptions = {}
+): string =>
+	`<table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>${terms.map(row(options)).join('')}</tbody></table>`;

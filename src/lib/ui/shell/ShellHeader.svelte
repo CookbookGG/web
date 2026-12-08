@@ -1,8 +1,11 @@
 <script lang="ts">
 	import type { ShellHeaderProps } from '../types';
 	import MenuButton from './MenuButton.svelte';
+	import { getToolbar } from './toolbarContext';
 
 	const { children }: ShellHeaderProps = $props();
+
+	const toolbar = getToolbar();
 </script>
 
 <div
@@ -12,4 +15,5 @@
 	<div class="min-w-0 flex-1">
 		{@render children?.()}
 	</div>
+	{@render toolbar()?.()}
 </div>

@@ -5,12 +5,15 @@
 	import type { ShellProps } from '../types';
 	import { createDrawer } from './drawer.svelte';
 	import { setDrawer } from './drawerContext';
+	import { setToolbar } from './toolbarContext';
 	import ShellNav from './ShellNav.svelte';
 
-	const { navLabel, nav, children }: ShellProps = $props();
+	const { navLabel, nav, toolbar, overlay, children }: ShellProps = $props();
 
 	const drawer = createDrawer();
 	setDrawer(drawer);
+
+	setToolbar(() => toolbar);
 
 	afterNavigate(drawer.hide);
 
@@ -35,3 +38,4 @@
 		{@render children()}
 	</div>
 </div>
+{@render overlay?.()}
