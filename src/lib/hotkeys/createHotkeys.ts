@@ -8,7 +8,7 @@ import { indexKeymap } from './utils/keymap/indexKeymap';
 import { readOverrides } from './utils/keymap/readOverrides';
 import { resolveKeymap } from './utils/keymap/resolveKeymap';
 import { isApplePlatform } from './utils/platform/isApplePlatform';
-import { safeLocalStorage } from './utils/storage/safeLocalStorage';
+import { safeLocalStorage } from '$lib/utils/storage/safeLocalStorage';
 
 type HandlerMap = ReadonlyMap<ActionId, readonly Handler[]>;
 type KeymapState = { keymap: Keymap; index: ReadonlyMap<string, readonly ActionId[]> };

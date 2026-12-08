@@ -1,3 +1,5 @@
+import type { SwitcherCookbook } from '$lib/types/switcher';
+
 export type SwitcherKind = 'cookbook' | 'folder' | 'page';
 
 export type SwitcherItem = {
@@ -17,4 +19,9 @@ export type SwitcherProvider = {
 	id: string;
 	prefix?: string;
 	load: (context: ProviderContext) => Promise<readonly SwitcherItem[]>;
+};
+
+export type SwitcherData = {
+	cookbooks: readonly SwitcherCookbook[];
+	items: readonly SwitcherItem[];
 };
