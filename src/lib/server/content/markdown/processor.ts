@@ -5,6 +5,7 @@ import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
 import { rehypeHeadingIds } from './plugins/rehypeHeadingIds';
+import { rehypeGlossaryLinks } from './plugins/rehypeGlossaryLinks';
 import { rehypeMediaAttrs } from './plugins/rehypeMediaAttrs';
 import { rehypeMediaBlocks } from './plugins/rehypeMediaBlocks';
 
@@ -17,4 +18,5 @@ export const createProcessor = () =>
 		.use(rehypeHeadingIds)
 		.use(rehypeMediaBlocks)
 		.use(rehypeMediaAttrs)
+		.use(rehypeGlossaryLinks)
 		.use(rehypeStringify);
