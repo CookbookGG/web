@@ -102,7 +102,7 @@ Posts live in the content repo as one markdown file per post under `posts/<cookb
 - Search loads `/{cookbook}/clips/search.json` once, on first focus or when a tag chip is toggled. `#tag` terms are exact tag filters (AND), other terms must all appear in the post text, author name or tags. The query is shared through `?q=`.
 - Tag pages with fewer than 3 posts, and tag pages beyond page 1, are `noindex, follow`. The sitemap lists listing pages and tag pages with 3 or more posts for listed cookbooks.
 - A cookbook with no posts keeps the redirect to its first guide page and has no Clips entry.
-- Budget (`budget.json`): total JS 85 KB, largest single page JS 60 KB, CSS 15 KB, largest HTML 50 KB and largest prerendered JSON 120 KB, all gzip.
+- Budget (`budget.json`): total JS 90 KB, largest single page JS 65 KB, CSS 15 KB, largest HTML 50 KB and largest prerendered JSON 120 KB, all gzip.
 
 ## Hotkeys and quick switcher
 
