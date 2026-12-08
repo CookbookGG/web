@@ -70,7 +70,7 @@
 <main data-pagefind-ignore>
 	<h1 class="sr-only">{heading}</h1>
 	<AsideLayout {aside}>
-		<div class="flex max-w-measure flex-col gap-4 desktop:pt-6">
+		<div class="flex max-w-measure flex-col gap-4 pt-6">
 			<SearchPanel {search} />
 			<div hidden={search.active}>
 				<div class="flex flex-col gap-4">

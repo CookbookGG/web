@@ -1,11 +1,15 @@
 <script lang="ts">
 	import type { ShellHeaderProps } from '../types';
+	import MenuButton from './MenuButton.svelte';
 
 	const { children }: ShellHeaderProps = $props();
 </script>
 
 <div
-	class="z-10 mb-4 bg-surface py-3 desktop:fixed desktop:top-0 desktop:right-0 desktop:left-(--nav-width) desktop:mb-0 desktop:px-4"
+	class="fixed top-0 right-0 left-0 z-10 flex h-(--header-height) items-center gap-2 bg-surface px-4 desktop:left-(--nav-width)"
 >
-	{@render children()}
+	<MenuButton />
+	<div class="min-w-0 flex-1">
+		{@render children?.()}
+	</div>
 </div>

@@ -6,6 +6,7 @@
 		open = $bindable(false),
 		expandAt,
 		chevron = true,
+		chevronInline = false,
 		summaryClass,
 		class: className,
 		summary,
@@ -20,7 +21,7 @@
 			summaryClass ?? 'rounded-md px-2 py-1.5 font-medium hover:bg-surface-raised'
 		]}
 	>
-		<span class="flex min-w-0 flex-1 items-center gap-2">
+		<span class={['flex min-w-0 items-center gap-2', !chevronInline && 'flex-1']}>
 			{@render summary()}
 		</span>
 		{#if chevron}

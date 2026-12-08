@@ -9,6 +9,7 @@
 
 	const {
 		variant = 'primary',
+		size = 'default',
 		type = 'button',
 		popovertarget,
 		controls,
@@ -21,6 +22,7 @@
 
 <VendorButton
 	variant={variants[variant]}
+	{size}
 	{type}
 	{popovertarget}
 	aria-controls={controls}
