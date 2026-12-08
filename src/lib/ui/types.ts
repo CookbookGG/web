@@ -62,6 +62,8 @@ export type IconProps = {
 export type ShellProps = {
 	navLabel: string;
 	nav: Snippet;
+	toolbar?: Snippet;
+	overlay?: Snippet;
 	children: Snippet;
 };
 

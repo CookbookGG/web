@@ -12,6 +12,7 @@ export { supportsTooltipLinks } from './tooltip/supportsTooltipLinks';
 export { isTouchPointer, needsSecondTap } from './tooltip/tapGate';
 export { default as Shell } from './shell/Shell.svelte';
 export { default as ShellHeader } from './shell/ShellHeader.svelte';
+export { getDrawer } from './shell/drawerContext';
 export type {
 	ButtonProps,
 	LinkProps,
