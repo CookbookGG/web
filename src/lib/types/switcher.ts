@@ -19,3 +19,14 @@ export type PreviewShard = {
 	pages: Record<string, PagePreview>;
 	folders: Record<string, FolderPreview>;
 };
+
+export type PostEntry = {
+	id: string;
+	date: string;
+	author: string;
+	tags: string[];
+	text: string;
+	media: boolean;
+};
+
+export type PostsShard = { posts: PostEntry[] };
