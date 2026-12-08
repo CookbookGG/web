@@ -17,7 +17,7 @@ export const placeTooltip = (
 ): Placement => {
 	const roomBelow = viewport.height - anchor.bottom - gap;
 	const roomAbove = anchor.top - gap;
-	const side = roomBelow >= tip.height || roomBelow >= roomAbove ? 'below' : 'above';
+	const side = roomAbove >= tip.height || roomAbove > roomBelow ? 'above' : 'below';
 	const top = side === 'below' ? anchor.bottom + gap : anchor.top - gap - tip.height;
 	return {
 		side,
