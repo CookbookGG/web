@@ -1,4 +1,4 @@
-import type { PreviewShard } from '$lib/types/switcher';
+import type { PostMedia, PreviewShard } from '$lib/types/switcher';
 
 export type SwitcherKind = 'cookbook' | 'folder' | 'page' | 'post';
 
@@ -7,7 +7,7 @@ export type PostMeta = {
 	date: string;
 	tags: string[];
 	text: string;
-	media: boolean;
+	media?: PostMedia;
 };
 
 export type SwitcherItem = {

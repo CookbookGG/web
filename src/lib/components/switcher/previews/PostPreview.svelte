@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { formatPostDate } from '$lib/utils/dates/formatPostDate';
 	import type { SwitcherItem } from '../types';
+	import PostMedia from './PostMedia.svelte';
 
 	const { item }: { item: SwitcherItem } = $props();
 
@@ -9,10 +10,13 @@
 
 {#if post}
 	<div class="flex flex-col gap-3">
+		{#if post.media}
+			<PostMedia media={post.media} itemKey={item.key} />
+		{/if}
 		<div>
 			<p class="font-medium text-fg">{post.author}</p>
 			<p class="text-xs text-fg-muted">
-				{item.trail.join(' · ')} · {formatPostDate(post.date)}
+				{item.trail.join(' / ')} · {formatPostDate(post.date)}
 			</p>
 		</div>
 		<p class="text-sm whitespace-pre-line text-fg-muted">{post.text}</p>
@@ -22,9 +26,6 @@
 					<span>#{tag}</span>
 				{/each}
 			</p>
-		{/if}
-		{#if post.media}
-			<p class="text-xs text-fg-muted">Includes media</p>
 		{/if}
 	</div>
 {/if}

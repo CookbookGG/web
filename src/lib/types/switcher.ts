@@ -20,13 +20,15 @@ export type PreviewShard = {
 	folders: Record<string, FolderPreview>;
 };
 
+export type PostMedia = { kind: 'image' | 'video'; url: string };
+
 export type PostEntry = {
 	id: string;
 	date: string;
 	author: string;
 	tags: string[];
 	text: string;
-	media: boolean;
+	media?: PostMedia;
 };
 
 export type PostsShard = { posts: PostEntry[] };
