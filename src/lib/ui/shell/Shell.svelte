@@ -30,7 +30,7 @@
 	<div
 		data-shell-content
 		inert={drawer.open}
-		class="relative z-1 min-h-dvh bg-surface p-4 desktop:ms-(--nav-width) desktop:pt-(--header-height) desktop:pe-8 desktop:pb-8 desktop:ps-14"
+		class="relative z-1 min-h-dvh bg-surface p-4 pt-(--header-height) desktop:ms-(--nav-width) desktop:pe-8 desktop:pb-8 desktop:ps-14"
 	>
 		{@render children()}
 	</div>
