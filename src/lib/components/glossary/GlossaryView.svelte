@@ -4,13 +4,10 @@
 	import type { Crumb } from '$lib/types/content';
 	import type { Glossary } from '$lib/types/glossary';
 	import { pageTitle } from '$lib/utils/strings/pageTitle';
-	import GlossaryGroup from './GlossaryGroup.svelte';
-	import GlossaryLetterNav from './GlossaryLetterNav.svelte';
-	import { groupByLetter } from './utils/letters/groupByLetter';
+	import GlossaryTable from './GlossaryTable.svelte';
 
 	const { glossary, crumbs, title }: { glossary: Glossary; crumbs: Crumb[]; title: string } =
 		$props();
-	const groups = $derived(groupByLetter(glossary.terms));
 </script>
 
 <svelte:head>
@@ -28,8 +25,5 @@
 	{#if glossary.introHtml}
 		<Prose html={glossary.introHtml} as="div" />
 	{/if}
-	<GlossaryLetterNav {groups} />
-	{#each groups as group (group.id)}
-		<GlossaryGroup {group} />
-	{/each}
+	<GlossaryTable terms={glossary.terms} />
 </main>
