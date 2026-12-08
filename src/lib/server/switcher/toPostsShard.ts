@@ -8,7 +8,7 @@ const TEXT_MAX = 160;
 
 const mediaPattern = /<(img|source)\b[^>]*?\ssrc="([^"]+)"/;
 
-const firstMedia = (html: string): PostMedia | undefined => {
+export const firstMedia = (html: string): PostMedia | undefined => {
 	const match = mediaPattern.exec(html);
 	return match
 		? { kind: match[1] === 'img' ? 'image' : 'video', url: decodeEntities(match[2]) }
