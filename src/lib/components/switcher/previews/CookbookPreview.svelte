@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Avatar } from '$lib/ui';
 	import { initialsFromTitle } from '$lib/utils/strings/initialsFromTitle';
+	import Highlighted from '../Highlighted.svelte';
 	import type { SwitcherData, SwitcherItem } from '../types';
 
 	const { item, data }: { item: SwitcherItem; data: SwitcherData } = $props();
@@ -28,15 +29,17 @@
 	{/if}
 	<div class="flex items-center gap-2">
 		<Avatar src={item.avatar} fallback={initialsFromTitle(item.title)} />
-		<p class="min-w-0 truncate font-medium text-fg">{item.title}</p>
+		<p class="min-w-0 truncate font-medium text-fg">
+			<Highlighted text={item.title} query={data.query} />
+		</p>
 	</div>
 	{#if item.description}
-		<p class="text-sm text-fg-muted">{item.description}</p>
+		<p class="text-sm text-fg-muted"><Highlighted text={item.description} query={data.query} /></p>
 	{/if}
 	{#if guides.length > 0}
 		<ul class="flex flex-col gap-1 text-sm text-fg-muted">
 			{#each guides as guide (guide.key)}
-				<li class="truncate">{guide.title}</li>
+				<li class="truncate"><Highlighted text={guide.title} query={data.query} /></li>
 			{/each}
 		</ul>
 	{/if}

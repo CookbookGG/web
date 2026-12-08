@@ -43,6 +43,7 @@
 	const activeItem = $derived(results.items[activeIndex]);
 	const data: SwitcherData = $derived({
 		items: switcher.items,
+		query,
 		shard: activeItem ? switcher.shards[activeItem.cookbook] : undefined
 	});
 	const status = $derived(

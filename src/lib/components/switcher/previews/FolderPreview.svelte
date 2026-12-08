@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Highlighted from '../Highlighted.svelte';
 	import type { SwitcherData, SwitcherItem } from '../types';
 
 	const CHILD_LIMIT = 8;
@@ -16,15 +17,17 @@
 
 <div class="flex flex-col gap-3">
 	<div>
-		<p class="font-medium text-fg">{item.title}</p>
-		<p class="truncate text-xs text-fg-muted">{item.trail.join(' / ')}</p>
+		<p class="font-medium text-fg"><Highlighted text={item.title} query={data.query} /></p>
+		<p class="truncate text-xs text-fg-muted">
+			<Highlighted text={item.trail.join(' / ')} query={data.query} />
+		</p>
 	</div>
 	{#if description}
-		<p class="text-sm text-fg-muted">{description}</p>
+		<p class="text-sm text-fg-muted"><Highlighted text={description} query={data.query} /></p>
 	{/if}
 	<ul class="flex flex-col gap-1 text-sm text-fg-muted">
 		{#each children.slice(0, CHILD_LIMIT) as child (child.key)}
-			<li class="truncate">{child.title}</li>
+			<li class="truncate"><Highlighted text={child.title} query={data.query} /></li>
 		{/each}
 		{#if children.length > CHILD_LIMIT}
 			<li>+{children.length - CHILD_LIMIT} more</li>

@@ -34,5 +34,6 @@ export type SwitcherProvider = {
 
 export type SwitcherData = {
 	items: readonly SwitcherItem[];
+	query: string;
 	shard?: PreviewShard;
 };
