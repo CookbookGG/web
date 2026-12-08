@@ -74,6 +74,7 @@
 	};
 
 	const select = (entry: SwitcherItem, target: 'self' | 'blank'): void => {
+		if (entry.kind === 'cookbook') return drillInto(entry);
 		if (target === 'blank') return openInNewTab(entry.href);
 		setOpen(false);
 		void goToHref(entry.href);
