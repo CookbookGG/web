@@ -33,10 +33,7 @@
 			alt=""
 			loading="lazy"
 			decoding="async"
-			class={[
-				'absolute inset-0 size-full',
-				variant === 'icon' ? 'object-contain' : 'object-cover'
-			]}
+			class={['absolute inset-0 size-full', variant === 'icon' ? 'object-contain' : 'object-cover']}
 			{@attach hideBrokenImage}
 		/>
 	{/if}
