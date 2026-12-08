@@ -121,6 +121,12 @@ export type TooltipLinksController = {
 	destroy: () => void;
 };
 
+export type KbdProps = {
+	apple: string[];
+	other: string[];
+	class?: string;
+};
+
 export type CommandPaletteProps<T> = {
 	open?: boolean;
 	label: string;

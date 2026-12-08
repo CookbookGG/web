@@ -126,7 +126,7 @@ Combos are `+` separated and case-insensitive: `mod+k`, `shift+/`, `alt+arrowdow
 
 ### Overrides
 
-Remapped actions are stored as JSON in `localStorage['cookbook:keymap:v1']`, for example `{"switcher.open": ["mod+j"], "search.focus": []}`. An empty array unbinds the action. Unknown ids, unparsable combos and reserved combos are dropped. There is no remapping UI yet. The header button is icon-only (aria-label "Search", `aria-keyshortcuts` Meta+K and Control+K) and shows no key hint.
+Remapped actions are stored as JSON in `localStorage['cookbook:keymap:v1']`, for example `{"switcher.open": ["mod+j"], "search.focus": []}`. An empty array unbinds the action. Unknown ids, unparsable combos and reserved combos are dropped. There is no remapping UI yet. The header button is a search icon (aria-label "Search", `aria-keyshortcuts` Meta+K and Control+K) followed, at the desktop breakpoint and wider, by an `aria-hidden` key hint, "⌘K" on Apple platforms and "Ctrl K" elsewhere. The platform comes from a tiny inline script in `app.html` that sets `data-platform` before paint and CSS in `platform.css` picks the span, so there is no runtime platform code in the bundle. The hint always shows the default combo, even when it is remapped. The tooltip stays a plain "Search" because it cannot be platform-specific without runtime code.
 
 ### preventDefault, typing, IME and repeat
 
