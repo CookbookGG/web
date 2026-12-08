@@ -68,7 +68,7 @@
 	const onscopekey = (event: KeyboardEvent): boolean => {
 		const input = event.currentTarget as HTMLInputElement;
 		const intent = scopeIntent(event, input, {
-			canAscend: crumbs.length > 1 && onascend !== undefined,
+			canAscend: crumbs.length > 0 && onascend !== undefined,
 			canDrill:
 				activeItem !== undefined && ondrill !== undefined && drillable?.(activeItem) === true
 		});
@@ -115,15 +115,19 @@
 					<ol class="flex items-center gap-0.5 text-sm whitespace-nowrap">
 						{#each crumbs as crumb, index (crumb.key)}
 							<li class="flex items-center gap-0.5">
-								<button
-									type="button"
-									tabindex="-1"
-									aria-current={index === crumbs.length - 1 ? 'location' : undefined}
-									onclick={() => oncrumb?.(index)}
-									class="rounded-md bg-surface px-2 py-1 text-fg-muted hover:text-fg aria-[current=location]:text-fg"
-								>
-									{crumb.label}
-								</button>
+								{#if crumb.fixed}
+									<span class="px-1.5 py-1 text-fg">{crumb.label}</span>
+								{:else}
+									<button
+										type="button"
+										tabindex="-1"
+										aria-current={index === crumbs.length - 1 ? 'location' : undefined}
+										onclick={() => oncrumb?.(index)}
+										class="px-1.5 py-1 text-fg-muted hover:text-fg aria-[current=location]:text-fg"
+									>
+										{crumb.label}
+									</button>
+								{/if}
 								<span aria-hidden="true" class="text-fg-muted">/</span>
 							</li>
 						{/each}

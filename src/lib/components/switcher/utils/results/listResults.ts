@@ -24,7 +24,7 @@ const browseResults = (input: ResultsInput, scopeItem: SwitcherItem | undefined)
 const emptyQueryResults = (input: ResultsInput): Results => {
 	const scopeItem = input.scope[input.scope.length - 1];
 	const recents =
-		input.scope.length > 1
+		input.scope.length !== 1
 			? []
 			: resolveRecent(input.recent, input.items, input.currentHref).filter((item) =>
 					isWithin(item, scopeItem?.href)
@@ -34,13 +34,20 @@ const emptyQueryResults = (input: ResultsInput): Results => {
 		: browseResults(input, scopeItem);
 };
 
+const cookbooksOnly = (items: readonly SwitcherItem[]): SwitcherItem[] =>
+	items.filter((item) => item.kind === 'cookbook');
+
 export const listResults = (input: ResultsInput): Results =>
 	input.query.trim() === ''
 		? emptyQueryResults(input)
 		: {
 				heading: 'Results',
-				items: rankItems(input.items, input.query, {
-					recent: input.recent,
-					scopeHref: input.scope[input.scope.length - 1]?.href
-				})
+				items: rankItems(
+					input.scope.length === 0 ? cookbooksOnly(input.items) : input.items,
+					input.query,
+					{
+						recent: input.recent,
+						scopeHref: input.scope[input.scope.length - 1]?.href
+					}
+				)
 			};

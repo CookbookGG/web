@@ -30,19 +30,15 @@
 
 	let query = $state('');
 	let activeIndex = $state(0);
-	let folders = $state.raw<SwitcherItem[]>([]);
+	let path = $state.raw<SwitcherItem[]>();
 
 	const recent = $derived(open ? readRecent(safeLocalStorage()) : []);
-	const items = $derived(
-		[...switcher.items, ...switcher.posts].filter(
-			(item) => cookbook === undefined || item.cookbook === cookbook
-		)
-	);
+	const items = $derived([...switcher.items, ...switcher.posts]);
 	const pageCounts = $derived(countPages(items));
-	const cookbookItem = $derived(
-		items.find((item) => item.kind === 'cookbook' && item.cookbook === cookbook)
+	const defaultScope = $derived(
+		items.filter((item) => item.kind === 'cookbook' && item.cookbook === cookbook)
 	);
-	const scope = $derived(cookbookItem ? [cookbookItem, ...folders] : []);
+	const scope = $derived(path ?? defaultScope);
 	const results = $derived(listResults({ query, items, recent, currentHref, scope }));
 	const activeItem = $derived(results.items[activeIndex]);
 	const data: SwitcherData = $derived({
@@ -57,14 +53,14 @@
 		)
 	);
 
-	const setFolders = (next: SwitcherItem[]): void => {
-		folders = next;
+	const setPath = (next: SwitcherItem[]): void => {
+		path = next;
 		activeIndex = 0;
 	};
 
 	const drillInto = (entry: SwitcherItem): void => {
 		query = '';
-		setFolders(scopeFor(items, entry).slice(1));
+		setPath(scopeFor(items, entry));
 	};
 
 	const setOpen = (next: boolean): void => {
@@ -72,7 +68,7 @@
 		if (next) return;
 		query = '';
 		activeIndex = 0;
-		folders = [];
+		path = undefined;
 	};
 
 	const select = (entry: SwitcherItem, target: 'self' | 'blank'): void => {
@@ -91,7 +87,8 @@
 	});
 
 	$effect(() => {
-		if (cookbook !== undefined && query.trim() !== '') switcher.ensurePosts(cookbook);
+		const scoped = scope[0]?.cookbook;
+		if (scoped !== undefined && query.trim() !== '') switcher.ensurePosts(scoped);
 	});
 
 	$effect(() => {
@@ -107,7 +104,7 @@
 	bind:query
 	bind:activeIndex
 	label="Go to"
-	placeholder={cookbook === undefined ? 'Search cookbooks' : 'Search guides and clips'}
+	placeholder={scope.length === 0 ? 'Search cookbooks' : 'Search guides and clips'}
 	items={results.items}
 	keyOf={(entry) => entry.key}
 	hrefOf={(entry) => entry.href}
@@ -116,10 +113,10 @@
 	heading={results.heading}
 	hint={HINT}
 	crumbs={crumbsOf(scope)}
-	oncrumb={(index) => setFolders(scopeAtCrumb(scope, index).slice(1))}
+	oncrumb={(index) => setPath(scopeAtCrumb(scope, index))}
 	drillable={isDrillable}
 	ondrill={drillInto}
-	onascend={() => setFolders(folders.slice(0, -1))}
+	onascend={() => setPath(scope.slice(0, -1))}
 >
 	{#snippet item(entry)}
 		<SwitcherOption item={entry} {query} scopeHref={scope[scope.length - 1]?.href} {pageCounts} />

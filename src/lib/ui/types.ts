@@ -152,4 +152,4 @@ export type CommandPaletteProps<T> = {
 	onascend?: () => void;
 };
 
-export type CommandCrumb = { key: string; label: string };
+export type CommandCrumb = { key: string; label: string; fixed?: boolean };
