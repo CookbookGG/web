@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { page } from '$app/state';
 	import { getDrawer } from '$lib/ui';
 	import { CommandPalette } from '$lib/ui/command';
 	import { guidesProvider } from './providers/guides';
@@ -7,8 +6,6 @@
 	import SwitcherOption from './SwitcherOption.svelte';
 	import { createSwitcher } from './switcher.svelte';
 	import type { SwitcherData, SwitcherItem } from './types';
-	import { safeLocalStorage } from '$lib/utils/storage/safeLocalStorage';
-	import { readRecent } from './utils/recent/readRecent';
 	import { countPages } from './utils/scope/countPages';
 	import { crumbsOf } from './utils/scope/crumbsOf';
 	import { isDrillable } from './utils/scope/isDrillable';
@@ -25,21 +22,19 @@
 	let { open = $bindable(false), cookbook }: { open?: boolean; cookbook?: string } = $props();
 
 	const drawer = getDrawer();
-	const currentHref = $derived(page.url.pathname);
 	const switcher = createSwitcher(guidesProvider);
 
 	let query = $state('');
 	let activeIndex = $state(0);
 	let path = $state.raw<SwitcherItem[]>();
 
-	const recent = $derived(open ? readRecent(safeLocalStorage()) : []);
 	const items = $derived([...switcher.items, ...switcher.posts, ...switcher.terms]);
 	const pageCounts = $derived(countPages(items));
 	const defaultScope = $derived(
 		items.filter((item) => item.kind === 'cookbook' && item.cookbook === cookbook)
 	);
 	const scope = $derived(path ?? defaultScope);
-	const results = $derived(listResults({ query, items, recent, currentHref, scope }));
+	const results = $derived(listResults({ query, items, scope }));
 	const activeItem = $derived(results.items[activeIndex]);
 	const data: SwitcherData = $derived({
 		items: switcher.items,

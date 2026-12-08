@@ -1,16 +1,12 @@
 import type { SwitcherItem } from '../../types';
 import { rankItems } from '../match/rankItems';
 import { childrenOf } from '../scope/childrenOf';
-import { isWithin } from '../scope/isWithin';
-import { resolveRecent } from '../recent/resolveRecent';
 
 const BROWSE_LIMIT = 50;
 
 export type ResultsInput = {
 	query: string;
 	items: readonly SwitcherItem[];
-	recent: readonly string[];
-	currentHref: string;
 	scope: readonly SwitcherItem[];
 };
 
@@ -29,18 +25,8 @@ const browseResults = (input: ResultsInput, scopeItem: SwitcherItem | undefined)
 	return { heading: scopeItem?.title ?? 'Cookbooks', items, guides: items.length, posts: 0 };
 };
 
-const emptyQueryResults = (input: ResultsInput): Results => {
-	const scopeItem = input.scope[input.scope.length - 1];
-	const recents =
-		input.scope.length !== 1
-			? []
-			: resolveRecent(input.recent, input.items, input.currentHref).filter((item) =>
-					isWithin(item, scopeItem?.href)
-				);
-	return recents.length > 0
-		? { heading: 'Recent', items: recents, guides: recents.length, posts: 0 }
-		: browseResults(input, scopeItem);
-};
+const emptyQueryResults = (input: ResultsInput): Results =>
+	browseResults(input, input.scope[input.scope.length - 1]);
 
 const cookbooksOnly = (items: readonly SwitcherItem[]): SwitcherItem[] =>
 	items.filter((item) => item.kind === 'cookbook');
@@ -50,7 +36,6 @@ const isPost = (item: SwitcherItem): boolean => item.kind === 'post';
 const queryResults = (input: ResultsInput): Results => {
 	const candidates = input.scope.length === 0 ? cookbooksOnly(input.items) : input.items;
 	const context = {
-		recent: input.recent,
 		scopeHref: input.scope[input.scope.length - 1]?.href
 	};
 	const guides = rankItems(

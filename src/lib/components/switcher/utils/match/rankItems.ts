@@ -1,10 +1,11 @@
 import type { SwitcherItem } from '../../types';
 import { isWithin } from '../scope/isWithin';
-import { boostOf, type RankContext } from './boosts';
 import { capPosts } from './capPosts';
 import { compareRanked, type Ranked } from './compareRanked';
 import { scoreItem } from './scoreItem';
 import { tokenize } from './tokenize';
+
+export type RankContext = { scopeHref?: string };
 
 const RESULT_LIMIT = 50;
 const POSTS_UNSCOPED = 5;
@@ -14,7 +15,7 @@ const rankOne =
 	(tokens: readonly string[], context: RankContext, loose: boolean) =>
 	(item: SwitcherItem): Ranked[] => {
 		const score = scoreItem(item, tokens, loose);
-		return score === undefined ? [] : [{ item, score: score + boostOf(item, context) }];
+		return score === undefined ? [] : [{ item, score }];
 	};
 
 const rankWith = (
