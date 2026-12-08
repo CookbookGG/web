@@ -28,6 +28,7 @@ export type {
 	PaginationProps,
 	KbdProps,
 	CommandPaletteProps,
+	CommandCrumb,
 	PaginationPage,
 	TooltipLinksOptions,
 	TooltipLinksController

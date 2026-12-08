@@ -1,4 +1,4 @@
-const ancestorHrefs = (href: string): string[] =>
+export const ancestorHrefs = (href: string): string[] =>
 	href
 		.split('/')
 		.slice(1, -1)

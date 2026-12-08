@@ -2,6 +2,7 @@
 	import Icon from '../Icon.svelte';
 	import type { CommandPaletteProps } from '../types';
 	import { keyIntent, type KeyIntent } from '../utils/command/keyIntent';
+	import { scopeIntent, type ScopeIntent } from '../utils/command/scopeIntent';
 	import { optionId } from '../utils/command/optionId';
 	import { stepIndex } from '../utils/command/stepIndex';
 	import { scrollOptionIntoView } from '../utils/dom/scrollOptionIntoView';
@@ -23,7 +24,13 @@
 		closeLabel = 'Close',
 		item,
 		preview,
-		empty
+		empty,
+		crumbs = [],
+		crumbsLabel = 'Search scope',
+		oncrumb,
+		drillable,
+		ondrill,
+		onascend
 	}: CommandPaletteProps<T> = $props();
 
 	const listId = $props.id();
@@ -52,7 +59,26 @@
 		close: () => (open = false)
 	};
 
+	const scopeActions: Readonly<Record<ScopeIntent, () => void>> = {
+		drill: () => activeItem !== undefined && ondrill?.(activeItem),
+		ascend: () => onascend?.()
+	};
+
+	const onscopekey = (event: KeyboardEvent): boolean => {
+		const input = event.currentTarget as HTMLInputElement;
+		const intent = scopeIntent(event, input, {
+			canAscend: crumbs.length > 1 && onascend !== undefined,
+			canDrill:
+				activeItem !== undefined && ondrill !== undefined && drillable?.(activeItem) === true
+		});
+		if (intent === undefined) return false;
+		event.preventDefault();
+		scopeActions[intent]();
+		return true;
+	};
+
 	const onkeydown = (event: KeyboardEvent): void => {
+		if (onscopekey(event)) return;
 		const intent = keyIntent(event);
 		if (intent === undefined) return;
 		event.preventDefault();
@@ -76,6 +102,33 @@
 <CommandDialog bind:open {label}>
 	<div data-command-surface>
 		<div data-command-header>
+			{#if crumbs.length > 0}
+				<nav
+					aria-label={crumbsLabel}
+					class="max-w-[55%] min-w-0 shrink-0 overflow-x-auto ps-2 [scrollbar-width:none]"
+					{@attach (element) => {
+						void crumbs.length;
+						element.scrollLeft = element.scrollWidth;
+					}}
+				>
+					<ol class="flex items-center gap-0.5 text-sm whitespace-nowrap">
+						{#each crumbs as crumb, index (crumb.key)}
+							<li class="flex items-center gap-0.5">
+								<button
+									type="button"
+									tabindex="-1"
+									aria-current={index === crumbs.length - 1 ? 'location' : undefined}
+									onclick={() => oncrumb?.(index)}
+									class="rounded-md bg-surface px-2 py-1 text-fg-muted hover:text-fg aria-[current=location]:text-fg"
+								>
+									{crumb.label}
+								</button>
+								<span aria-hidden="true" class="text-fg-muted">/</span>
+							</li>
+						{/each}
+					</ol>
+				</nav>
+			{/if}
 			<input
 				data-command-input
 				role="combobox"
@@ -94,7 +147,7 @@
 				bind:value={query}
 				oninput={() => (activeIndex = 0)}
 				{onkeydown}
-				class="h-12 min-w-0 flex-1 bg-transparent px-4 text-base text-fg outline-none placeholder:text-fg-muted"
+				class="h-12 min-w-24 flex-1 bg-transparent px-3 text-base text-fg outline-none placeholder:text-fg-muted"
 			/>
 			<button
 				type="button"

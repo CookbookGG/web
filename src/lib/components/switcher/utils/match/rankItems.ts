@@ -2,6 +2,7 @@ import type { SwitcherItem } from '../../types';
 import { boostOf, type RankContext } from './boosts';
 import { capPosts } from './capPosts';
 import { compareRanked, type Ranked } from './compareRanked';
+import { isWithin } from '../scope/isWithin';
 import { parseScope } from './parseScope';
 import { scoreItem } from './scoreItem';
 import { tokenize } from './tokenize';
@@ -28,8 +29,10 @@ export const rankItems = (
 	context: RankContext
 ): SwitcherItem[] => {
 	const scope = parseScope(tokenize(query), scopeCandidates(items));
-	const postCap = scope.cookbook === undefined ? POSTS_UNSCOPED : POSTS_SCOPED;
+	const scoped = scope.cookbook !== undefined || context.scopeHref !== undefined;
+	const postCap = scoped ? POSTS_SCOPED : POSTS_UNSCOPED;
 	const ranked = items
+		.filter((item) => isWithin(item, context.scopeHref))
 		.filter((item) => scope.cookbook === undefined || item.cookbook === scope.cookbook)
 		.flatMap(rankOne(scope.tokens, context))
 		.sort(compareRanked)

@@ -143,4 +143,12 @@ export type CommandPaletteProps<T> = {
 	item: Snippet<[T, boolean]>;
 	preview?: Snippet<[T]>;
 	empty?: Snippet;
+	crumbs?: readonly CommandCrumb[];
+	crumbsLabel?: string;
+	oncrumb?: (index: number) => void;
+	drillable?: (item: T) => boolean;
+	ondrill?: (item: T) => void;
+	onascend?: () => void;
 };
+
+export type CommandCrumb = { key: string; label: string };

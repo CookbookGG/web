@@ -1,6 +1,6 @@
 import type { SwitcherItem } from '../../types';
 
-export type RankContext = { cookbook: string; recent: readonly string[] };
+export type RankContext = { cookbook: string; recent: readonly string[]; scopeHref?: string };
 
 const CURRENT_COOKBOOK = 10;
 const RECENT_BASE = 20;
