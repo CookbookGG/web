@@ -5,7 +5,8 @@ export const buildCookbook = (
 	slug: string,
 	meta: CookbookMeta,
 	items: Node[],
-	postCount: number
+	postCount: number,
+	glossaryCount: number
 ): Cookbook => ({
 	slug,
 	title: meta.title,
@@ -15,5 +16,6 @@ export const buildCookbook = (
 	avatar: meta.avatar,
 	hidden: meta.hidden ?? false,
 	items,
-	postCount
+	postCount,
+	glossaryCount
 });

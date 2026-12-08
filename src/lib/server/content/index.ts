@@ -54,7 +54,8 @@ const buildCookbooks = (
 			slug,
 			meta,
 			buildTree(slug, meta, repo, rendered, options.includeDrafts),
-			feeds[slug]?.length ?? 0
+			feeds[slug]?.length ?? 0,
+			0
 		)
 	);
 
@@ -71,7 +72,7 @@ export const loadContentFrom = async (
 	]);
 	const feeds = buildFeeds(entries);
 	const cookbooks = buildCookbooks(repo, rendered, feeds, options);
-	return buildIndex(cookbooks, repo.redirects, feeds);
+	return buildIndex(cookbooks, repo.redirects, feeds, {});
 };
 
 export const loadContent = once(() => loadContentFrom(contentDir, { includeDrafts }));

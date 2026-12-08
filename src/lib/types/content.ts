@@ -1,3 +1,4 @@
+import type { Glossary } from './glossary';
 import type { Post } from './posts';
 import type { CookbookMeta, FolderMeta, NodeRef, SectionMeta } from '@cookbookgg/content-tools';
 
@@ -37,6 +38,7 @@ export type Cookbook = {
 	hidden: boolean;
 	items: Node[];
 	postCount: number;
+	glossaryCount: number;
 };
 
 export type NavPage = SectionSummary & { kind: 'page' };
@@ -59,4 +61,5 @@ export type ContentIndex = {
 	cookbooks: Cookbook[];
 	redirects: Redirect[];
 	feeds: Record<string, Post[]>;
+	glossaries: Record<string, Glossary>;
 };
