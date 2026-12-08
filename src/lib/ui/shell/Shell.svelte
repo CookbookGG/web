@@ -5,7 +5,6 @@
 	import type { ShellProps } from '../types';
 	import { createDrawer } from './drawer.svelte';
 	import { setDrawer } from './drawerContext';
-	import MenuButton from './MenuButton.svelte';
 	import ShellNav from './ShellNav.svelte';
 
 	const { navLabel, nav, children }: ShellProps = $props();
@@ -33,7 +32,6 @@
 		inert={drawer.open}
 		class="relative z-1 min-h-dvh bg-surface p-4 desktop:ms-(--nav-width) desktop:pt-(--header-height) desktop:pe-8 desktop:pb-8 desktop:ps-14"
 	>
-		<MenuButton />
 		{@render children()}
 	</div>
 </div>

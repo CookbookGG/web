@@ -4,9 +4,14 @@
 	import { drawerId } from './drawerId';
 </script>
 
-<div class="mobile-only mb-4">
-	<Button popovertarget={drawerId} controls={drawerId} label="Open navigation">
+<div class="mobile-only shrink-0">
+	<Button
+		variant="ghost"
+		size="icon"
+		popovertarget={drawerId}
+		controls={drawerId}
+		label="Open navigation"
+	>
 		<Icon name="menu" />
-		Menu
 	</Button>
 </div>

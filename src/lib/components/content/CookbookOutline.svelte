@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { ShellHeader } from '$lib/ui';
 	import { pageTitle } from '$lib/utils/strings/pageTitle';
 	import type { NavCookbook } from '$lib/types/content';
 	import NodeOutline from './NodeOutline.svelte';
@@ -9,6 +10,8 @@
 <svelte:head>
 	<title>{pageTitle(nav.title)}</title>
 </svelte:head>
+
+<ShellHeader />
 
 <main class="flex max-w-measure flex-col gap-4">
 	<h1 class="text-3xl font-bold">{nav.title}</h1>

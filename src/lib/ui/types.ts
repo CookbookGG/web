@@ -4,6 +4,7 @@ import type { Breakpoint } from './responsive/breakpoints';
 
 export type ButtonProps = {
 	variant?: 'primary' | 'ghost';
+	size?: 'default' | 'icon';
 	type?: 'button' | 'submit';
 	popovertarget?: string;
 	controls?: string;
@@ -63,7 +64,7 @@ export type ShellProps = {
 };
 
 export type ShellHeaderProps = {
-	children: Snippet;
+	children?: Snippet;
 };
 
 export type DrawerController = {
