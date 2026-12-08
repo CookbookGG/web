@@ -17,10 +17,6 @@
 			<h2 id="contribute-title" class="text-3xl leading-tight font-bold">
 				Add your own guide or clip.
 			</h2>
-			<p class="text-fg-muted">
-				No code needed. Write in Markdown from your browser on GitHub and open a pull request. A
-				maintainer reviews it before it goes live.
-			</p>
 			<ol class="flex list-decimal flex-col gap-2 pl-5">
 				<li>Open the content repo and add a file.</li>
 				<li>Write your post or guide in Markdown.</li>

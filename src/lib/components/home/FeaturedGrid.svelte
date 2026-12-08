@@ -11,7 +11,6 @@
 	class="mx-auto w-full max-w-6xl scroll-mt-4 px-5 py-10"
 >
 	<h2 id="start-title" class="mb-6 text-3xl font-bold">Start here</h2>
-	<p class="mb-6 text-fg-muted">Hand-picked pages to get going.</p>
 	<ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-4">
 		{#each cards as card (card.href)}
 			<li class="flex">

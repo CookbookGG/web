@@ -15,11 +15,10 @@
 			Super Smash Bros. Melee
 		</p>
 		<h1 id="hero-title" class="text-4xl leading-tight font-extrabold desktop:text-5xl">
-			Melee guides and clips, written by the community.
+			Melee guides written by the community.
 		</h1>
 		<p class="max-w-prose text-lg text-fg-muted">
-			Matchup notes, tech and frame data, and a searchable library of clips. Free, open source and
-			one pull request away from getting better.
+			Matchup notes, tech, and a searchable library of clips.
 		</p>
 		<div class="flex flex-wrap gap-3 pt-2">
 			<Link href="#cookbooks" variant="primary">Browse cookbooks</Link>
