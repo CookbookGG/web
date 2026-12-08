@@ -30,6 +30,7 @@ export type DisclosureProps = {
 	open?: boolean;
 	expandAt?: Breakpoint;
 	chevron?: boolean;
+	chevronInline?: boolean;
 	summaryClass?: string;
 	class?: string;
 	summary: Snippet;
