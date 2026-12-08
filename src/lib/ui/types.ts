@@ -97,6 +97,7 @@ export type AvatarProps = {
 	fallback: string;
 	seed?: string;
 	size?: 'sm' | 'md';
+	variant?: 'person' | 'icon';
 	class?: string;
 };
 

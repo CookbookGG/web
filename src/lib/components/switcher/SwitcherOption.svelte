@@ -38,7 +38,7 @@
 <span class="flex min-w-0 items-start gap-3">
 	<span class="flex size-6 shrink-0 items-center justify-center text-fg-muted">
 		{#if item.kind === 'cookbook'}
-			<Avatar size="sm" src={item.avatar} fallback={initialsFromTitle(item.title)} />
+			<Avatar size="sm" variant="icon" src={item.avatar} fallback={initialsFromTitle(item.title)} />
 		{:else}
 			<Icon name={iconByKind[item.kind]} />
 		{/if}

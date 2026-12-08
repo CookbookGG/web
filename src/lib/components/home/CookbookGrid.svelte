@@ -28,7 +28,7 @@
 							height="48"
 							loading="lazy"
 							decoding="async"
-							class="size-12 shrink-0 rounded-full bg-surface object-cover"
+							class="size-12 shrink-0 object-contain"
 						/>
 					{/if}
 					<span class="min-w-0 text-lg font-bold wrap-anywhere">{cookbook.title}</span>
