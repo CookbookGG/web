@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@cookbookgg/content-tools':
-        specifier: file:../content-tools
-        version: file:../content-tools
+        specifier: github:CookbookGG/content-tools#v1.2.0
+        version: https://codeload.github.com/CookbookGG/content-tools/tar.gz/b96e8f1d6d40632616e4aab30b27c2a1cd48ba42
       '@eslint/compat':
         specifier: ^1.2.5
         version: 1.4.1(eslint@9.39.4(jiti@2.6.1))
@@ -111,8 +111,9 @@ packages:
     resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
     engines: {node: '>=6.9.0'}
 
-  '@cookbookgg/content-tools@file:../content-tools':
-    resolution: {directory: ../content-tools, type: directory}
+  '@cookbookgg/content-tools@https://codeload.github.com/CookbookGG/content-tools/tar.gz/b96e8f1d6d40632616e4aab30b27c2a1cd48ba42':
+    resolution: {tarball: https://codeload.github.com/CookbookGG/content-tools/tar.gz/b96e8f1d6d40632616e4aab30b27c2a1cd48ba42}
+    version: 1.2.0
     engines: {node: '>=20'}
     hasBin: true
 
@@ -2049,7 +2050,7 @@ snapshots:
 
   '@babel/runtime@7.29.17': {}
 
-  '@cookbookgg/content-tools@file:../content-tools':
+  '@cookbookgg/content-tools@https://codeload.github.com/CookbookGG/content-tools/tar.gz/b96e8f1d6d40632616e4aab30b27c2a1cd48ba42':
     dependencies:
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
