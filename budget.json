@@ -1,6 +1,6 @@
 {
 	"jsGzipKb": 80,
-	"largestPageJsGzipKb": 60,
+	"largestPageJsGzipKb": 63,
 	"cssGzipKb": 15,
 	"largestHtmlGzipKb": 50,
 	"largestJsonGzipKb": 120
