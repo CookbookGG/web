@@ -10,7 +10,6 @@ export type ResultsInput = {
 	query: string;
 	items: readonly SwitcherItem[];
 	recent: readonly string[];
-	cookbook: string;
 	currentHref: string;
 	scope: readonly SwitcherItem[];
 };
@@ -24,11 +23,12 @@ const browseResults = (input: ResultsInput, scopeItem: SwitcherItem | undefined)
 
 const emptyQueryResults = (input: ResultsInput): Results => {
 	const scopeItem = input.scope[input.scope.length - 1];
-	const recents = scopeItem
-		? []
-		: resolveRecent(input.recent, input.items, input.currentHref).filter((item) =>
-				isWithin(item, scopeItem)
-			);
+	const recents =
+		input.scope.length > 1
+			? []
+			: resolveRecent(input.recent, input.items, input.currentHref).filter((item) =>
+					isWithin(item, scopeItem?.href)
+				);
 	return recents.length > 0
 		? { heading: 'Recent', items: recents }
 		: browseResults(input, scopeItem);
@@ -40,7 +40,6 @@ export const listResults = (input: ResultsInput): Results =>
 		: {
 				heading: 'Results',
 				items: rankItems(input.items, input.query, {
-					cookbook: input.cookbook,
 					recent: input.recent,
 					scopeHref: input.scope[input.scope.length - 1]?.href
 				})

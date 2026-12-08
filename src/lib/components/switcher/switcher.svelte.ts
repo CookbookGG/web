@@ -17,10 +17,10 @@ export const createSwitcher = (provider: SwitcherProvider) => {
 	let started = false;
 	let requested: readonly string[] = [];
 
-	const start = (cookbook: string): void => {
+	const start = (): void => {
 		if (started) return;
 		started = true;
-		provider.load({ cookbook }).then(
+		provider.load({}).then(
 			(loaded) => {
 				items = loaded;
 				status = 'ready';

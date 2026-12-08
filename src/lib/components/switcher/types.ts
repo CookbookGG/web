@@ -24,7 +24,7 @@ export type SwitcherItem = {
 	folded: { title: string; trail: string };
 };
 
-export type ProviderContext = { cookbook: string };
+export type ProviderContext = Record<string, never>;
 
 export type SwitcherProvider = {
 	id: string;

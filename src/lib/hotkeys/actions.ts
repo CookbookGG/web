@@ -1,7 +1,7 @@
 import type { ActionDefinition } from './types';
 
 export const actions = {
-	'search.focus': { description: 'Focus search', defaults: ['/'], fallback: 'switcher.open' },
+	'search.focus': { description: 'Focus search', defaults: ['/'] },
 	'field.blur': {
 		description: 'Leave the focused field',
 		defaults: ['Escape'],

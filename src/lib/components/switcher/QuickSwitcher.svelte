@@ -9,7 +9,6 @@
 	import type { SwitcherData, SwitcherItem } from './types';
 	import { safeLocalStorage } from '$lib/utils/storage/safeLocalStorage';
 	import { readRecent } from './utils/recent/readRecent';
-	import { applyQuerySyntax } from './utils/scope/applyQuerySyntax';
 	import { crumbsOf } from './utils/scope/crumbsOf';
 	import { isDrillable } from './utils/scope/isDrillable';
 	import { scopeAtCrumb } from './utils/scope/scopeAtCrumb';
@@ -20,9 +19,9 @@
 
 	const PREVIEW_DELAY_MS = 120;
 	const HINT =
-		'Arrow keys or Tab to move, Right arrow or a slash to enter a folder, Left arrow or Backspace to go up, Enter to open, Ctrl or Cmd+Enter for a new tab, Escape to close';
+		'Arrow keys or Tab to move, Right arrow to enter a folder, Left arrow or Backspace to go up, Enter to open, Ctrl or Cmd+Enter for a new tab, Escape to close';
 
-	let { open = $bindable(false), cookbook }: { open?: boolean; cookbook: string } = $props();
+	let { open = $bindable(false), cookbook }: { open?: boolean; cookbook?: string } = $props();
 
 	const drawer = getDrawer();
 	const currentHref = $derived(page.url.pathname);
@@ -30,13 +29,19 @@
 
 	let query = $state('');
 	let activeIndex = $state(0);
-	let scope = $state.raw<SwitcherItem[]>([]);
+	let folders = $state.raw<SwitcherItem[]>([]);
 
 	const recent = $derived(open ? readRecent(safeLocalStorage()) : []);
-	const allItems = $derived([...switcher.items, ...switcher.posts]);
-	const results = $derived(
-		listResults({ query, items: allItems, recent, cookbook, currentHref, scope })
+	const items = $derived(
+		[...switcher.items, ...switcher.posts].filter(
+			(item) => cookbook === undefined || item.cookbook === cookbook
+		)
 	);
+	const cookbookItem = $derived(
+		items.find((item) => item.kind === 'cookbook' && item.cookbook === cookbook)
+	);
+	const scope = $derived(cookbookItem ? [cookbookItem, ...folders] : []);
+	const results = $derived(listResults({ query, items, recent, currentHref, scope }));
 	const activeItem = $derived(results.items[activeIndex]);
 	const data: SwitcherData = $derived({
 		items: switcher.items,
@@ -50,24 +55,14 @@
 		)
 	);
 
-	const setScope = (next: SwitcherItem[]): void => {
-		scope = next;
+	const setFolders = (next: SwitcherItem[]): void => {
+		folders = next;
 		activeIndex = 0;
-	};
-
-	const rankFor = (text: string, within: SwitcherItem[]): readonly SwitcherItem[] =>
-		listResults({ query: text, items: allItems, recent, cookbook, currentHref, scope: within })
-			.items;
-
-	const setQuery = (next: string): void => {
-		const applied = applyQuerySyntax({ query: next, scope, items: allItems, rank: rankFor });
-		query = applied.query;
-		if (applied.scope !== scope) setScope(applied.scope);
 	};
 
 	const drillInto = (entry: SwitcherItem): void => {
 		query = '';
-		setScope(scopeFor(allItems, entry));
+		setFolders(scopeFor(items, entry).slice(1));
 	};
 
 	const setOpen = (next: boolean): void => {
@@ -75,7 +70,7 @@
 		if (next) return;
 		query = '';
 		activeIndex = 0;
-		scope = [];
+		folders = [];
 	};
 
 	const select = (entry: SwitcherItem, target: 'self' | 'blank'): void => {
@@ -89,14 +84,12 @@
 	});
 
 	$effect(() => {
-		switcher.start(cookbook);
-		switcher.ensureShard(cookbook);
+		switcher.start();
+		if (cookbook !== undefined) switcher.ensureShard(cookbook);
 	});
 
 	$effect(() => {
-		if (query.trim() !== '') switcher.ensurePosts(cookbook);
-		const scoped = scope[0]?.cookbook;
-		if (scoped !== undefined) switcher.ensurePosts(scoped);
+		if (cookbook !== undefined && query.trim() !== '') switcher.ensurePosts(cookbook);
 	});
 
 	$effect(() => {
@@ -109,10 +102,10 @@
 
 <CommandPalette
 	bind:open={() => open, setOpen}
-	bind:query={() => query, setQuery}
+	bind:query
 	bind:activeIndex
 	label="Go to"
-	placeholder="Search cookbooks and guides"
+	placeholder={cookbook === undefined ? 'Search cookbooks' : 'Search guides and clips'}
 	items={results.items}
 	keyOf={(entry) => entry.key}
 	hrefOf={(entry) => entry.href}
@@ -121,10 +114,10 @@
 	heading={results.heading}
 	hint={HINT}
 	crumbs={crumbsOf(scope)}
-	oncrumb={(index) => setScope(scopeAtCrumb(scope, index))}
+	oncrumb={(index) => setFolders(scopeAtCrumb(scope, index).slice(1))}
 	drillable={isDrillable}
 	ondrill={drillInto}
-	onascend={() => setScope(scope.slice(0, -1))}
+	onascend={() => setFolders(folders.slice(0, -1))}
 >
 	{#snippet item(entry)}
 		<SwitcherOption item={entry} {query} />
@@ -140,7 +133,7 @@
 			{:else if switcher.status === 'error'}
 				The index could not be loaded.
 			{:else}
-				No results for "{query}". Type @cookbook to search one cookbook.
+				No results for "{query}".
 			{/if}
 		</p>
 	{/snippet}
