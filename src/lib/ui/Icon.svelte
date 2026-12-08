@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Glossary from '@lucide/svelte/icons/book-a';
 	import Chevron from '@lucide/svelte/icons/chevron-right';
 	import Clips from '@lucide/svelte/icons/film';
 	import File from '@lucide/svelte/icons/file';
@@ -16,6 +17,7 @@
 		file: File,
 		menu: Menu,
 		clips: Clips,
+		glossary: Glossary,
 		search: Search,
 		close: Close
 	} satisfies Record<IconName, typeof Folder>;

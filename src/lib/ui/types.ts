@@ -50,6 +50,7 @@ export type IconName =
 	| 'file'
 	| 'menu'
 	| 'clips'
+	| 'glossary'
 	| 'search'
 	| 'close';
 
