@@ -7,14 +7,12 @@
 
 <Button
 	variant="ghost"
-	label="Go to…"
+	size="icon"
+	label="Search"
+	title="Search"
 	keyshortcuts="Meta+K Control+K"
 	onclick={() => hotkeys.run('switcher.open')}
-	class="shrink-0 mobile:w-9 mobile:px-0"
+	class="shrink-0"
 >
 	<Icon name="switcher" />
-	<span class="desktop-only">Go to…</span>
-	<span class="desktop-only text-xs text-fg-muted">
-		<kbd class="apple-only">⌘K</kbd><kbd class="other-only">Ctrl K</kbd>
-	</span>
 </Button>

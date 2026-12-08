@@ -14,6 +14,7 @@
 		popovertarget,
 		controls,
 		label,
+		title,
 		keyshortcuts,
 		onclick,
 		class: className,
@@ -30,6 +31,7 @@
 	{onclick}
 	aria-keyshortcuts={keyshortcuts}
 	aria-label={label}
+	{title}
 	class={className}
 >
 	{@render children()}

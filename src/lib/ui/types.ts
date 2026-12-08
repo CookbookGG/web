@@ -9,6 +9,7 @@ export type ButtonProps = {
 	popovertarget?: string;
 	controls?: string;
 	label?: string;
+	title?: string;
 	keyshortcuts?: string;
 	onclick?: () => void;
 	class?: string;
