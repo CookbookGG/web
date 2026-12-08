@@ -108,13 +108,13 @@ Posts live in the content repo as one markdown file per post under `posts/<cookb
 
 ### Default keys
 
-| Keys                                        | Action id       | Effect                                                          |
-| ------------------------------------------- | --------------- | --------------------------------------------------------------- |
-| `/`                                         | `search.focus`  | Focuses the clips search; elsewhere it opens the quick switcher |
-| `Escape`                                    | `field.blur`    | Leaves the focused text field                                   |
-| `Cmd+K` / `Ctrl+K`                          | `switcher.open` | Opens the quick switcher (and closes it when open)              |
-| `ArrowDown`, `Tab` / `ArrowUp`, `Shift+Tab` |                 | Move the selection in the switcher (wraps around)               |
-| `Enter` / `Cmd+Enter`, `Ctrl+Enter`         |                 | Open the selection / open it in a new tab                       |
+| Keys                                        | Action id       | Effect                                             |
+| ------------------------------------------- | --------------- | -------------------------------------------------- |
+| `/`                                         | `search.focus`  | Focuses the clips search when the page has one     |
+| `Escape`                                    | `field.blur`    | Leaves the focused text field                      |
+| `Cmd+K` / `Ctrl+K`                          | `switcher.open` | Opens the quick switcher (and closes it when open) |
+| `ArrowDown`, `Tab` / `ArrowUp`, `Shift+Tab` |                 | Move the selection in the switcher (wraps around)  |
+| `Enter` / `Cmd+Enter`, `Ctrl+Enter`         |                 | Open the selection / open it in a new tab          |
 
 ### Adding an action
 
@@ -134,17 +134,17 @@ Remapped actions are stored as JSON in `localStorage['cookbook:keymap:v1']`, for
 
 ### Switcher data
 
-`/switcher.json` lists listed cookbooks, folders and pages (about 7 KB gzip). `/{cookbook}/previews.json` holds excerpts and first images per cookbook (largest about 9 KB gzip). Both are fetched with `?v=<build version>` on first use. Recent pages (8 hrefs) are stored in `localStorage['cookbook:switcher:recent:v1']`. Type `@cookbook` followed by a space to turn it into a cookbook breadcrumb.
+`/switcher.json` lists listed cookbooks, folders and pages (about 7 KB gzip). `/{cookbook}/previews.json` holds excerpts and first images per cookbook (largest about 9 KB gzip). Both are fetched with `?v=<build version>` on first use. Recent pages (8 hrefs) are stored in `localStorage['cookbook:switcher:recent:v1']`.
 
-### Breadcrumb scope and posts
+### Scope and posts
 
-The input row starts with breadcrumb chips (`All / Fox / Basics /`). Results are limited to descendants of the current scope, and an empty query lists the children of the scope. Click a chip to go back to that level. The scope resets when the switcher closes, and changes are announced in the polite status line ("Scope: Fox, Basics, 12 results").
+The switcher searches only the current cookbook. The first breadcrumb chip is the cookbook and cannot be removed. ArrowRight (caret at the end) on a highlighted folder adds it as a chip, ArrowLeft at the start or Backspace on an empty input removes the last folder chip, and clicking a chip returns to that level. An empty query lists recent pages, or the children of the current chip. Scope changes are announced in the polite status line ("Scope: Fox, Basics, 12 results") and reset when the switcher closes. Outside a cookbook the switcher would list the cookbooks themselves.
 
-Clips posts are searchable too, by text, author, tags and `#tag`. `/{cookbook}/clips/switcher.json` holds a compact excerpt per post (about 160 characters, no media URLs) and is fetched with `?v=` only after the first typed character or when a cookbook scope is entered, for the current or scoped cookbook only. Pages rank above posts, and posts are capped at 5 results unscoped and 25 when scoped. Selecting a post opens its listing page at `#post-{id}`.
+Clips posts are searchable too, by text, author, tags and `#tag`. `/{cookbook}/clips/switcher.json` holds a compact excerpt per post (about 160 characters) plus the first media url and kind, and is fetched with `?v=` after the first typed character. Pages rank above posts and posts are capped at 25 results. Selecting a post opens its listing page at `#post-{id}`. The preview pane plays the first video (muted, looped) or shows the first image, with `no-referrer`, and falls back to "Media unavailable" when it fails to load. Matched characters in titles are highlighted.
 
 ### Adding a provider
 
-Add a kind to `SwitcherKind` in `src/lib/components/switcher/types.ts`, a `SwitcherProvider` under `providers/`, and a preview component registered in `previews/index.ts` (the type checker enforces it). Reserved prefixes: `@` cookbook scope, `#` clips and tags, `?` glossary terms.
+Add a kind to `SwitcherKind` in `src/lib/components/switcher/types.ts`, a `SwitcherProvider` under `providers/`, and a preview component registered in `previews/index.ts` (the type checker enforces it).
 
 ### Accessibility
 
