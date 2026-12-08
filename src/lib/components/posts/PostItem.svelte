@@ -14,7 +14,7 @@
 </script>
 
 <article id="post-{post.id}" class="flex min-w-0 gap-3 wrap-anywhere">
-	<Avatar src={post.author.avatar} fallback={post.author.initials} />
+	<Avatar src={post.author.avatar} fallback={post.author.initials} seed={post.author.name} />
 	<div class="flex min-w-0 flex-1 flex-col gap-1">
 		<header class="flex flex-wrap items-baseline gap-x-3">
 			<PostAuthor author={post.author} />

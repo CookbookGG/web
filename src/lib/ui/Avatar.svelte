@@ -1,14 +1,19 @@
 <script lang="ts">
+	import { avatarTone } from './utils/avatar/avatarTone';
 	import { hideBrokenImage } from './utils/dom/hideBrokenImage';
 	import type { AvatarProps } from './types';
 
-	const { src, fallback, size = 'md', class: className }: AvatarProps = $props();
+	const { src, fallback, seed, size = 'md', class: className }: AvatarProps = $props();
+	const tone = $derived(
+		seed ? [avatarTone(seed), 'text-accent-contrast'] : ['bg-surface-raised', 'text-fg-muted']
+	);
 	const sizes = { sm: 'size-6 text-xs', md: 'size-9 text-sm' };
 </script>
 
 <span
 	class={[
-		'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-raised font-medium text-fg-muted',
+		'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-medium',
+		tone,
 		sizes[size],
 		className
 	]}

@@ -10,6 +10,14 @@
 	--color-danger: var(--color-danger);
 	--color-danger-contrast: var(--color-danger-contrast);
 	--color-shadow: var(--color-shadow);
+	--color-avatar-1: var(--color-avatar-1);
+	--color-avatar-2: var(--color-avatar-2);
+	--color-avatar-3: var(--color-avatar-3);
+	--color-avatar-4: var(--color-avatar-4);
+	--color-avatar-5: var(--color-avatar-5);
+	--color-avatar-6: var(--color-avatar-6);
+	--color-avatar-7: var(--color-avatar-7);
+	--color-avatar-8: var(--color-avatar-8);
 	--color-transparent: transparent;
 	--color-current: currentColor;
 
