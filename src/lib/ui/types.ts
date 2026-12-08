@@ -115,3 +115,9 @@ export type TooltipLinksController = {
 	handle: (event: Event) => void;
 	destroy: () => void;
 };
+
+export type KbdProps = {
+	apple: string[];
+	other: string[];
+	class?: string;
+};
