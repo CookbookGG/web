@@ -9,7 +9,9 @@ export type ButtonProps = {
 	popovertarget?: string;
 	controls?: string;
 	label?: string;
+	keyshortcuts?: string;
 	onclick?: () => void;
+	onintent?: () => void;
 	class?: string;
 	children: Snippet;
 };

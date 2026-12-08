@@ -1,11 +1,11 @@
 import { actions, type ActionId } from './actions';
+import { KEYMAP_STORAGE_KEY } from './config';
 import type { ActionDefinition, Handler, Hotkeys, Keymap } from './types';
 import { comboId } from './utils/combo/comboId';
 import { comboOfEvent } from './utils/combo/comboOfEvent';
 import { isTypingTarget } from './utils/events/isTypingTarget';
 import { shouldSkipEvent } from './utils/events/shouldSkipEvent';
 import { indexKeymap } from './utils/keymap/indexKeymap';
-import { readOverrides } from './utils/keymap/readOverrides';
 import { resolveKeymap } from './utils/keymap/resolveKeymap';
 import { isApplePlatform } from './utils/platform/isApplePlatform';
 import { safeLocalStorage } from '$lib/utils/storage/safeLocalStorage';
@@ -31,18 +31,39 @@ const isEligible = (id: ActionId, event: KeyboardEvent): boolean => {
 	);
 };
 
-const buildState = (): KeymapState => {
-	const keymap = resolveKeymap(readOverrides(safeLocalStorage()));
+const stateOf = (keymap: Keymap): KeymapState => {
 	if (import.meta.env.DEV)
 		void import('./dev/reportKeymapProblems').then((module) => module.reportKeymapProblems(keymap));
 	return { keymap, index: indexKeymap(keymap, isApplePlatform()) };
+};
+
+const hasStoredOverrides = (): boolean => {
+	try {
+		return safeLocalStorage()?.getItem(KEYMAP_STORAGE_KEY) != null;
+	} catch {
+		return false;
+	}
+};
+
+const loadOverriddenState = async (): Promise<KeymapState> => {
+	const { readOverrides } = await import('./utils/keymap/readOverrides');
+	return stateOf(resolveKeymap(readOverrides(safeLocalStorage())));
 };
 
 export const createHotkeys = (): Hotkeys => {
 	let handlers: HandlerMap = new Map();
 	let state: KeymapState | undefined;
 
-	const current = (): KeymapState => (state ??= buildState());
+	const build = (): KeymapState => {
+		const initial = stateOf(resolveKeymap({}));
+		if (hasStoredOverrides())
+			void loadOverriddenState().then((overridden) => {
+				state = overridden;
+			});
+		return initial;
+	};
+
+	const current = (): KeymapState => (state ??= build());
 
 	const register = (id: ActionId, handler: Handler): (() => void) => {
 		handlers = withHandler(handlers, id, handler);

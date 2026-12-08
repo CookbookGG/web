@@ -14,7 +14,9 @@
 		popovertarget,
 		controls,
 		label,
+		keyshortcuts,
 		onclick,
+		onintent,
 		class: className,
 		children
 	}: ButtonProps = $props();
@@ -27,6 +29,9 @@
 	{popovertarget}
 	aria-controls={controls}
 	{onclick}
+	onpointerenter={onintent}
+	onfocus={onintent}
+	aria-keyshortcuts={keyshortcuts}
 	aria-label={label}
 	class={className}
 >

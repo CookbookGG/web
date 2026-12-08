@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CommandPalette } from '$lib/ui';
+	import { CommandPalette } from '$lib/ui/command';
 	import { guidesProvider } from './providers/guides';
 	import { previewByKind } from './previews';
 	import SwitcherOption from './SwitcherOption.svelte';
