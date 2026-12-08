@@ -32,6 +32,25 @@
 	text-underline-offset: 0.2em;
 }
 
+[data-prose] a.gl {
+	color: inherit;
+	text-decoration-line: underline;
+	text-decoration-style: dotted;
+	text-decoration-color: var(--color-text-muted);
+	text-decoration-thickness: from-font;
+	text-underline-offset: 0.25em;
+}
+
+[data-prose] a.gl:is(:hover, [data-tooltip-open]) {
+	text-decoration-color: var(--color-accent);
+}
+
+[data-prose] a.gl:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+	border-radius: var(--radius-sm);
+}
+
 [data-prose] :is(ul, ol) {
 	padding-left: var(--space-5);
 }
