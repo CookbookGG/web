@@ -50,10 +50,16 @@
 	const status = $derived(
 		statusText(
 			switcher.status,
-			results.items.length,
+			results,
 			scope.map((item) => item.title)
 		)
 	);
+
+	const postsPending = $derived(
+		query.trim() !== '' && scope.length > 0 && !switcher.postsLoaded.includes(scope[0].cookbook)
+	);
+	const sectionOf = (entry: SwitcherItem): string =>
+		entry.kind === 'post' ? `Posts · ${results.posts}` : `Guides · ${results.guides}`;
 
 	const setPath = (next: SwitcherItem[]): void => {
 		path = next;
@@ -121,6 +127,7 @@
 	onselect={select}
 	{status}
 	heading={results.heading}
+	sectionOf={query.trim() === '' ? undefined : sectionOf}
 	hint={HINT}
 	crumbs={crumbsOf(scope)}
 	oncrumb={(index) => setPath(scopeAtCrumb(scope, index))}
@@ -135,13 +142,18 @@
 		{@const Preview = previewByKind[entry.kind]}
 		<Preview item={entry} {data} />
 	{/snippet}
+	{#snippet trailing()}
+		{#if postsPending}
+			<p class="px-4 pb-2 text-xs text-fg-muted">Searching posts…</p>
+		{/if}
+	{/snippet}
 	{#snippet empty()}
 		<p class="px-4 py-3 text-sm text-fg-muted">
 			{#if switcher.status === 'loading'}
 				Loading…
 			{:else if switcher.status === 'error'}
 				The index could not be loaded.
-			{:else}
+			{:else if !postsPending}
 				No results for "{query}".
 			{/if}
 		</p>

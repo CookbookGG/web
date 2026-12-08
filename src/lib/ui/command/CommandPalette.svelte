@@ -20,6 +20,8 @@
 		onselect,
 		status,
 		heading,
+		sectionOf,
+		trailing,
 		hint,
 		closeLabel = 'Close',
 		item,
@@ -177,6 +179,14 @@
 					class="flex flex-col gap-1 px-2 pb-2"
 				>
 					{#each items as entry, index (keyOf(entry))}
+						{#if sectionOf && (index === 0 || sectionOf(items[index - 1]) !== sectionOf(entry))}
+							<div
+								role="presentation"
+								class="px-2 pt-2 pb-0.5 text-xs font-medium text-fg-muted first:pt-0"
+							>
+								{sectionOf(entry)}
+							</div>
+						{/if}
 						<a
 							id={optionId(listId, keyOf(entry))}
 							role="option"
@@ -191,6 +201,7 @@
 						</a>
 					{/each}
 				</div>
+				{@render trailing?.()}
 				{#if items.length === 0}
 					{@render empty?.()}
 				{/if}

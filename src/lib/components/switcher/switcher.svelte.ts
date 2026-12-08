@@ -16,6 +16,7 @@ export const createSwitcher = (provider: SwitcherProvider) => {
 	let shards = $state.raw<Readonly<Record<string, PreviewShard>>>({});
 	let posts = $state.raw<readonly SwitcherItem[]>([]);
 	let postsRequested: readonly string[] = [];
+	let postsLoaded = $state.raw<readonly string[]>([]);
 	let terms = $state.raw<readonly SwitcherItem[]>([]);
 	let glossaries = $state.raw<Readonly<Record<string, readonly GlossaryEntry[]>>>({});
 	let glossaryRequested: readonly string[] = [];
@@ -56,8 +57,9 @@ export const createSwitcher = (provider: SwitcherProvider) => {
 					...posts,
 					...toPostItems(shard, { slug: cookbook, title: owner.title, avatar: owner.avatar })
 				];
+				postsLoaded = [...postsLoaded, cookbook];
 			},
-			() => undefined
+			() => (postsLoaded = [...postsLoaded, cookbook])
 		);
 	};
 
@@ -85,6 +87,9 @@ export const createSwitcher = (provider: SwitcherProvider) => {
 			return glossaries;
 		},
 		ensureGlossary,
+		get postsLoaded() {
+			return postsLoaded;
+		},
 		get posts() {
 			return posts;
 		},

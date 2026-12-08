@@ -138,6 +138,8 @@ export type CommandPaletteProps<T> = {
 	onselect: (item: T, target: 'self' | 'blank') => void;
 	status: string;
 	heading?: string;
+	sectionOf?: (entry: T) => string;
+	trailing?: Snippet;
 	hint?: string;
 	closeLabel?: string;
 	item: Snippet<[T, boolean]>;
