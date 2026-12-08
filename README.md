@@ -1,31 +1,121 @@
-This is the repository for the frontend of [cookbook.gg](https://cookbook.gg)!
-## Getting Started
-1. Install all project dependencies using your preferred command. Some examples are using `yarn`, `npm i`, or `pnpm`
-2. Populate `.env` file with variables `API_URL` and `NEXT_PUBLIC_API_URL` both set to the URL for your locally ran API server
-    - if you don't have the API set up locally then go take a peek at [the api repo](https://github.com/CookbookGG/api) which will tell you exactly how to set it up
-3. Now you can run the development server using any of the below commands:
-```bash
-npm run dev
-# or
-yarn dev
-# or
+# Cookbook web
+
+A fully prerendered SvelteKit site built from the content in [CookbookGG/content](https://github.com/CookbookGG/content) and hosted on Vercel. There is no runtime API and no client-side markdown.
+
+## Local development
+
+Prerequisites: Node 22 and pnpm.
+
+### Quick start
+
+```sh
+pnpm install
 pnpm dev
 ```
-4. Open the served website at the URL shown in the shell output. The default port will be `3000` [http://localhost:3000](http://localhost:3000)
-5. That's it! Now have fun and be free
 
-## Issues
-If you have any issues with the local setup process or the API in general please log an issue for other maintainers to help out
+The first run shallow-clones the content into `.content/` as read-only files and prints a hint about editing content.
 
-## Be Kind Always :green_heart:
-README written by stump - coronary - vera
+### Editing content
 
-## Learn More
+Clone the content repo outside this repo, then point the site at it:
 
-To learn more about Next.js, take a look at the following resources:
+```sh
+git clone git@github.com:CookbookGG/content.git ~/content
+CONTENT_DIR=~/content pnpm dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Or keep the setting in the gitignored `.env.local`:
 
+```sh
+cp .env.example .env.local
+pnpm dev
+```
 
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+The shell value of `CONTENT_DIR` wins over `.env.local`. Set `CONTENT_DRAFTS=1` to show draft sections in dev.
+
+### Live reload
+
+Editing any `.md`, section `.yaml`, `cookbook.yaml` or `redirects.yaml` under `CONTENT_DIR` reloads the browser with fresh content. Validation errors appear in the Vite error overlay and clear once the file is fixed. Other files, such as `README.md`, do not trigger a reload.
+
+On WSL keep `~/content` on the Linux filesystem, because file watching does not work for `/mnt/c` paths.
+
+### Validating before a content PR
+
+```sh
+CONTENT_DIR=~/content pnpm content:validate
+```
+
+or, without this repo:
+
+```sh
+npx --yes github:CookbookGG/content-tools#v1 validate ~/content
+```
+
+This is the same check that content CI and the web build run.
+
+### Refreshing the read-only copy
+
+```sh
+pnpm content:fetch
+```
+
+### Testing against a content branch
+
+```sh
+CONTENT_REF=<branch> pnpm content:fetch
+```
+
+### Bumping content-tools
+
+Edit the `#vX.Y.Z` pin of `@cookbookgg/content-tools` in `package.json` and run `pnpm install`.
+
+## Theming
+
+Every color comes from a semantic token. Nothing in `src/` hardcodes a color.
+
+- Token values live in `src/lib/theme/tokens.css` (`--color-surface`, `--color-surface-raised`, `--color-text`, `--color-text-muted`, `--color-accent`, `--color-accent-contrast`, `--color-border`, `--color-danger`, `--color-danger-contrast`, `--color-shadow`). Changing a theme means changing these values, or overriding them under a selector such as `[data-theme='light']`.
+- `src/lib/theme/tailwind.css` maps the tokens to Tailwind utilities (`bg-surface`, `text-fg`, `text-fg-muted`, `bg-accent`, `border-border`, `text-danger`). The default Tailwind palette is removed, so a raw palette class such as `bg-red-500` or `text-white` produces nothing.
+- `src/lib/ui/theme.css` maps the same tokens onto the vendored component names (`primary`, `destructive`, `secondary`, `input`, `ring`) so the design-system layer follows the theme too.
+- Spacing, radius, fonts and widths are tokens in the same file.
+
+## Responsive conventions
+
+Breakpoints are named and defined once in `src/lib/theme/breakpoints.css`: `desktop` (48rem) and `wide` (100rem), plus the `mobile` variant (below desktop). `src/lib/ui/responsive/breakpoints.ts` mirrors the values, and `pnpm lint` fails when they drift. The Tailwind defaults (`sm`, `md`, `lg`, `xl`, `2xl`) are removed.
+
+1. Mobile first: base classes are mobile, and `desktop:` and `wide:` add to them. Use `mobile:` only for styles that must not leak upward.
+2. Show and hide with `mobile-only`, `desktop-only` or `wide-only`.
+3. Structural responsive changes (display, position, docking, grid columns, sticky) live only in `src/lib/ui` primitives: `Shell`, `ShellHeader`, `AsideLayout` and `Disclosure expandAt`. Other components may use `desktop:` and `wide:` for cosmetic tweaks such as padding, font size and max height.
+4. Layouts that depend on a component's own width use container queries (`@container`, `@md:`), never viewport breakpoints.
+5. Breakpoint values live only in `breakpoints.css`. CSS files use `@variant desktop`, `@variant wide` or `theme(--breakpoint-*)`, never raw pixel media queries.
+6. CSS first: state that CSS can express (the mobile drawer, the TOC at wide widths) must work before hydration and with JavaScript off. The native popover is the single source of truth for the drawer.
+7. JavaScript media logic is only `viewport` from `$lib/ui`, and only for behavior that CSS cannot express, such as closing the drawer on a breakpoint change or gating swipe. Read it only in effects, event handlers or attachments, never in markup.
+8. Motion uses the `--motion-*` tokens and respects reduced motion. Anchor scrolling stays instant.
+
+`scripts/responsive/check-responsive.mjs` runs as part of `pnpm lint` and enforces these rules.
+
+## Clips
+
+Posts live in the content repo as one markdown file per post under `posts/<cookbook>/<yyyy-mm-dd>-<id>.md`, with YAML frontmatter (`date`, `author`, `tags`, `draft`) and a root `authors.yaml`. Guides keep sibling YAML, posts use frontmatter.
+
+- `/{cookbook}` is clips page 1, `/{cookbook}/clips/{n}` is page n (20 posts each) and `/{cookbook}/clips/tag/{tag}` (plus `/{n}`) lists one tag. `/{cookbook}/clips`, `/clips/1` redirect to the canonical URL.
+- Every listing is prerendered and works without JavaScript. With JavaScript, scrolling appends the next pages from `/{cookbook}/clips/pages/{n}.json` (4 pages, then a Load more button).
+- Search loads `/{cookbook}/clips/search.json` once, on first focus or when a tag chip is toggled. `#tag` terms are exact tag filters (AND), other terms must all appear in the post text, author name or tags. The query is shared through `?q=`.
+- Tag pages with fewer than 3 posts, and tag pages beyond page 1, are `noindex, follow`. The sitemap lists listing pages and tag pages with 3 or more posts for listed cookbooks.
+- A cookbook with no posts keeps the redirect to its first guide page and has no Clips entry.
+- Budget (`budget.json`): total JS 65 KB, largest single page JS 60 KB, CSS 15 KB, largest HTML 50 KB and largest prerendered JSON 120 KB, all gzip.
+
+## Build
+
+```sh
+pnpm build
+```
+
+The build fetches content, validates it, prerenders every page and then checks the bundle size budget in `budget.json`.
+
+## Vercel setup checklist
+
+- Framework preset: SvelteKit.
+- Node.js version: 22.
+- Build command: `pnpm build`.
+- Environment variable `CONTENT_TOKEN`, only if the content repo is private.
+- A Deploy Hook created in the Vercel project settings and stored as the content repo secret `VERCEL_DEPLOY_HOOK_URL`, so a push to content `main` redeploys the site.

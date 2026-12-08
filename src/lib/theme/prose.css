@@ -1,0 +1,122 @@
+[data-prose] {
+	max-width: var(--measure);
+	line-height: 1.7;
+}
+
+[data-prose] > * + * {
+	margin-top: var(--space-4);
+}
+
+[data-prose] :is(h1, h2, h3, h4) {
+	font-weight: 700;
+	line-height: 1.25;
+	margin-top: var(--space-6);
+	scroll-margin-top: var(--header-height);
+}
+
+[data-prose] h1 {
+	font-size: 1.875rem;
+}
+
+[data-prose] h2 {
+	font-size: 1.5rem;
+}
+
+[data-prose] h3 {
+	font-size: 1.25rem;
+}
+
+[data-prose] a {
+	color: var(--color-accent);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+[data-prose] :is(ul, ol) {
+	padding-left: var(--space-5);
+}
+
+[data-prose] ul {
+	list-style: disc;
+}
+
+[data-prose] ol {
+	list-style: decimal;
+}
+
+[data-prose] li + li {
+	margin-top: var(--space-1);
+}
+
+[data-prose] blockquote {
+	border-left: 3px solid var(--color-border);
+	color: var(--color-text-muted);
+	padding-left: var(--space-4);
+}
+
+[data-prose] :is(code, pre) {
+	background-color: var(--color-surface-raised);
+	border-radius: var(--radius-sm);
+	font-family: var(--font-mono);
+	font-size: 0.9em;
+}
+
+[data-prose] code {
+	padding: 0.1em 0.35em;
+}
+
+[data-prose] pre {
+	border-radius: var(--radius-md);
+	overflow-x: auto;
+	padding: var(--space-4);
+}
+
+[data-prose] pre code {
+	padding: 0;
+}
+
+[data-prose] table {
+	border-collapse: collapse;
+	display: block;
+	overflow-x: auto;
+	width: 100%;
+}
+
+[data-prose] :is(th, td) {
+	border: 1px solid var(--color-border);
+	padding: var(--space-2) var(--space-3);
+	text-align: left;
+}
+
+[data-prose] th {
+	background-color: var(--color-surface-raised);
+}
+
+[data-prose] hr {
+	border-color: var(--color-border);
+}
+
+[data-prose] figure {
+	margin-inline: 0;
+}
+
+[data-prose] [data-media] {
+	aspect-ratio: 16 / 9;
+	background-color: var(--color-surface-raised);
+	border-radius: var(--radius-md);
+	display: block;
+	height: auto;
+	max-width: 100%;
+	object-fit: contain;
+	width: min(100%, var(--media-measure));
+}
+
+div[data-prose] > * + * {
+	margin-top: var(--space-2);
+}
+
+mark {
+	background-color: color-mix(in oklab, var(--color-accent) 35%, transparent);
+	border-radius: var(--radius-sm);
+	color: inherit;
+}

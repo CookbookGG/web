@@ -1,0 +1,35 @@
+@supports selector(::details-content) {
+	details[data-expand-at='desktop'] {
+		@variant desktop {
+			&::details-content {
+				content-visibility: visible;
+				display: block;
+			}
+
+			& > summary {
+				pointer-events: none;
+			}
+
+			& [data-disclosure-chevron] {
+				display: none;
+			}
+		}
+	}
+
+	details[data-expand-at='wide'] {
+		@variant wide {
+			&::details-content {
+				content-visibility: visible;
+				display: block;
+			}
+
+			& > summary {
+				pointer-events: none;
+			}
+
+			& [data-disclosure-chevron] {
+				display: none;
+			}
+		}
+	}
+}

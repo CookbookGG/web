@@ -1,0 +1,69 @@
+[data-shell-nav] {
+	display: block;
+	position: fixed;
+	inset: 0 auto 0 0;
+	z-index: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-inline-end: 1px solid var(--color-border);
+	overflow: hidden;
+	height: 100dvh;
+	background-color: var(--color-surface-raised);
+	color: var(--color-text);
+
+	@variant mobile {
+		width: var(--drawer-width);
+		visibility: hidden;
+		clip-path: inset(0 100% 0 0);
+		transition:
+			clip-path var(--motion-drawer-duration) var(--motion-drawer-easing),
+			visibility 0s linear var(--motion-drawer-duration);
+	}
+
+	@variant desktop {
+		width: var(--nav-width);
+		visibility: visible;
+		clip-path: none;
+	}
+}
+
+[data-shell-nav]::backdrop {
+	background-color: color-mix(in srgb, var(--color-shadow) 40%, transparent);
+
+	@variant desktop {
+		display: none;
+	}
+}
+
+[data-shell-content] {
+	@variant mobile {
+		transition: translate var(--motion-drawer-duration) var(--motion-drawer-easing);
+	}
+}
+
+:root {
+	@variant mobile {
+		overflow-x: clip;
+	}
+}
+
+@supports selector(:popover-open) {
+	@variant mobile {
+		[data-shell-nav]:popover-open {
+			visibility: visible;
+			clip-path: inset(0);
+			transition:
+				clip-path var(--motion-drawer-duration) var(--motion-drawer-easing),
+				visibility 0s;
+		}
+
+		:root:has([data-shell-nav]:popover-open) {
+			overflow: hidden;
+		}
+
+		:root:has([data-shell-nav]:popover-open) [data-shell-content] {
+			translate: var(--drawer-width) 0;
+		}
+	}
+}

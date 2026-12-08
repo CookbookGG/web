@@ -1,0 +1,7 @@
+@theme {
+	--breakpoint-*: initial;
+	--breakpoint-desktop: 48rem;
+	--breakpoint-wide: 100rem;
+}
+
+@custom-variant mobile (@media (width < theme(--breakpoint-desktop)));

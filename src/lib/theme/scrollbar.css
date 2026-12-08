@@ -1,0 +1,39 @@
+.scroll-thin {
+	overflow-y: auto;
+	scrollbar-gutter: stable both-edges;
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-border) transparent;
+}
+
+.scroll-thin::-webkit-scrollbar {
+	width: 0.5rem;
+	height: 0.5rem;
+}
+
+.scroll-thin::-webkit-scrollbar-button {
+	display: none;
+	height: 0;
+	width: 0;
+}
+
+.scroll-thin::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb {
+	background-color: var(--color-border);
+	border-radius: var(--radius-lg);
+}
+
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+	background-color: var(--color-text-muted);
+}
+
+.scroll-hidden {
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+
+.scroll-hidden::-webkit-scrollbar {
+	display: none;
+}

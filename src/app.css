@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+@import './lib/theme/breakpoints.css';
+@import './lib/theme/tokens.css';
+@import './lib/theme/tailwind.css';
+@import './lib/ui/theme.css';
+@import './lib/theme/prose.css';
+@import './lib/theme/media.css';
+@import './lib/theme/scrollbar.css';
+@import './lib/ui/styles/visibility.css';
+@import './lib/ui/styles/disclosure.css';
+@import './lib/ui/styles/shell.css';

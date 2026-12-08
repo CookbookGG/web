@@ -1,0 +1,47 @@
+:root {
+	color-scheme: dark;
+
+	--color-surface: #181825;
+	--color-surface-raised: #1e1e2e;
+	--color-text: #cdd6f4;
+	--color-text-muted: #a6adc8;
+	--color-accent: #cba6f7;
+	--color-accent-contrast: #1e1e2e;
+	--color-border: #313244;
+	--color-danger: #f38ba8;
+	--color-danger-contrast: #1e1e2e;
+	--color-shadow: #000000;
+
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.5rem;
+	--space-6: 2rem;
+	--space-7: 3rem;
+	--space-8: 4rem;
+
+	--radius-sm: 0.15rem;
+	--radius-md: 0.35rem;
+	--radius-lg: 0.6rem;
+
+	--font-sans: Montserrat, ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'Fira Code', ui-monospace, monospace;
+
+	--measure: 100ch;
+	--media-measure: 88ch;
+	--rail-width: 3.5rem;
+	--sidebar-width: 19rem;
+	--nav-width: calc(var(--rail-width) + var(--sidebar-width));
+	--header-height: 4rem;
+	--drawer-width: min(var(--nav-width), calc(100vw - 3.5rem));
+
+	--motion-drawer-duration: 150ms;
+	--motion-drawer-easing: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--motion-drawer-duration: 0ms;
+	}
+}

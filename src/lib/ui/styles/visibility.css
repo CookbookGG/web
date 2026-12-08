@@ -1,0 +1,17 @@
+@utility mobile-only {
+	@variant desktop {
+		display: none !important;
+	}
+}
+
+@utility desktop-only {
+	@variant mobile {
+		display: none !important;
+	}
+}
+
+@utility wide-only {
+	@variant max-wide {
+		display: none !important;
+	}
+}

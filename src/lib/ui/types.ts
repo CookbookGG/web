@@ -1,0 +1,101 @@
+import type { Snippet } from 'svelte';
+import type { ClassValue } from 'svelte/elements';
+import type { Breakpoint } from './responsive/breakpoints';
+
+export type ButtonProps = {
+	variant?: 'primary' | 'ghost';
+	type?: 'button' | 'submit';
+	popovertarget?: string;
+	controls?: string;
+	label?: string;
+	onclick?: () => void;
+	class?: string;
+	children: Snippet;
+};
+
+export type LinkProps = {
+	href: string;
+	variant?: 'item' | 'text' | 'chip';
+	current?: boolean;
+	pressed?: boolean;
+	label?: string;
+	rel?: 'prev' | 'next';
+	onclick?: (event: MouseEvent) => void;
+	class?: ClassValue;
+	children: Snippet;
+};
+
+export type DisclosureProps = {
+	open?: boolean;
+	expandAt?: Breakpoint;
+	chevron?: boolean;
+	summaryClass?: string;
+	class?: string;
+	summary: Snippet;
+	children: Snippet;
+};
+
+export type AsideLayoutProps = {
+	header?: Snippet;
+	aside?: Snippet;
+	children: Snippet;
+};
+
+export type IconName =
+	| 'folder'
+	| 'folder-open'
+	| 'chevron'
+	| 'file'
+	| 'menu'
+	| 'clips'
+	| 'search'
+	| 'close';
+
+export type IconProps = {
+	name: IconName;
+	class?: string;
+};
+
+export type ShellProps = {
+	navLabel: string;
+	nav: Snippet;
+	children: Snippet;
+};
+
+export type ShellHeaderProps = {
+	children: Snippet;
+};
+
+export type DrawerController = {
+	readonly open: boolean;
+	show: () => void;
+	hide: () => void;
+	toggle: () => void;
+	register: (el: HTMLElement) => () => void;
+};
+
+export type SearchFieldProps = {
+	value?: string;
+	label: string;
+	placeholder?: string;
+	onkeydown?: (event: KeyboardEvent) => void;
+	onclear?: () => void;
+	clearLabel?: string;
+	class?: string;
+};
+
+export type AvatarProps = {
+	src?: string;
+	fallback: string;
+	size?: 'sm' | 'md';
+	class?: string;
+};
+
+export type PaginationPage = { href: string; label: string; current: boolean };
+
+export type PaginationProps = {
+	label: string;
+	prev?: string;
+	next?: string;
+	pages: PaginationPage[];
+};
