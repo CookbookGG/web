@@ -10,5 +10,6 @@ export const buildPost = (
 	date: valid.meta.date,
 	author: authors[valid.meta.author],
 	tags: valid.meta.tags ?? [],
-	html
+	html,
+	source: valid.meta.source
 });

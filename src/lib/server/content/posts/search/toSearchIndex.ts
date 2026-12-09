@@ -1,11 +1,19 @@
 import type { Author, Post, SearchIndex } from '$lib/types/posts';
 
-const toIndexedPost = ({ id, date, author, tags, html }: Post): SearchIndex['posts'][number] => ({
+const toIndexedPost = ({
+	id,
+	date,
+	author,
+	tags,
+	html,
+	source
+}: Post): SearchIndex['posts'][number] => ({
 	id,
 	date,
 	author: author.key,
 	tags,
-	html
+	html,
+	source
 });
 
 const toIndexedAuthor = ({ name, initials, avatar, links }: Author): Omit<Author, 'key'> => ({

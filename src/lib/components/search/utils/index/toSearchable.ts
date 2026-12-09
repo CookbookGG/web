@@ -12,7 +12,7 @@ const toPost =
 
 const withHaystack = (post: Post): SearchablePost => ({
 	...post,
-	haystack: foldText([htmlToText(post.html), post.author.name, ...post.tags].join(' '))
+	haystack: foldText([htmlToText(post.html), post.author.name, ...post.tags, post.source].join(' '))
 });
 
 export const toSearchable = (index: SearchIndex): SearchablePost[] =>

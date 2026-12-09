@@ -8,13 +8,20 @@ export type Author = {
 	links: AuthorLink[];
 };
 
-export type Post = { id: string; date: string; author: Author; tags: string[]; html: string };
+export type Post = {
+	id: string;
+	date: string;
+	author: Author;
+	tags: string[];
+	html: string;
+	source?: string;
+};
 
 export type TagCount = { tag: string; count: number };
 
 export type Page<T> = { items: T[]; page: number; pageCount: number; total: number };
 
 export type SearchIndex = {
-	posts: Array<{ id: string; date: string; author: string; tags: string[]; html: string }>;
+	posts: Array<Omit<Post, 'author'> & { author: string }>;
 	authors: Record<string, Omit<Author, 'key'>>;
 };
