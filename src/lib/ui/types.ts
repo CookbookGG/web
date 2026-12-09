@@ -55,6 +55,8 @@ export type IconName =
 	| 'glossary'
 	| 'search'
 	| 'close'
+	| 'share'
+	| 'copied'
 	| 'switcher';
 
 export type IconProps = {

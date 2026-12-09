@@ -13,9 +13,6 @@
 
 <svelte:head>
 	<title>{pageTitle(section.title)}</title>
-	{#if section.description}
-		<meta name="description" content={section.description} />
-	{/if}
 </svelte:head>
 
 {#snippet toc()}
