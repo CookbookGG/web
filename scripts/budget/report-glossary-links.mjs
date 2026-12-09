@@ -1,6 +1,5 @@
-import { readFile } from 'node:fs/promises';
 import { relative } from 'node:path';
-import { filesWithExtension, listFiles, readJson } from './utils/files.mjs';
+import { filesWithExtension, listFiles, readBuffer, readJson } from './utils/files.mjs';
 import { countLinks } from './utils/countLinks.mjs';
 import { gzipSize, toKb } from './utils/sizes.mjs';
 
@@ -11,7 +10,7 @@ const WARN_MARGIN_KB = 1;
 const EARLY_WARNING_KB = 2;
 
 const measurePage = async (path) => {
-	const buffer = await readFile(path);
+	const buffer = await readBuffer(path);
 	return {
 		page: relative(STATIC_DIR, path),
 		links: countLinks(buffer.toString('utf8')),
