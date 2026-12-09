@@ -22,5 +22,8 @@
 		</header>
 		<PostTags {cookbook} tags={post.tags} {highlight} />
 		<Prose {html} as="div" />
+		{#if post.source}
+			<p class="text-xs text-fg-muted">{post.source}</p>
+		{/if}
 	</div>
 </article>

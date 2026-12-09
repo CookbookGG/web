@@ -16,8 +16,8 @@ importers:
         version: 2.1.1(@sveltejs/kit@2.56.1(@sveltejs/vite-plugin-svelte@6.2.4(svelte@5.55.1)(vite@7.3.1(@types/node@20.19.43)(jiti@2.6.1)(lightningcss@1.32.0)(yaml@2.9.1)))(svelte@5.55.1)(typescript@5.9.3)(vite@7.3.1(@types/node@20.19.43)(jiti@2.6.1)(lightningcss@1.32.0)(yaml@2.9.1)))(svelte@5.55.1)
     devDependencies:
       '@cookbookgg/content-tools':
-        specifier: github:CookbookGG/content-tools#v1.4.0
-        version: https://codeload.github.com/CookbookGG/content-tools/tar.gz/7f71a2d22f1723d2606d0c086e5c45e8a0b3169c
+        specifier: github:CookbookGG/content-tools#93ef0eb9e7017599afb9164edd11ad2d051d145d
+        version: https://codeload.github.com/CookbookGG/content-tools/tar.gz/93ef0eb9e7017599afb9164edd11ad2d051d145d
       '@eslint/compat':
         specifier: ^1.2.5
         version: 1.4.1(eslint@9.39.4(jiti@2.6.1))
@@ -118,9 +118,9 @@ packages:
     resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
     engines: {node: '>=6.9.0'}
 
-  '@cookbookgg/content-tools@https://codeload.github.com/CookbookGG/content-tools/tar.gz/7f71a2d22f1723d2606d0c086e5c45e8a0b3169c':
-    resolution: {tarball: https://codeload.github.com/CookbookGG/content-tools/tar.gz/7f71a2d22f1723d2606d0c086e5c45e8a0b3169c}
-    version: 1.4.0
+  '@cookbookgg/content-tools@https://codeload.github.com/CookbookGG/content-tools/tar.gz/93ef0eb9e7017599afb9164edd11ad2d051d145d':
+    resolution: {tarball: https://codeload.github.com/CookbookGG/content-tools/tar.gz/93ef0eb9e7017599afb9164edd11ad2d051d145d}
+    version: 1.5.0
     engines: {node: '>=20'}
     hasBin: true
 
@@ -2112,7 +2112,7 @@ snapshots:
 
   '@babel/runtime@7.29.17': {}
 
-  '@cookbookgg/content-tools@https://codeload.github.com/CookbookGG/content-tools/tar.gz/7f71a2d22f1723d2606d0c086e5c45e8a0b3169c':
+  '@cookbookgg/content-tools@https://codeload.github.com/CookbookGG/content-tools/tar.gz/93ef0eb9e7017599afb9164edd11ad2d051d145d':
     dependencies:
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)

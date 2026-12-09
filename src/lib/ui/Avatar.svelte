@@ -19,14 +19,14 @@
 
 <span
 	class={[
-		'relative inline-flex shrink-0 items-center justify-center overflow-hidden font-medium',
+		'group relative inline-flex shrink-0 items-center justify-center overflow-hidden font-medium has-[img:not([hidden])]:bg-transparent',
 		variant === 'icon' ? 'rounded-sm' : 'rounded-full',
 		tone,
 		sizes[size],
 		className
 	]}
 >
-	<span aria-hidden="true">{fallback}</span>
+	<span aria-hidden="true" class="group-has-[img:not([hidden])]:invisible">{fallback}</span>
 	{#if src}
 		<img
 			{src}
