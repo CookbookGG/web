@@ -9,9 +9,6 @@
 
 <svelte:head>
 	<title>{pageTitle(folder.title)}</title>
-	{#if folder.description}
-		<meta name="description" content={folder.description} />
-	{/if}
 </svelte:head>
 
 <PageHeader {crumbs} />

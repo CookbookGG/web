@@ -7,6 +7,7 @@ import { tagCounts } from './tags/tagCounts';
 
 export type ClipsParams = { cookbook: string; page: string };
 export type TagParams = { cookbook: string; tag: string; page: string };
+export type PostParams = { cookbook: string; id: string };
 
 const feedsOf = (index: ContentIndex): Array<[string, Post[]]> =>
 	Object.entries(index.feeds).filter(([, posts]) => posts.length > 0);
@@ -39,6 +40,9 @@ const toTagJsonParams = ([cookbook, posts]: [string, Post[]]): TagParams[] =>
 export const findFeed = (index: ContentIndex, cookbook: string): Post[] =>
 	index.feeds[cookbook] ?? [];
 
+export const findPost = (index: ContentIndex, cookbook: string, id: string): Post | undefined =>
+	findFeed(index, cookbook).find((post) => post.id === id);
+
 export const feedPage = (index: ContentIndex, cookbook: string, n: number): Page<Post> | null => {
 	const posts = findFeed(index, cookbook);
 	return posts.length === 0 ? null : inRange(paginate(posts, n, POSTS_PER_PAGE), n);
@@ -56,6 +60,12 @@ export const tagPage = (
 
 export const listClipsParams = (index: ContentIndex): ClipsParams[] =>
 	feedsOf(index).flatMap(toClipsParams);
+
+const toPostParams = ([cookbook, posts]: [string, Post[]]): PostParams[] =>
+	posts.map(({ id }) => ({ cookbook, id }));
+
+export const listPostParams = (index: ContentIndex): PostParams[] =>
+	feedsOf(index).flatMap(toPostParams);
 
 export const listTagParams = (index: ContentIndex): TagParams[] =>
 	feedsOf(index).flatMap(toTagParams);

@@ -2,6 +2,8 @@
 	import Glossary from '@lucide/svelte/icons/book-a';
 	import Chevron from '@lucide/svelte/icons/chevron-right';
 	import Clips from '@lucide/svelte/icons/film';
+	import Copied from '@lucide/svelte/icons/check';
+	import Share from '@lucide/svelte/icons/forward';
 	import File from '@lucide/svelte/icons/file';
 	import FolderOpen from '@lucide/svelte/icons/folder-open';
 	import Folder from '@lucide/svelte/icons/folder';
@@ -20,6 +22,8 @@
 		glossary: Glossary,
 		search: Search,
 		close: Close,
+		share: Share,
+		copied: Copied,
 		switcher: Search
 	} satisfies Record<IconName, typeof Folder>;
 

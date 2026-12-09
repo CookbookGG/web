@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { AppendedPages } from '$lib/components/posts/utils/feed/appendedPages.svelte';
 	import CookbookOutline from '$lib/components/content/CookbookOutline.svelte';
+	import HeadHtml from '$lib/components/meta/HeadHtml.svelte';
 	import ClipsView from '$lib/components/posts/ClipsView.svelte';
 
 	const { data } = $props();
@@ -12,6 +13,8 @@
 		appended.count = 0;
 	});
 </script>
+
+<HeadHtml html={data.head} />
 
 {#if data.clips}
 	<ClipsView {...data.clips} bind:appended={appended.count} />

@@ -1,14 +1,8 @@
+import { escapeAttribute } from '$lib/server/head/utils/escapeAttribute';
+import { toMetaHtml, type MetaTag } from '$lib/server/head/utils/toMetaHtml';
 import { homeJsonLd } from './homeJsonLd';
 
-type MetaTag = readonly [key: 'name' | 'property', id: string, content: string];
-
 const TITLE = 'cookbook.gg: Melee guides and clips';
-
-const escapeAttribute = (text: string): string =>
-	text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-const toMetaHtml = ([key, id, content]: MetaTag): string =>
-	`<meta ${key}="${id}" content="${escapeAttribute(content)}">`;
 
 const imageTags = (image: string | undefined): MetaTag[] =>
 	image
