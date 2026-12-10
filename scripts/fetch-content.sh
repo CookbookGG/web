@@ -22,7 +22,7 @@ repo_url() {
 
 clone_content() {
   rm -rf "$DEFAULT_DIR"
-  git clone --depth 1 --branch "${CONTENT_REF:-main}" "$(repo_url)" "$DEFAULT_DIR"
+  git clone --depth 1 --branch "posts/fox-sheik-full-hop" "$(repo_url)" "$DEFAULT_DIR"
   find "$DEFAULT_DIR" -type f -exec chmod a-w {} +
 }
 
