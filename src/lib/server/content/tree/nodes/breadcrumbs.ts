@@ -1,5 +1,6 @@
 import type { Cookbook, Crumb } from '$lib/types/content';
 import { glossaryHref } from '$lib/utils/paths/glossaryHrefs';
+import { resourcesHref } from '$lib/utils/paths/resourcesHrefs';
 import { ancestorsOf } from './ancestorsOf';
 import { findNode } from './findNode';
 
@@ -21,4 +22,9 @@ export const breadcrumbsFor = (cookbook: Cookbook, path: readonly string[]): Cru
 export const glossaryBreadcrumbs = (cookbook: Cookbook): Crumb[] => [
 	toCrumb(false)(cookbook),
 	toCrumb(true)({ title: 'Glossary', href: glossaryHref(cookbook.slug) })
+];
+
+export const resourcesBreadcrumbs = (cookbook: Cookbook): Crumb[] => [
+	toCrumb(false)(cookbook),
+	toCrumb(true)({ title: 'Resources', href: resourcesHref(cookbook.slug) })
 ];

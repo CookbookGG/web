@@ -1,6 +1,7 @@
 import { siteOrigin } from '$lib/config/site';
 import { glossarySitemapHrefs } from '$lib/server/content/glossary/sitemapHrefs';
 import { loadContent } from '$lib/server/content';
+import { resourcesSitemapHrefs } from '$lib/server/content/resources/sitemapHrefs';
 import { clipsSitemapHrefs } from '$lib/server/content/posts/sitemapHrefs';
 import { flattenFolders } from '$lib/server/content/tree/nodes/flattenFolders';
 import { flattenPages } from '$lib/server/content/tree/nodes/flattenPages';
@@ -21,6 +22,7 @@ const toHrefs = (index: ContentIndex): string[] => {
 	return [
 		...listed.flatMap(guideHrefs),
 		...glossarySitemapHrefs(listed),
+		...resourcesSitemapHrefs(listed),
 		...clipsSitemapHrefs(
 			index,
 			listed.map(({ slug }) => slug)

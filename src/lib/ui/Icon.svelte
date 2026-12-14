@@ -8,6 +8,7 @@
 	import FolderOpen from '@lucide/svelte/icons/folder-open';
 	import Folder from '@lucide/svelte/icons/folder';
 	import Menu from '@lucide/svelte/icons/menu';
+	import Resources from '@lucide/svelte/icons/link';
 	import Search from '@lucide/svelte/icons/search';
 	import Close from '@lucide/svelte/icons/x';
 	import type { IconName, IconProps } from './types';
@@ -20,6 +21,7 @@
 		menu: Menu,
 		clips: Clips,
 		glossary: Glossary,
+		resources: Resources,
 		search: Search,
 		close: Close,
 		share: Share,
