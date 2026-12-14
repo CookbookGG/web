@@ -1,4 +1,4 @@
-import type { Brand } from './brandPaths';
+export type Brand = 'discord' | 'patreon';
 
 const brandHosts: Readonly<Record<Brand, readonly string[]>> = {
 	discord: ['discord.gg', 'discord.com'],
