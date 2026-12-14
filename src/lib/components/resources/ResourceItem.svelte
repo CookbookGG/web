@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Resource } from '$lib/types/resources';
+	import BrandIcon from './BrandIcon.svelte';
 	import { trackResourceClick } from './utils/analytics/trackResourceClick';
 
 	const { resource, cookbook }: { resource: Resource; cookbook: string } = $props();
@@ -7,7 +8,8 @@
 </script>
 
 <li class="flex flex-col gap-1 rounded-md border border-border px-4 py-3">
-	<div class="flex flex-wrap items-baseline gap-x-3">
+	<div class="flex flex-wrap items-center gap-x-3">
+		<BrandIcon host={resource.host} />
 		<a
 			href={resource.url}
 			target="_blank"
