@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { hideWhenScripted } from '$lib/actions/hideWhenScripted';
 	import { whenVisible } from '$lib/actions/whenVisible';
-	import { AUTO_APPEND_PAGES } from '$lib/config/clips';
 	import { Button, Pagination } from '$lib/ui';
 	import type { Post } from '$lib/types/posts';
 	import PostList from './PostList.svelte';
@@ -26,7 +26,7 @@
 
 	const lastPage = $derived(page + loadedPages);
 	const hasMore = $derived(lastPage < pageCount);
-	const autoActive = $derived(hasMore && status === 'idle' && loadedPages < AUTO_APPEND_PAGES);
+	const autoActive = $derived(hasMore && status === 'idle');
 	const hrefs = $derived(pageHrefs(lastPage, pageCount, hrefOf));
 
 	const loadNext = async (): Promise<void> => {
@@ -61,7 +61,7 @@
 {/if}
 
 <div
-	class="flex flex-col items-center gap-3"
+	class="flex min-h-px flex-col items-center gap-3"
 	{@attach autoActive ? whenVisible(loadedPages, requestMore) : undefined}
 >
 	{#if status === 'error'}
@@ -69,10 +69,10 @@
 		<Button variant="ghost" onclick={retry}>Try again</Button>
 	{:else if status === 'loading'}
 		<p class="text-sm text-fg-muted" aria-live="polite">Loading more clips</p>
-	{:else if hasMore && !autoActive}
-		<Button variant="ghost" onclick={requestMore}>Load more</Button>
 	{/if}
 	{#if pageCount > 1}
-		<Pagination label="Clips pages" {...hrefs} />
+		<div {@attach hideWhenScripted}>
+			<Pagination label="Clips pages" {...hrefs} />
+		</div>
 	{/if}
 </div>
