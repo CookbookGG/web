@@ -26,16 +26,6 @@
 				<span class="truncate">Clips</span>
 			</Link>
 		{/if}
-		{#if nav.resourceCount > 0}
-			<Link
-				href={resourcesHref(nav.slug)}
-				current={isResourcesCurrent(page.url.pathname, nav.slug)}
-				class="flex items-center gap-1.5 px-2 py-1.5 text-sm"
-			>
-				<Icon name="resources" class="size-3.5" />
-				<span class="truncate">Resources</span>
-			</Link>
-		{/if}
 		{#if nav.glossaryCount > 0}
 			<Link
 				href={glossaryHref(nav.slug)}
@@ -44,6 +34,16 @@
 			>
 				<Icon name="glossary" class="size-3.5" />
 				<span class="truncate">Glossary</span>
+			</Link>
+		{/if}
+		{#if nav.resourceCount > 0}
+			<Link
+				href={resourcesHref(nav.slug)}
+				current={isResourcesCurrent(page.url.pathname, nav.slug)}
+				class="flex items-center gap-1.5 px-2 py-1.5 text-sm"
+			>
+				<Icon name="resources" class="size-3.5" />
+				<span class="truncate">Resources</span>
 			</Link>
 		{/if}
 	</div>
