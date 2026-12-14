@@ -53,6 +53,7 @@ export type IconName =
 	| 'menu'
 	| 'clips'
 	| 'glossary'
+	| 'resources'
 	| 'search'
 	| 'close'
 	| 'share'
