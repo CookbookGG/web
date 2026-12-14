@@ -16,7 +16,7 @@
 		"content:validate": "sh scripts/validate-content.sh"
 	},
 	"devDependencies": {
-		"@cookbookgg/content-tools": "github:CookbookGG/content-tools#672e46ec818df7cc7ae1cc20d42b95c9d7be0a69",
+		"@cookbookgg/content-tools": "github:CookbookGG/content-tools#9ac878d4a0fb226122c435a4a7e893b249693e2c",
 		"@eslint/compat": "^1.2.5",
 		"@eslint/js": "^9.18.0",
 		"@lucide/svelte": "^0.515.0",
