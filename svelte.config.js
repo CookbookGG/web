@@ -1,6 +1,13 @@
 import adapter from '@sveltejs/adapter-vercel';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
+const OPTIONAL_ROUTES = ['/[cookbook]/resources'];
+
+const allowUnseenOptionalRoutes = ({ routes, message }) => {
+	if (routes.every((route) => OPTIONAL_ROUTES.includes(route))) return;
+	throw new Error(message);
+};
+
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
 	preprocess: vitePreprocess(),
@@ -9,7 +16,8 @@ const config = {
 		prerender: {
 			handleHttpError: 'fail',
 			handleMissingId: 'fail',
-			handleEntryGeneratorMismatch: 'fail'
+			handleEntryGeneratorMismatch: 'fail',
+			handleUnseenRoutes: allowUnseenOptionalRoutes
 		}
 	}
 };
